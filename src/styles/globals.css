@@ -11,7 +11,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 189 96% 30%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -27,74 +27,74 @@
     --radius: 0.5rem;
 
     /* Design System Colors */
-    --accent: 189, 96%, 30%;
-    --accent-secondary: 193, 100%, 26%;
+    /* --accent: 189 96% 30%; */
+    --accent-secondary: 193 100% 26%;
 
-    --active: 180, 22%, 97%;
+    --active: 180 22% 97%;
 
-    --background: 180, 22%, 98%;
+    --background: 180 22% 98%;
 
-    --border-danger: 10, 88%, 86%;
-    --border-highlight: 273, 69%, 88%;
-    --border-hover: 202, 12%, 45%;
-    --border-info: 226, 85%, 87%;
-    --border-neutral: 206, 16%, 86%;
-    --border-progress: 187, 71%, 81%;
-    --border-strong: 210, 11%, 77%;
-    --border-success: 122, 47%, 80%;
-    --border-warning: 44, 90%, 66%;
-    --border: 207, 17%, 87%;
+    --border-danger: 10 88% 86%;
+    --border-highlight: 273 69% 88%;
+    --border-hover: 202 12% 45%;
+    --border-info: 226 85% 87%;
+    --border-neutral: 206 16% 86%;
+    --border-progress: 187 71% 81%;
+    --border-strong: 210 11% 77%;
+    --border-success: 122 47% 80%;
+    --border-warning: 44 90% 66%;
+    --border: 207 17% 87%;
 
-    --button: 0, 0%, 100%;
-    --button-hover: 180, 22%, 97%;
+    --button: 0 0% 100%;
+    --button-hover: 180 22% 97%;
 
-    --header: 180, 22%, 97%;
+    --header: 180 22% 97%;
 
-    --icon: 202, 12%, 45%;
-    --icon-hover: 196, 100%, 14%;
+    --icon: 202 12% 45%;
+    --icon-hover: 196 100% 14%;
 
-    --nav-surface: 0, 0%, 100%;
-    --nav-heading: 200, 15%, 61%;
-    --nav-hover: 180, 22%, 97%;
+    --nav-surface: 0 0% 100%;
+    --nav-heading: 200 15% 61%;
+    --nav-hover: 180 22% 97%;
 
-    --surface: 0, 0%, 100%;
-    --surface-raised: 180, 22%, 98%;
-    --surface-lowered: 210, 6%, 91%;
+    --surface: 0 0% 100%;
+    --surface-raised: 180 22% 98%;
+    --surface-lowered: 210 6% 91%;
 
-    --overlay: 180, 3%, 58%;
+    --overlay: 180 3% 58%;
 
-    --status-danger-weak: 10, 100%, 97%;
-    --status-danger: 9, 71%, 48%;
-    --status-highlight-weak: 270, 100%, 97%;
-    --status-highlight: 268, 45%, 54%;
-    --status-info-weak: 226, 100%, 97%;
-    --status-info: 226, 71%, 56%;
-    --status-neutral-weak: 210, 9%, 95%;
-    --status-neutral: 0, 0%, 100%;
-    --status-notification: 10, 78%, 56%;
-    --status-progress-weak: 187, 75%, 95%;
-    --status-progress: 187, 100%, 30%;
-    --status-success-weak: 122, 75%, 95%;
-    --status-success: 131, 64%, 32%;
-    --status-warning-weak: 52, 100%, 94%;
-    --status-warning: 44, 90%, 66%;
+    --status-danger-weak: 10 100% 97%;
+    --status-danger: 9 71% 48%;
+    --status-highlight-weak: 270 100% 97%;
+    --status-highlight: 268 45% 54%;
+    --status-info-weak: 226 100% 97%;
+    --status-info: 226 71% 56%;
+    --status-neutral-weak: 210 9% 95%;
+    --status-neutral: 0 0% 100%;
+    --status-notification: 10 78% 56%;
+    --status-progress-weak: 187 75% 95%;
+    --status-progress: 187 100% 30%;
+    --status-success-weak: 122 75% 95%;
+    --status-success: 131 64% 32%;
+    --status-warning-weak: 52 100% 94%;
+    --status-warning: 44 90% 66%;
 
-    --text-danger: 9, 78%, 39%;
-    --text-error: 9, 71%, 48%;
-    --text-highlight: 268, 51%, 46%;
-    --text-info: 221, 55%, 45%;
-    --text-link: 189, 96%, 30%;
-    --text-neutral-strong: 204, 39%, 9%;
-    --text-neutral: 210, 5%, 35%;
-    --text-on-accent: 0, 0%, 100%;
-    --text-progress: 186, 98%, 26%;
-    --text-success: 129, 74%, 28%;
-    --text-warning-strong: 44, 53%, 13%;
-    --text-warning: 42, 100%, 29%;
-    --text-weak: 196, 18%, 25%;
-    --text-weaker: 202, 12%, 45%;
-    --text-weakest: 206, 12%, 72%;
-    --text: 196, 100%, 14%;
+    --text-danger: 9 78% 39%;
+    --text-error: 9 71% 48%;
+    --text-highlight: 268 51% 46%;
+    --text-info: 221 55% 45%;
+    --text-link: 189 96% 30%;
+    --text-neutral-strong: 204 39% 9%;
+    --text-neutral: 210 5% 35%;
+    --text-on-accent: 0 0% 100%;
+    --text-progress: 186 98% 26%;
+    --text-success: 129 74% 28%;
+    --text-warning-strong: 44 53% 13%;
+    --text-warning: 42 100% 29%;
+    --text-weak: 196 18% 25%;
+    --text-weaker: 202 12% 45%;
+    --text-weakest: 206 12% 72%;
+    --text: 196 100% 14%;
   }
 
   .dark {
@@ -105,89 +105,88 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 193 100% 26%;
+    --primary-foreground: 210 40% 98%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    /* --accent: 217.2 32.6% 17.5%; */
+    --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    /* --border: 217.2 32.6% 17.5%; */
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
 
     /* Design System Colors */
-    --accent: 193, 100%, 26%;
-    --accent-secondary: 193, 100%, 26%;
+    /* --accent: 193 100% 26%; */
+    --accent-secondary: 193 100% 26%;
 
-    --active: 225, 12%, 17%;
+    --active: 225 12% 17%;
 
-    --background: 223, 15%, 11%;
+    --background: 223 15% 11%;
 
-    --border-danger: 10, 64%, 24%;
-    --border-highlight: 273, 45%, 26%;
-    --border-hover: 214, 6%, 59%;
-    --border-info: 222, 52%, 28%;
-    --border-neutral: 210, 8%, 21%;
-    --border-progress: 191, 87%, 36%;
-    --border-strong: 216, 11%, 27%;
-    --border-success: 131, 38%, 19%;
-    --border-warning: 52, 100%, 14%;
-    --border: 213, 12%, 21%;
+    --border-danger: 10 64% 24%;
+    --border-highlight: 273 45% 26%;
+    --border-hover: 214 6% 59%;
+    --border-info: 222 52% 28%;
+    --border-neutral: 210 8% 21%;
+    --border-progress: 191 87% 36%;
+    --border-strong: 216 11% 27%;
+    --border-success: 131 38% 19%;
+    --border-warning: 52 100% 14%;
+    --border: 213 12% 21%;
 
-    --button: 221, 12%, 13%;
-    --button-hover: 225, 12%, 17%;
+    --button: 221 12% 13%;
+    --button-hover: 225 12% 17%;
 
-    --header: 225, 12%, 17%;
+    --header: 225 12% 17%;
 
-    --icon: 214, 6%, 59%;
-    --icon-hover: 216, 5%, 88%;
+    --icon: 214 6% 59%;
+    --icon-hover: 216 5% 88%;
 
-    --nav-surface: 225, 12%, 17%;
-    --nav-heading: 0, 0%, 61%;
-    --nav-hover: 218, 13%, 20%;
+    --nav-surface: 225 12% 17%;
+    --nav-heading: 0 0% 61%;
+    --nav-hover: 218 13% 20%;
 
-    --surface: 221, 12%, 13%;
-    --surface-raised: 223, 13%, 15%;
-    --surface-lowered: 210, 7%, 28%;
+    --surface: 221 12% 13%;
+    --surface-raised: 223 13% 15%;
+    --surface-lowered: 210 7% 28%;
 
-    --overlay: 180, 3%, 58%;
+    --overlay: 180 3% 58%;
 
-    --status-danger-weak: 9, 49%, 15%;
-    --status-danger: 10, 75%, 46%;
-    --status-highlight-weak: 268, 33%, 16%;
-    --status-highlight: 268, 50%, 49%;
-    --status-info-weak: 224, 43%, 17%;
-    --status-info: 224, 67%, 52%;
-    --status-neutral-weak: 211, 8%, 14%;
-    --status-neutral: 221, 12%, 13%;
-    --status-notification: 10, 78%, 56%;
-    --status-progress-weak: 186, 85%, 23%;
-    --status-progress: 187, 100%, 30%;
-    --status-success-weak: 125, 67%, 14%;
-    --status-success: 131, 61%, 32%;
-    --status-warning-weak: 52, 100%, 9%;
-    --status-warning: 45, 98%, 63%;
+    --status-danger-weak: 9 49% 15%;
+    --status-danger: 10 75% 46%;
+    --status-highlight-weak: 268 33% 16%;
+    --status-highlight: 268 50% 49%;
+    --status-info-weak: 224 43% 17%;
+    --status-info: 224 67% 52%;
+    --status-neutral-weak: 211 8% 14%;
+    --status-neutral: 221 12% 13%;
+    --status-notification: 10 78% 56%;
+    --status-progress-weak: 186 85% 23%;
+    --status-progress: 187 100% 30%;
+    --status-success-weak: 125 67% 14%;
+    --status-success: 131 61% 32%;
+    --status-warning-weak: 52 100% 9%;
+    --status-warning: 45 98% 63%;
 
-    --text-danger: 10, 84%, 68%;
-    --text-error: 10, 75%, 46%;
-    --text-highlight: 267, 84%, 71%;
-    --text-info: 226, 100%, 75%;
-    --text-link: 188, 54%, 60%;
-    --text-neutral-strong: 210, 4%, 92%;
-    --text-neutral: 210, 5%, 63%;
-    --text-on-accent: 0, 0%, 100%;
-    --text-progress: 187, 80%, 52%;
-    --text-success: 128, 63%, 57%;
-    --text-warning-strong: 44, 53%, 13%;
-    --text-warning: 45, 100%, 64%;
-    --text-weak: 210, 4%, 88%;
-    --text-weaker: 214, 6%, 59%;
-    --text-weakest: 210, 8%, 37%;
-    --text: 210, 4%, 88%;
+    --text-danger: 10 84% 68%;
+    --text-error: 10 75% 46%;
+    --text-highlight: 267 84% 71%;
+    --text-info: 226 100% 75%;
+    --text-link: 188 54% 60%;
+    --text-neutral-strong: 210 4% 92%;
+    --text-neutral: 210 5% 63%;
+    --text-on-accent: 0 0% 100%;
+    --text-progress: 187 80% 52%;
+    --text-success: 128 63% 57%;
+    --text-warning-strong: 44 53% 13%;
+    --text-warning: 45 100% 64%;
+    --text-weak: 210 4% 88%;
+    --text-weaker: 214 6% 59%;
+    --text-weakest: 210 8% 37%;
+    --text: 210 4% 88%;
   }
 }
 

@@ -3,7 +3,7 @@ import Header from '../molecules/header';
 
 export default function Sidebar() {
   return (
-    <div className="group/sidebar relative">
+    <div className="group/sidebar relative hidden laptop:block">
       <aside
         className={`laptop:ml-0-ml-64 h-full min-h-screen transition-all !w-64 bg-nav-surface shadow-sm fixed top-0 bottom-0 left-0 overflow-y-auto flex flex-col z-20 border-r border-border`}
       >
