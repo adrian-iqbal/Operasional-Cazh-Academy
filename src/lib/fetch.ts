@@ -48,7 +48,7 @@ const fetchFn = () => {
     const isJson = response.headers.get("content-type")?.includes("application/json");
     const data = isJson ? await response.json() : null;
 
-    if (data?.message.includes("Unauthorized")) {
+    if (data?.message?.includes("Unauthorized")) {
       redirect("/logout");
     }
 
