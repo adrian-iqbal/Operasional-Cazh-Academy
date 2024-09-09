@@ -34,21 +34,53 @@ const buttonVariants = cva(
   },
 );
 
+const loadingVariants = cva('h-6 w-6 animate-spin rounded-full border-2', {
+  variants: {
+    variant: {
+      default: 'border-primary-foreground/25 border-t-primary-foreground',
+      outline: 'border-primary/15 border-t-primary',
+      ghost: 'border-primary/15 border-t-primary',
+      link: 'border-primary/15 border-t-primary',
+      secondary: 'border-primary/15 border-t-primary',
+      destructive:
+        'border-destructive-foreground/15 border-t-destructive-foreground',
+    },
+  },
+});
+
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  isLoading?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      children,
+      isLoading,
+      ...props
+    },
+    ref,
+  ) => {
     const Comp = asChild ? Slot : 'button';
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         {...props}
-      />
+      >
+        {isLoading ? (
+          <span className={cn(loadingVariants({ variant }))} />
+        ) : (
+          children
+        )}
+      </Comp>
     );
   },
 );
