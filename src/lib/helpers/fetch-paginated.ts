@@ -1,26 +1,19 @@
-'use server';
+"use server";
 
-import { PaginationResponseType } from '@/types/general';
-import fetchFn from '../fetch';
-import { sleep } from '../utils';
+import { PaginationResponseType } from "@/types/general";
+import fetchFn from "../fetch";
+import { sleep } from "../utils";
 
-type TYPE =
-  | 'user'
-  | 'store'
-  | 'product'
-  | 'freezer'
-  | 'freezer-brand'
-  | 'freezer-type'
-  | 'employee';
+type TYPE = "user" | "store" | "product" | "freezer" | "freezer-brand" | "freezer-type" | "employee";
 
 const apiEndpointByType: { [key in TYPE]: string } = {
-  user: 'user-management',
-  store: 'shop-management',
-  product: 'product-management',
-  freezer: 'freezer-management/freezer',
-  'freezer-brand': 'freezer-management/brand',
-  'freezer-type': 'freezer-management/type',
-  employee: 'employee-management',
+  user: "user-management",
+  store: "shop-management",
+  product: "product-management",
+  freezer: "freezer-management/freezer",
+  "freezer-brand": "freezer-management/brand",
+  "freezer-type": "freezer-management/type",
+  employee: "employee-management",
 };
 
 export async function fetchPaginated<T>({ type }: { type: TYPE }) {
