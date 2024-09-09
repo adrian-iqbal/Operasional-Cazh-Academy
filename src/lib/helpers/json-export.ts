@@ -1,9 +1,9 @@
-import ExcelJS from 'exceljs';
-import { saveAs } from 'file-saver';
+import ExcelJS from "exceljs";
+import { saveAs } from "file-saver";
 
 export async function jsonExport(data: string[][], fileName: string) {
   const workbook = new ExcelJS.Workbook();
-  const worksheet = workbook.addWorksheet('Sheet1');
+  const worksheet = workbook.addWorksheet("Sheet1");
 
   data.forEach((row, rowIndex) => {
     const excelRow = worksheet.addRow(row);
@@ -11,17 +11,17 @@ export async function jsonExport(data: string[][], fileName: string) {
 
     if (rowIndex === 0) {
       excelRow.eachCell((cell) => {
-        cell.font = { color: { argb: 'FFFFFFFF' }, size: 11 };
+        cell.font = { color: { argb: "FFFFFFFF" }, size: 11 };
         cell.fill = {
-          type: 'pattern',
-          pattern: 'solid',
-          fgColor: { argb: 'FF292664' },
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FF292664" },
         };
-        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+        cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
       });
     } else {
       excelRow.eachCell((cell) => {
-        cell.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+        cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
       });
     }
   });
@@ -39,7 +39,7 @@ export async function jsonExport(data: string[][], fileName: string) {
 
   const buffer = await workbook.xlsx.writeBuffer();
   const blob = new Blob([buffer], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
-  saveAs(blob, fileName + '.xlsx');
+  saveAs(blob, fileName + ".xlsx");
 }
