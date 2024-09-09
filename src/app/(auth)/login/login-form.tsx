@@ -45,6 +45,10 @@ function LoginForm() {
       if (response.status) {
         saveUserAuthInfo(response.data.user);
         push("/");
+        toast({
+          title: "Success!",
+          description: response.message,
+        });
       }
     } catch (error: any) {
       toast({
