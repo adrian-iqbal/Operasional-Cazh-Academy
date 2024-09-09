@@ -4,7 +4,7 @@ import useSystemTheme from "@/hooks/use-system-theme";
 
 const HeaderText = ({ partnerName }: { partnerName?: string }) => {
   const { theme } = useTheme();
-  const systemTheme = useSystemTheme();
+  const { systemTheme } = useSystemTheme();
 
   const currentTheme = theme === "system" ? systemTheme : theme;
 

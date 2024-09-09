@@ -18,7 +18,7 @@ const useSystemTheme = () => {
     };
   }, []);
 
-  return systemTheme;
+  return { systemTheme };
 };
 
 export default useSystemTheme;
