@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import useAuth from "@/lib/helpers/client/use-auth";
 import { userLogin } from "@/services/user-service";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   email: z.string().email("Invalid email address").min(1, "Email is required"),
@@ -23,10 +24,15 @@ const SubmitButton = ({ isLoading }: { isLoading: boolean }) => {
 };
 
 function LoginForm() {
+  const { toast } = useToast();
   const { push } = useRouter();
   const { saveUserAuthInfo } = useAuth();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
   });
 
   const handleSubmit = async () => {
@@ -41,7 +47,10 @@ function LoginForm() {
         push("/");
       }
     } catch (error: any) {
-      console.log("error client", error.message);
+      toast({
+        title: "An error occured!",
+        description: error.message,
+      });
     }
   };
 
