@@ -2,6 +2,7 @@
 import { ReactNode, useState, MouseEvent as ReactMouseEvent } from 'react';
 import Sidebar from './sidebar';
 import { useBreakpoint } from '@/hooks';
+import Footer from './footer';
 
 export default function BaseLayout({ children }: { children: ReactNode }) {
   const isLaptop = useBreakpoint('laptop');
@@ -26,7 +27,10 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
           isShowSidebar ? 'laptop:pl-64' : 'laptop:pl-0'
         }`}
       >
-        <div className="mx-auto">{children}</div>
+        <div className="mx-auto">
+          {children}
+          <Footer />
+        </div>
       </main>
     </div>
   );
