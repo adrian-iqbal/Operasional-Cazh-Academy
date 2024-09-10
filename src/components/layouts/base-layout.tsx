@@ -26,7 +26,7 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
           isShowSidebar ? 'laptop:pl-64' : 'laptop:pl-0'
         }`}
       >
-        <div className="mx-auto max-w-screen-xl">{children}</div>
+        <div className="mx-auto">{children}</div>
       </main>
     </div>
   );
