@@ -1,66 +1,44 @@
-"use client";
-import { Input } from "@/components/ui/input";
-import { Form, FormControl, FormLabel, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/button";
-import useAuth from "@/lib/helpers/client/use-auth";
-import { userLogin } from "@/services/user-service";
-import { useRouter } from "next/navigation";
-import { useToast } from "@/hooks/use-toast";
+'use client';
+import { Input } from '@/components/ui/input';
+import {
+  Form,
+  FormControl,
+  FormLabel,
+  FormField,
+  FormItem,
+  FormMessage,
+} from '@/components/ui/form';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@/components/ui/button';
+import { loginSchema } from '@/schemas';
+import { useFormStatus } from 'react-dom';
+import useActions from './actions';
 
-const formSchema = z.object({
-  email: z.string().email("Invalid email address").min(1, "Email is required"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-});
+const SubmitButton = () => {
+  const { pending } = useFormStatus();
 
-const SubmitButton = ({ isLoading }: { isLoading: boolean }) => {
   return (
-    <Button type="submit" className="w-full" isLoading={isLoading}>
+    <Button type="submit" className="w-full mt-4" isLoading={pending}>
       Login
     </Button>
   );
 };
 
 function LoginForm() {
-  const { toast } = useToast();
-  const { push } = useRouter();
-  const { saveUserAuthInfo } = useAuth();
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const loginAction = useActions();
+  const form = useForm<z.infer<typeof loginSchema>>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
   });
 
-  const handleSubmit = async () => {
-    try {
-      const response = await userLogin({
-        email: form.getValues("email"),
-        password: form.getValues("password"),
-      });
-
-      if (response.status) {
-        saveUserAuthInfo(response.data.user);
-        push("/");
-        toast({
-          title: "Success!",
-          description: response.message,
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "An error occured!",
-        description: error.message,
-      });
-    }
-  };
-
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-8">
+      <form action={loginAction} className="space-y-6">
         <FormField
           control={form.control}
           name="email"
@@ -87,7 +65,7 @@ function LoginForm() {
             </FormItem>
           )}
         />
-        <SubmitButton isLoading={form.formState.isSubmitting} />
+        <SubmitButton />
       </form>
     </Form>
   );
