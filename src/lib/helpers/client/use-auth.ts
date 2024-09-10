@@ -2,7 +2,6 @@
 import { useRouter } from 'next/navigation';
 import encryptData from '@/lib/encrypt';
 import decryptData from '@/lib/decrypt';
-
 export default function useAuth() {
   const router = useRouter();
 
