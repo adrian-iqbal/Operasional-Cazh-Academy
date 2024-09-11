@@ -4,7 +4,7 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { HomeLineIcon } from '@/components/icons/cazh-icon';
+import { HouseLine } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 
 interface BreadcrumbsRoute {
@@ -18,7 +18,7 @@ const Breadcrumbs = ({ route }: { route: BreadcrumbsRoute[] }) => {
       <BreadcrumbList>
         <BreadcrumbItem>
           <Link href="/">
-            <HomeLineIcon />
+            <HouseLine size={24} weight="duotone" />
           </Link>
         </BreadcrumbItem>
         <BreadcrumbSeparator />

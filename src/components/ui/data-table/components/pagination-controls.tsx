@@ -3,13 +3,8 @@
 import { useEffect, useState } from 'react';
 
 import useCurrentParams from '@/hooks/use-current-params';
-import { useBreakpoint } from '@/hooks/tailwind-breakpoint/index';
-
-import {
-  ArrowChevronLeftIcon,
-  ArrowChevronRightIcon,
-} from '@/components/icons/cazh-icon';
 import PaginationItem from './pagination-item';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react/dist/ssr';
 
 type PaginationType = {
   totalPageCount: number;
@@ -17,7 +12,7 @@ type PaginationType = {
 
 const PaginationControls = ({ totalPageCount }: PaginationType) => {
   const [pageNumbers, setPageNumbers] = useState<(number | string)[]>([]);
-  const isTablet = useBreakpoint('tablet');
+  const isTablet = true;
   const { currentParams, push } = useCurrentParams();
   const currentPageNumber = Number(currentParams.get('page'));
   const perPageParams = currentParams.get('perPage') ?? '10';
@@ -56,7 +51,7 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
             onClick={() => handleNavigatePageNumber(currentPageNumber - 1)}
             disabled={!hasPreviousPage}
           >
-            <ArrowChevronLeftIcon className="w-4 h-4" />
+            <CaretLeft className="w-4 h-4" />
           </button>
         </li>
         <ul className="flex items-center gap-1.5 tablet:gap-2.5 mx-2.5 tablet:mx-5">
@@ -99,7 +94,7 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
             onClick={() => handleNavigatePageNumber(currentPageNumber + 1)}
             disabled={!hasNextPage}
           >
-            <ArrowChevronRightIcon className="w-4 h-4" />
+            <CaretRight className="w-4 h-4" />
           </button>
         </li>
       </ul>

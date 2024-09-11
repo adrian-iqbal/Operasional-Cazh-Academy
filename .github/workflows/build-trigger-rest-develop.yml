@@ -1,0 +1,32 @@
+on:
+  push:
+    branches: [ develop ]
+
+name: Deploy "Cazh Operational Dashboard" to Develop Environment on Vercel
+
+jobs:
+  deploy:
+    name: Deploy "Cazh Partner Admin System" to Develop Environment
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Create .env
+      uses: SpicyPizza/create-envfile@v1
+      with:
+        envkey_NEXT_PUBLIC_NODE_ENV: production
+        envkey_NEXT_PUBLIC_PROJECT_NAME: Cazh Operational Dashboard
+        envkey_NEXT_PUBLIC_API_BASE_URL: https://dev-api.cazh.id
+        envkey_NEXT_PUBLIC_MAIN_BASIC: basic Mzg0ZTkxMjk3MjFjNzQxOTk5ZjE5NGQ0ZmIxZjM2YTQ2OGIwZjVmZTpiNTQ0ZjQ2NTlmNmYwNGZkOGRmODJjMGEyM2E1MTRkYjcyNmJiMzk0
+        envkey_NEXT_PUBLIC_ENCRYPTION_SECRET_KEY: ea5cc68e-7f11-4e41-8ef2-4cee4b5ebe31
+
+    - name: Deploy to Vercel
+      uses: amondnet/vercel-action@v20
+      with:
+        vercel-token: ${{ secrets.VERCEL_TOKEN }}
+        vercel-org-id: ${{ secrets.ORG_ID }}
+        vercel-project-id: ${{ secrets.PROJECT_ID }}
+        alias-domains: dev-operational.cazh.id
+        working-directory: ./
+        scope: ${{ secrets.TEAM_ID }}
+        github-comment: false

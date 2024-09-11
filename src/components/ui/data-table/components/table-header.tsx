@@ -2,11 +2,8 @@ import { JSX } from 'react';
 
 import useCurrentParams from '@/hooks/use-current-params';
 
-import {
-  ArrowUpIcon,
-  ChevronSelectorVerticalIcon,
-} from '@/components/icons/cazh-icon';
 import { ColumnType, TableHeaderProps } from '../data-table';
+import { ArrowUp, CaretUpDown } from '@phosphor-icons/react/dist/ssr';
 
 export default function TableHeader<T>({
   columns,
@@ -47,7 +44,7 @@ export default function TableHeader<T>({
       if (currentParams.get('sortBy') === getSortingKey(column)) {
         const isAsc = currentParams.get('sortOrder') === 'asc';
         return (
-          <ArrowUpIcon
+          <ArrowUp
             className={`w-4 h-4 text-icon group-hover:text-icon-hover ${
               isAsc ? 'rotate-180' : 'rotate-0'
             }`}
@@ -55,7 +52,7 @@ export default function TableHeader<T>({
         );
       }
       return (
-        <ChevronSelectorVerticalIcon className="w-4 h-4 text-icon group-hover:text-icon-hover" />
+        <CaretUpDown className="w-4 h-4 text-icon group-hover:text-icon-hover" />
       );
     }
     return <div />;
