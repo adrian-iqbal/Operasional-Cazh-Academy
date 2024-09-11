@@ -4,11 +4,11 @@ import { useState } from 'react';
 
 import { jsonExport } from '@/lib/helpers/json-export';
 import { Button } from '@/components/ui/button';
-import { DownloadIcon } from '@/components/icons/cazh-icon';
 
 import { useCurrentFilterDateParams } from '@/hooks/use-current-filter-date-params';
 import useFormattedData from '../../_hooks/use-formatted-data';
 import { PartnerDataType } from '../../partner';
+import { DownloadSimple } from '@phosphor-icons/react/dist/ssr';
 
 type PropsType = {
   data: PartnerDataType[] | undefined;
@@ -31,7 +31,7 @@ const HeaderActionButton = ({ data }: PropsType) => {
         {!!data?.length && (
           <Button variant="secondary" onClick={exportData} {...{ isLoading }}>
             <span>Export</span>
-            <DownloadIcon className="w-4 h-4" />
+            <DownloadSimple className="w-4 h-4" />
           </Button>
         )}
       </div>
