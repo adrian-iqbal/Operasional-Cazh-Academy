@@ -4,6 +4,7 @@ import { Inter as FontSans } from 'next/font/google';
 import '@/styles/globals.css';
 import { cn } from '@/lib/utils';
 import Provider from '@/providers';
+import { BaseLayout } from '@/components/layouts';
 
 const fontSans = FontSans({
   weight: ['400', '500', '600', '700'],
@@ -33,7 +34,9 @@ export default function RootLayout({
           fontSans.variable,
         )}
       >
-        <Provider>{children}</Provider>
+        <Provider>
+          <BaseLayout>{children}</BaseLayout>
+        </Provider>
         {/* <SpeedInsights /> */}
       </body>
     </html>

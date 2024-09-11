@@ -3,11 +3,19 @@ import HeaderIcon from './header-icon';
 import HeaderText from './header-text';
 import { cn } from '@/lib';
 
-const Header = ({ className }: { className?: string }) => {
+const Header = ({
+  className,
+  textClassName,
+  iconClassName,
+}: {
+  className?: string;
+  iconClassName?: string;
+  textClassName?: string;
+}) => {
   return (
     <div className={cn('flex items-center space-x-2', className)}>
-      <HeaderIcon />
-      <HeaderText />
+      <HeaderIcon {...{ iconClassName }} />
+      <HeaderText {...{ textClassName }} />
     </div>
   );
 };

@@ -1,16 +1,8 @@
-import { JSX } from 'react';
-
-import Image from 'next/image';
 import { CazhLogoColor } from '@/assets/svg';
+import { cn } from '@/lib';
 
-const HeaderIcon = ({ partnerLogo }: { partnerLogo?: string }): JSX.Element => {
-  if (partnerLogo) {
-    return (
-      <Image src={partnerLogo} height={44} width={44} alt="Partner Logo" />
-    );
-  }
-
-  return <CazhLogoColor className="h-10 w-10" />;
+const HeaderIcon = ({ iconClassName }: { iconClassName?: string }) => {
+  return <CazhLogoColor className={cn('h-10 w-10', iconClassName)} />;
 };
 
 export default HeaderIcon;
