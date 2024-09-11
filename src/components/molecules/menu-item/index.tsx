@@ -19,9 +19,11 @@ const Menu = ({
   isNavbar = false,
   subMenu,
   tabMenu,
+  collapsed,
 }: MenuItemType & {
   isNavbar?: boolean;
   subMenu?: boolean;
+  collapsed?: boolean;
 }) => {
   const pathname = usePathname();
   const isActive = useMemo(() => {
@@ -45,7 +47,7 @@ const Menu = ({
         className={`h-5 w-5 ${isActive ? 'text-primary' : ''}`}
         weight={isActive ? 'fill' : 'duotone'}
       />
-      {label}
+      {!collapsed ? label : null}
     </Link>
   );
 };
@@ -56,12 +58,14 @@ export default function MenuItem({
   label,
   subMenus,
   isNavbar = false,
+  collapsed,
 }: MenuItemProps & {
   isNavbar?: boolean;
+  collapsed?: boolean;
 }) {
   const pathname = usePathname();
 
-  if (subMenus) {
+  if (subMenus && !collapsed) {
     return (
       <Accordion type="single" collapsible>
         <AccordionItem value={href} key={href}>
@@ -91,5 +95,5 @@ export default function MenuItem({
     );
   }
 
-  return <Menu {...{ href, Icon, label, isNavbar }} />;
+  return <Menu {...{ href, Icon, label, isNavbar, collapsed }} />;
 }
