@@ -106,6 +106,8 @@ const PartnerModal = ({
             action={(formData: FormData) =>
               editPartnerAction(formData, data.id)
             }
+            method="POST"
+            encType="multipart/form-data"
             className="space-y-6"
           >
             <FormField
@@ -156,7 +158,6 @@ const PartnerModal = ({
                   <FormControl>
                     <Select
                       onValueChange={(value: string) => {
-                        console.log('setting current params');
                         currentParams.set('provinceName', value);
                         replace();
                         field.onChange(value);
@@ -276,7 +277,13 @@ const PartnerModal = ({
                 <FormItem>
                   <FormLabel>Image</FormLabel>
                   <FormControl>
-                    <Input placeholder="Image" {...field} />
+                    <Input
+                      placeholder="Image"
+                      {...field}
+                      // type="file"
+                      // accept="image/*"
+                      // {...form.register('image')}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -289,7 +296,13 @@ const PartnerModal = ({
                 <FormItem>
                   <FormLabel>Image Header Printer</FormLabel>
                   <FormControl>
-                    <Input placeholder="Image Header Printer" {...field} />
+                    <Input
+                      placeholder="Image Header Printer"
+                      {...field}
+                      // type="file"
+                      // accept="image/*"
+                      // {...form.register('imageHeaderPrinter')}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
