@@ -43,7 +43,7 @@ export const Search: FC<SearchProps> = ({
     }, debounce);
 
     return () => clearTimeout(timeout);
-  }, [searchQuery]);
+  }, [searchQuery, debounce, onChange]);
 
   return (
     <div
