@@ -17,3 +17,8 @@ export type CityResponseType = {
   message: string;
   data: CityType[];
 };
+
+export type PackageType = {
+  id: string;
+  name: string;
+};

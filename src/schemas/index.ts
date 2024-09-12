@@ -1,4 +1,4 @@
 import { loginSchema } from './auth-schema';
-import { addPartnerSchema } from './partner-schema';
+import { addPartnerSchema, editPartnerSchema } from './partner-schema';
 
-export { loginSchema, addPartnerSchema };
+export { loginSchema, addPartnerSchema, editPartnerSchema };

@@ -12,7 +12,6 @@ import {
 import { PartnerByIdResponseType } from '../../../partner';
 import PartnerModal from '../../_modal/partner-modal';
 import { Params } from '../../page';
-import ButtonEditPartner from './button-edit-partner';
 import ButtonExtendPackage from './button-extend-package';
 import ButtonImplementPackage from './button-implement-package';
 

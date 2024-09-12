@@ -95,12 +95,15 @@ export const partnerPackageList = async () => {
       url: `v1/partner/package`,
     });
     return partner;
-  } catch (error: any) {
-    throw handleErrorResponse({ error });
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
   }
 };
 
-export const editPartner = async (id: string, body: any) => {
+export const editPartner = async (
+  id: string,
+  body: Record<string, unknown>,
+) => {
   try {
     if (id) {
       const partner = await fetchServer().post({
