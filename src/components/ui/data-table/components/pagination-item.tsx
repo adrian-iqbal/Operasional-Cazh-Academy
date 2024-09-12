@@ -5,10 +5,10 @@ import { useState } from 'react';
 import useCurrentParams from '@/hooks/use-current-params';
 
 import {
-  DotsHorizontal,
-  DoubleChevronLeftIcon,
-  DoubleChevronRightIcon,
-} from '@/components/icons/cazh-icon';
+  CaretDoubleLeft,
+  CaretDoubleRight,
+  DotsThree,
+} from '@phosphor-icons/react/dist/ssr';
 
 type PropsType = {
   pageNumber: number | string;
@@ -35,16 +35,16 @@ const PaginationItem = ({ index, pageNumber, totalPageCount }: PropsType) => {
     }
     if (isPaginationHovered && index === 0) {
       return (
-        <DoubleChevronLeftIcon className="w-4 h-4 text-icon hover:text-accent" />
+        <CaretDoubleLeft className="w-4 h-4 text-icon hover:text-accent" />
       );
     }
     if (isPaginationHovered && index !== 0) {
       return (
-        <DoubleChevronRightIcon className="w-4 h-4 text-icon hover:text-accent" />
+        <CaretDoubleRight className="w-4 h-4 text-icon hover:text-accent" />
       );
     }
 
-    return <DotsHorizontal className="w-4 h-4 text-icon hover:text-accent" />;
+    return <DotsThree className="w-4 h-4 text-icon hover:text-accent" />;
   };
 
   const handlePaginationClick = (page: number | string, index: number) => {

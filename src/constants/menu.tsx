@@ -1,0 +1,48 @@
+import { MenuItemProps } from '@/types/menu';
+import {
+  SquaresFour,
+  Buildings,
+  Cards,
+  ShoppingCartSimple,
+  MoneyWavy,
+  UserCircleGear,
+  GearSix,
+  UserCircle,
+  UserSound,
+  UserSwitch,
+  ClockCounterClockwise,
+  Key,
+  DeviceMobileCamera,
+  IdentificationCard,
+} from '@phosphor-icons/react/dist/ssr';
+
+const menu: MenuItemProps[] = [
+  { label: 'Dashboard', href: '/', Icon: SquaresFour },
+  { label: 'Partner', href: '/partner', Icon: Buildings },
+  { label: 'Card', href: '/card', Icon: Cards },
+  { label: 'Order', href: '/order', Icon: ShoppingCartSimple },
+  { label: 'Package', href: '/package', Icon: MoneyWavy },
+  {
+    label: 'User Management',
+    href: '/user-management',
+    Icon: UserCircleGear,
+    subMenus: [
+      { label: 'Sales', href: '/user-management/sales', Icon: UserSound },
+      { label: 'User', href: '/user-management/user', Icon: UserCircle },
+      { label: 'Client', href: '/user-management/client', Icon: UserSwitch },
+    ],
+  },
+  { label: 'Setting', href: '/setting', Icon: GearSix },
+  {
+    label: 'Log',
+    href: '/log',
+    Icon: ClockCounterClockwise,
+    subMenus: [
+      { label: 'OTP', href: '/log/otp', Icon: Key },
+      { label: 'PIN', href: '/log/pin', Icon: DeviceMobileCamera },
+      { label: 'Card PIN', href: '/log/card-pin', Icon: IdentificationCard },
+    ],
+  },
+];
+
+export default menu;

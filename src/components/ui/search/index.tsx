@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 
-import { CloseIcon, SearchIcon } from '@/components/icons/cazh-icon';
+import { MagnifyingGlass, XCircle } from '@phosphor-icons/react/dist/ssr';
 
 export type SearchProps = {
   value: string | number;
@@ -51,7 +51,7 @@ export const Search: FC<SearchProps> = ({
         isFocused && 'shadow'
       } ${containerClassName}`}
     >
-      <SearchIcon className="h-5 w-5 ml-4 text-gray-300" />
+      <MagnifyingGlass className="h-5 w-5 ml-4 text-gray-300" />
       <input
         type="text"
         placeholder={placeholder}
@@ -69,7 +69,7 @@ export const Search: FC<SearchProps> = ({
             onChange?.('');
           }}
         >
-          <CloseIcon />
+          <XCircle />
         </button>
       )}
     </div>

@@ -1,11 +1,7 @@
 'use client';
 
+import { CazhLogoColor, CazhTextColor, CazhTextWhite } from '@/assets/svg';
 import { useTheme } from 'next-themes';
-import {
-  CazhLogoColor,
-  CazhTextColor,
-  CazhTextWhite,
-} from '@/components/icons/logo-brand';
 
 const Footer = () => {
   const { resolvedTheme } = useTheme();
