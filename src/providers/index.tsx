@@ -5,6 +5,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from './theme-provider';
 import { UserStoreProvider } from './user-store-provider';
 import { Toaster } from '@/components/ui/toaster';
+import { SidebarStoreProvider } from './sidebar-store-provider';
 
 export default function Provider({ children }: { children: ReactNode }) {
   return (
@@ -15,8 +16,10 @@ export default function Provider({ children }: { children: ReactNode }) {
       disableTransitionOnChange
     >
       <UserStoreProvider>
-        <Toaster />
-        <TooltipProvider>{children}</TooltipProvider>
+        <SidebarStoreProvider>
+          <Toaster />
+          <TooltipProvider>{children}</TooltipProvider>
+        </SidebarStoreProvider>
       </UserStoreProvider>
     </ThemeProvider>
   );

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { formatDateGeneral } from '@/lib/helpers/formate-date-general';
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 
 import { getCurrentMonthDate } from '@/lib/helpers/get-current-month-date';
 
@@ -17,8 +17,14 @@ export const useCurrentFilterDateParams = (): DateFilterParamsType => {
   const startDateParam = currentParams.get('startDate');
   const endDateParam = currentParams.get('endDate');
 
-  const startDate = useMemo(() => startDateParam ?? firstDay, [startDateParam]);
-  const endDate = useMemo(() => endDateParam ?? lastDay, [endDateParam]);
+  const startDate = useMemo(
+    () => startDateParam ?? firstDay,
+    [startDateParam, firstDay],
+  );
+  const endDate = useMemo(
+    () => endDateParam ?? lastDay,
+    [endDateParam, lastDay],
+  );
   let dateForExport = formatDateGeneral(new Date().toLocaleDateString(), true);
 
   if (startDateParam && endDateParam) {

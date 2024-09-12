@@ -1,5 +1,3 @@
-import React from 'react';
-
 import useCurrentParams from '@/hooks/use-current-params';
 
 import { EmptyIllustration } from '@/assets/svg';

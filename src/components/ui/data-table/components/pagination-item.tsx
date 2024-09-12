@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 
 import {
   CaretDoubleLeft,

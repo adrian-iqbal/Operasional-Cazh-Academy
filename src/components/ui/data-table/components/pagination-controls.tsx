@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 import PaginationItem from './pagination-item';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react/dist/ssr';
 
@@ -33,7 +33,7 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
     if (endNumber < totalPageCount - 1) numbers.push('...');
 
     setPageNumbers(numbers);
-  }, [totalPageCount, isTablet, currentPageNumber]);
+  }, [totalPageCount, isTablet, currentPageNumber, startNumber, endNumber]);
 
   const handleNavigatePageNumber = (page: number) => {
     currentParams.set('page', page.toString());

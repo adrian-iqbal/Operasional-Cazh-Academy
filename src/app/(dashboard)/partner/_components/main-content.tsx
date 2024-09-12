@@ -2,7 +2,7 @@
 
 // import { useState } from 'react';
 
-// import { AddPartnerModal } from '../_modal/add-partner-modal'
+import AddPartnerModal from '../_modal/add-partner-modal';
 import { type PartnerDataType, PartnerSummaryType } from '../partner';
 import PartnerSummary from './partner-summary';
 import PartnerTable from './partner-table';
@@ -23,9 +23,8 @@ const MainContent = ({
         <HeaderActionButton {...{ data }} />
       </SectionHeader>
       <PartnerSummary {...{ partnerSummary }} />
+      <AddPartnerModal />
       <PartnerTable {...{ data }} />
-
-      {/* <AddPartnerModal {...{ isVisible, setIsVisible }} /> */}
     </>
   );
 };

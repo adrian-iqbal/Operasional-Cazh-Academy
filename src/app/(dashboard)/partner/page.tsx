@@ -32,7 +32,7 @@ const PartnerPage = async ({
 
   return (
     <>
-      <SectionWrapper totalData={partnerData?.data?.count} isWithFooter={false}>
+      <SectionWrapper totalData={partnerData?.data?.count}>
         <MainContent {...{ data, partnerSummary }} />
       </SectionWrapper>
     </>
