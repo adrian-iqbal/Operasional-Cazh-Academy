@@ -10,7 +10,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { PartnerByIdResponseType } from '../../../partner';
-// import PartnerModal from '../../_modal/partner-modal';
+import PartnerModal from '../../_modal/partner-modal';
 import { Params } from '../../page';
 import ButtonEditPartner from './button-edit-partner';
 import ButtonExtendPackage from './button-extend-package';
@@ -191,15 +191,13 @@ export default async function PartnerDetailInfo({
               })}
             </div>
             <div className="flex flex-col space-y-4">
-              <ButtonEditPartner />
+              <PartnerModal {...{ data: info, provinces, cities, packages }} />
               <ButtonImplementPackage {...{ data: info }} />
               <ButtonExtendPackage {...{ data: info }} />
             </div>
           </div>
         )}
       </div>
-
-      {/* <PartnerModal {...{ data: info, provinces, cities, packages }} /> */}
     </div>
   );
 }

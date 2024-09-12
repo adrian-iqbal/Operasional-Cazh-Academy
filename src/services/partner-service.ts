@@ -98,3 +98,18 @@ export const partnerPackageList = async () => {
     throw handleErrorResponse({ error });
   }
 };
+
+export const editPartner = async (id: string, body: any) => {
+  try {
+    if (id) {
+      const partner = await fetchServer().post({
+        url: `v1/partner/${id}`,
+        body,
+      });
+      return partner;
+    }
+    return null;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

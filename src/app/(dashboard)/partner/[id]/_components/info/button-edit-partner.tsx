@@ -1,5 +1,5 @@
 'use client';
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 import { Button } from '@/components/ui/button';
 
 const ButtonEditPartner = () => {
