@@ -1,6 +1,5 @@
-import useCurrentParams from '@/hooks/use-current-params';
-
 import { EmptyIllustration } from '@/assets/svg';
+import { useCurrentParams } from '@/hooks';
 
 export type EmptyStateType = { title: string; description: string };
 
