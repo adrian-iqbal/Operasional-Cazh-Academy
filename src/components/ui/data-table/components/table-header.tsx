@@ -1,6 +1,6 @@
 import { JSX } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 
 import { ColumnType, TableHeaderProps } from '../data-table';
 import { ArrowUp, CaretUpDown } from '@phosphor-icons/react/dist/ssr';

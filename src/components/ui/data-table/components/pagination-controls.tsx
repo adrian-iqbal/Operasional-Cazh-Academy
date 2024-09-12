@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 import PaginationItem from './pagination-item';
 import { CaretLeft, CaretRight } from '@phosphor-icons/react/dist/ssr';
 

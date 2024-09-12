@@ -1,7 +1,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
 
-export default function useCurrentParams() {
+export function useCurrentParams() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const currentParams = new URLSearchParams(Array.from(searchParams.entries()));

@@ -2,7 +2,7 @@
 
 import { PropsWithChildren } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 import PaginationControls from '@/components/ui/data-table/components/pagination-controls';
 
 import Footer from '@/components/layouts/footer';
