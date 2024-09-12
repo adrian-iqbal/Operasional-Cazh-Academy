@@ -1,7 +1,7 @@
 'use client';
 import { ReactNode, Suspense } from 'react';
 import Sidebar from './sidebar';
-import Footer from './footer';
+// import Footer from './footer';
 import { useUser } from '@/hooks';
 import Loading from '@/app/(dashboard)/loading';
 

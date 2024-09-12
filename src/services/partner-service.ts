@@ -84,8 +84,8 @@ export const getPartnerById = async (
       url: `v1/partner/${id}`,
     });
     return response;
-  } catch (error: any) {
-    throw handleErrorResponse({ error });
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
   }
 };
 
