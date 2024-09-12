@@ -17,8 +17,14 @@ export const useCurrentFilterDateParams = (): DateFilterParamsType => {
   const startDateParam = currentParams.get('startDate');
   const endDateParam = currentParams.get('endDate');
 
-  const startDate = useMemo(() => startDateParam ?? firstDay, [startDateParam]);
-  const endDate = useMemo(() => endDateParam ?? lastDay, [endDateParam]);
+  const startDate = useMemo(
+    () => startDateParam ?? firstDay,
+    [startDateParam, firstDay],
+  );
+  const endDate = useMemo(
+    () => endDateParam ?? lastDay,
+    [endDateParam, lastDay],
+  );
   let dateForExport = formatDateGeneral(new Date().toLocaleDateString(), true);
 
   if (startDateParam && endDateParam) {
