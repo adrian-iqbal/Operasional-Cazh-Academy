@@ -1,10 +1,11 @@
 'use server';
 import {
+  PartnerByIdResponseType,
   PartnerListResponseType,
   PartnerSummaryResponseType,
 } from '@/app/(dashboard)/partner/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
-import fetchServer from '@/lib/helpers/server/fetchServer';
+import fetchServer from '@/lib/helpers/server/fetch-server';
 
 export const partnerList = async ({
   page = 1,
@@ -43,5 +44,57 @@ export const getAllPartner = async ({
     return partner;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const extendPartnerPackage = async (id: string) => {
+  try {
+    if (id) {
+      const partner = await fetchServer().get({
+        url: `v1/partner/${id}/extend_package`,
+      });
+      return partner;
+    }
+    return null;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const implementPartnerPackage = async (id: string) => {
+  try {
+    if (id) {
+      const partner = await fetchServer().get({
+        url: `v1/partner/${id}/implement_package`,
+      });
+      return partner;
+    }
+    return null;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const getPartnerById = async (
+  id: string,
+): Promise<PartnerByIdResponseType> => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${id}`,
+    });
+    return response;
+  } catch (error: any) {
+    throw handleErrorResponse({ error });
+  }
+};
+
+export const partnerPackageList = async () => {
+  try {
+    const partner = await fetchServer().get({
+      url: `v1/partner/package`,
+    });
+    return partner;
+  } catch (error: any) {
+    throw handleErrorResponse({ error });
   }
 };

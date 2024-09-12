@@ -16,7 +16,7 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
       <main className="transition-all laptop:pl-64">
         <div className="mx-auto">
           <Suspense fallback={<Loading />}>{children}</Suspense>
-          <Footer />
+          {/* <Footer /> */}
         </div>
       </main>
     </div>
