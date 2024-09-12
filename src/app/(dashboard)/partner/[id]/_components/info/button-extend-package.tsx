@@ -1,9 +1,9 @@
 'use client';
 import { extendPartnerPackage } from '@/services/partner-service';
-import { useSnackbarService } from '@/services/use-snackbar-service';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { PartnerByIdType } from '../../../partner';
+import { useToast } from '@/hooks';
 
 type Props = {
   data: PartnerByIdType;
@@ -11,7 +11,7 @@ type Props = {
 
 const ButtonExtendPackage = ({ data }: Props) => {
   const router = useRouter();
-  const snackbar = useSnackbarService();
+  const { toast } = useToast();
 
   if (!data?.packageData?.isDefault) {
     return (
@@ -20,11 +20,11 @@ const ButtonExtendPackage = ({ data }: Props) => {
         onClick={() =>
           extendPartnerPackage(data?.id)
             .then((response) => {
-              snackbar.success(response.message);
+              toast({ title: response.message });
               router.refresh();
             })
             .catch((error) => {
-              snackbar.error(error.message);
+              toast({ title: error.message, variant: 'destructive' });
             })
         }
       >

@@ -2,8 +2,8 @@
 import { Button } from '@/components/ui/button';
 import { PartnerByIdType } from '../../../partner';
 import { implementPartnerPackage } from '@/services/partner-service';
-import { useSnackbarService } from '@/services/use-snackbar-service';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks';
 
 type Props = {
   data: PartnerByIdType;
@@ -11,7 +11,7 @@ type Props = {
 
 const ButtonImplementPackage = ({ data }: Props) => {
   const router = useRouter();
-  const snackbar = useSnackbarService();
+  const { toast } = useToast();
 
   if (data?.package !== data?.currentPackage) {
     return (
@@ -20,11 +20,11 @@ const ButtonImplementPackage = ({ data }: Props) => {
         onClick={() =>
           implementPartnerPackage(data?.id)
             .then((response) => {
-              snackbar.success(response.message);
+              toast({ title: response.message });
               router.refresh();
             })
             .catch((error) => {
-              snackbar.error(error.message);
+              toast({ title: error.message, variant: 'destructive' });
             })
         }
       >
