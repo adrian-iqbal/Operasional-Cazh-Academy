@@ -37,6 +37,7 @@ import {
 } from '@/components/ui/select';
 import useActions from './actions';
 import { useFormStatus } from 'react-dom';
+import { useCurrentParams } from '@/hooks';
 
 interface PartnerModalProps {
   data: PartnerByIdType;
@@ -66,6 +67,7 @@ const PartnerModal = ({
   packages,
 }: PartnerModalProps) => {
   const { editPartnerAction } = useActions();
+  const { currentParams, replace } = useCurrentParams();
 
   const form = useForm<z.infer<typeof editPartnerSchema>>({
     resolver: zodResolver(editPartnerSchema),
@@ -153,7 +155,12 @@ const PartnerModal = ({
                   <FormLabel>Province</FormLabel>
                   <FormControl>
                     <Select
-                      onValueChange={field.onChange}
+                      onValueChange={(value: string) => {
+                        console.log('setting current params');
+                        currentParams.set('provinceName', value);
+                        replace();
+                        field.onChange(value);
+                      }}
                       defaultValue={field.value}
                       name="province"
                     >
