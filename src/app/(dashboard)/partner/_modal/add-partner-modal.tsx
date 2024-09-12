@@ -1,7 +1,6 @@
 'use client';
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -25,8 +24,24 @@ import {
   FormItem,
   FormMessage,
 } from '@/components/ui/form';
+import { useFormStatus } from 'react-dom';
+import useActions from './actions';
+
+const SubmitButton = () => {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" isLoading={pending}>
+      Save
+    </Button>
+  );
+};
+
+const CancelButton = () => {
+  return <AlertDialogCancel>Cancel</AlertDialogCancel>;
+};
 
 const AddPartnerModal = () => {
+  const { addPartnerAction } = useActions();
   const form = useForm<z.infer<typeof addPartnerSchema>>({
     resolver: zodResolver(addPartnerSchema),
     defaultValues: {
@@ -36,6 +51,8 @@ const AddPartnerModal = () => {
       phone: '',
       pic: '',
       picPhone: '',
+      image:
+        'https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg',
     },
   });
   return (
@@ -53,7 +70,7 @@ const AddPartnerModal = () => {
         <Separator />
 
         <Form {...form}>
-          <form className="space-y-6">
+          <form action={addPartnerAction} className="space-y-6">
             <FormField
               control={form.control}
               name="name"
@@ -136,14 +153,12 @@ const AddPartnerModal = () => {
                 </FormItem>
               )}
             />
-            {/* <SubmitButton /> */}
+            <AlertDialogFooter>
+              <CancelButton />
+              <SubmitButton />
+            </AlertDialogFooter>
           </form>
         </Form>
-
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Save</AlertDialogAction>
-        </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );

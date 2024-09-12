@@ -1,5 +1,6 @@
 'use server';
 import {
+  PartnerDataType,
   PartnerListResponseType,
   PartnerSummaryResponseType,
 } from '@/app/(dashboard)/partner/partner';
@@ -41,6 +42,30 @@ export const getAllPartner = async ({
       url: `v1/partner?page=${page}&perPage=100`,
     });
     return partner;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const addPartner = async ({
+  data,
+}: {
+  data: {
+    name: string;
+    company: string;
+    address: string;
+    phone: string;
+    pic: string;
+    picPhone: string;
+    image: string;
+  };
+}): Promise<PartnerDataType> => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner`,
+      body: data,
+    });
+    return response;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });
   }
