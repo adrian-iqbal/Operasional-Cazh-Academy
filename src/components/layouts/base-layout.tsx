@@ -1,7 +1,7 @@
 'use client';
 import { ReactNode, Suspense } from 'react';
 import Sidebar from './sidebar';
-import Footer from './footer';
+// import Footer from './footer';
 import { useUser } from '@/hooks';
 import Loading from '@/app/(dashboard)/loading';
 
@@ -16,7 +16,7 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
       <main className="transition-all laptop:pl-64">
         <div className="mx-auto">
           <Suspense fallback={<Loading />}>{children}</Suspense>
-          <Footer />
+          {/* <Footer /> */}
         </div>
       </main>
     </div>

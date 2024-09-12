@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { formatDateGeneral } from '@/lib/helpers/formate-date-general';
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 
 import { getCurrentMonthDate } from '@/lib/helpers/get-current-month-date';
 

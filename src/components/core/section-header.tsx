@@ -2,7 +2,7 @@
 
 import { PropsWithChildren } from 'react';
 
-import useCurrentParams from '@/hooks/use-current-params';
+import { useCurrentParams } from '@/hooks';
 import { usePathname } from 'next/navigation';
 import { Search } from '@/components/ui/search';
 import Breadcrumbs from '../ui/breadcrumbs';
