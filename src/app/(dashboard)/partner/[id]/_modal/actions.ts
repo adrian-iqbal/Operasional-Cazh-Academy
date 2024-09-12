@@ -1,8 +1,14 @@
 import { toast } from '@/hooks';
 import { editPartner } from '@/services';
+import { PartnerDataType } from '../../partner';
+
+interface EditPartnerResponse {
+  message: string;
+  data: PartnerDataType;
+}
 
 export default function useActions() {
-  const editPartnerAction = async (formData: FormData) => {
+  const editPartnerAction = async (formData: FormData, id: string) => {
     try {
       const data = {
         name: formData.get('name') as string,
@@ -20,11 +26,15 @@ export default function useActions() {
         status: formData.get('status') as string,
       };
 
-      console.log(data);
+      const result: EditPartnerResponse | null = await editPartner(id, data);
+
+      if (!result) {
+        throw Error('Failed to update partner');
+      }
 
       toast({
-        title: 'Success!',
-        description: `Partner ${data.name} updated successfully`,
+        title: result.message,
+        description: `Partner ${result.data.name} updated successfully`,
       });
     } catch (error: unknown) {
       toast({

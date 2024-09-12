@@ -103,7 +103,7 @@ export const partnerPackageList = async () => {
 export const editPartner = async (
   id: string,
   body: Record<string, unknown>,
-) => {
+): Promise<{ data: PartnerDataType; message: string } | null> => {
   try {
     if (id) {
       const partner = await fetchServer().post({

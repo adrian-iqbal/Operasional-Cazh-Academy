@@ -102,7 +102,12 @@ const PartnerModal = ({
         <Separator />
 
         <Form {...form}>
-          <form action={editPartnerAction} className="space-y-6">
+          <form
+            action={(formData: FormData) =>
+              editPartnerAction(formData, data.id)
+            }
+            className="space-y-6"
+          >
             <FormField
               control={form.control}
               name="name"
