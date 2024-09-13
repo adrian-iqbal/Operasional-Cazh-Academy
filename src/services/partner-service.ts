@@ -4,6 +4,7 @@ import {
   PartnerDataType,
   PartnerListResponseType,
   PartnerSummaryResponseType,
+  PartnerCategoryStoreResponseType,
 } from '@/app/(dashboard)/partner/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
@@ -137,6 +138,56 @@ export const addPartner = async ({
       body: data,
     });
     return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const getPartnerCategoryStore =
+  async (): Promise<PartnerCategoryStoreResponseType> => {
+    try {
+      const response = await fetchServer().get({
+        url: `v1/partner/category_store`,
+      });
+      return response;
+    } catch (error) {
+      throw handleErrorResponse({ error: error as Error });
+    }
+  };
+
+export const getPartnerStoreListById = async ({
+  id = '',
+  page = 1,
+  perPage = 10,
+  keyword,
+}: {
+  id: string;
+  page: number;
+  perPage: number;
+  keyword: string;
+}) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${id}/store/paginate?page=${page}&perPage=${perPage}&keyword=${keyword}`,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerStoreDetail = async (
+  partnerId: string,
+  storeId: string,
+) => {
+  try {
+    if (partnerId && storeId) {
+      const response = await fetchServer().get({
+        url: `v1/partner/${partnerId}/store/${storeId}`,
+      });
+      return response;
+    }
+    return null;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });
   }

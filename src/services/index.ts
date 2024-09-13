@@ -8,6 +8,9 @@ import {
   getPartnerSummary,
   implementPartnerPackage,
   partnerList,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -24,4 +27,7 @@ export {
   provinceList,
   userChangePassword,
   userLogin,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
 };
