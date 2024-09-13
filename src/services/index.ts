@@ -12,7 +12,7 @@ import {
   getPartnerStoreListById,
   partnerStoreDetail,
   addPartnerStore,
-  editPartnerStore
+  editPartnerStore,
   getPartnerBankingById,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';

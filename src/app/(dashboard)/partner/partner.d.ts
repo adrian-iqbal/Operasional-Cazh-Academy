@@ -101,6 +101,27 @@ export type PartnerSummaryResponseType = {
   data: PartnerSummaryType;
 };
 
+export type PartnerStoreType = {
+  id: string;
+  createdAt?: string;
+  name: string;
+  address: string;
+  phone: string;
+  pic: string;
+  picPhone: string;
+  category: string;
+  isRetailStore: boolean;
+  enablePpob: boolean;
+  roundType: string;
+  round: number;
+  enableTaxStore: boolean;
+  enableDailyLimit: boolean;
+  taxStoreName: string;
+  taxStorePercent: number;
+  footerPrinter: string[];
+  status: string;
+};
+
 export type PartnerByIdType = {
   id: string;
   client: {

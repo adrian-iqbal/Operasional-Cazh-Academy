@@ -57,11 +57,9 @@ export const addPartnerStoreSchema = z.object({
   status: z.string({ required_error: 'Status wajib diisi' }),
 });
 
-
 export const partnerBankingSchema = z.object({
   type: z.string({ required_error: 'Tipe wajib diisi' }),
   clientId: z.string({ required_error: 'Client ID wajib diisi' }),
   clientSecret: z.string({ required_error: 'Client Secret wajib diisi' }),
   url: z.string({ required_error: 'URL wajib diisi' }),
-
 });
