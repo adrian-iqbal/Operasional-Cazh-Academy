@@ -24,12 +24,12 @@ const Configuration: UserConfig = {
     'type-empty': [2, 'never'],
     'subject-empty': [2, 'never'],
     'subject-case': [2, 'always', ['sentence-case', 'lower-case']],
-    'scope-case': [2, 'always', ['upper-case']],
+    'scope-case': [2, 'always', ['upper-case', 'lower-case']],
     'scope-empty': [0, 'never'], // Set to 0 to make it optional
   },
   parserPreset: {
     parserOpts: {
-      headerPattern: /^(?:\[(\w+-\d+)\] )?(\w+)(?:\((.*)\))?: (.+)$/,
+      headerPattern: /^(?:\[(\w+-\d+)\] - )?(\w+)(?: \(([^)]+)\))?: (.+)$/,
       headerCorrespondence: ['ticket', 'type', 'scope', 'subject'],
     },
   },
