@@ -33,7 +33,7 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
     if (endNumber < totalPageCount - 1) numbers.push('...');
 
     setPageNumbers(numbers);
-  }, [totalPageCount, isTablet, currentPageNumber]);
+  }, [totalPageCount, isTablet, currentPageNumber, startNumber, endNumber]);
 
   const handleNavigatePageNumber = (page: number) => {
     currentParams.set('page', page.toString());

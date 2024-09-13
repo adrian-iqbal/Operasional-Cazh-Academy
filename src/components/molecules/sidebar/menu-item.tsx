@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -9,48 +8,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { useMemo } from 'react';
-import { MenuItemProps, MenuItemType } from '@/types/menu';
-
-const Menu = ({
-  Icon,
-  href,
-  label,
-  isNavbar = false,
-  subMenu,
-  tabMenu,
-  collapsed,
-}: MenuItemType & {
-  isNavbar?: boolean;
-  subMenu?: boolean;
-  collapsed?: boolean;
-}) => {
-  const pathname = usePathname();
-  const isActive = useMemo(() => {
-    if (tabMenu && pathname.startsWith(href + '/')) return true;
-    return Boolean(href === pathname);
-  }, [tabMenu, href, pathname]);
-
-  return (
-    <Link
-      href={href ?? '/'}
-      className={cn(
-        'flex items-center px-3 py-2 text-sm transition-all',
-        isNavbar
-          ? 'mx-[-0.65rem] gap-4 rounded-xl hover:text-foreground'
-          : 'gap-3 rounded-md hover:text-primary',
-        isActive ? 'bg-primary/10 text-primary' : 'text-muted-foreground',
-        subMenu ? 'ml-4' : '',
-      )}
-    >
-      <Icon
-        className={`h-5 w-5 ${isActive ? 'text-primary' : ''}`}
-        weight={isActive ? 'fill' : 'duotone'}
-      />
-      {!collapsed ? label : null}
-    </Link>
-  );
-};
+import { MenuItemProps } from '@/types/menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useSidebar } from '@/hooks';
+import Menu from './menu';
 
 export default function MenuItem({
   Icon,
@@ -58,14 +24,13 @@ export default function MenuItem({
   label,
   subMenus,
   isNavbar = false,
-  collapsed,
 }: MenuItemProps & {
   isNavbar?: boolean;
-  collapsed?: boolean;
 }) {
   const pathname = usePathname();
+  const { collapsed } = useSidebar();
 
-  if (subMenus && !collapsed) {
+  if ((subMenus && !collapsed) || (subMenus && isNavbar)) {
     return (
       <Accordion type="single" collapsible>
         <AccordionItem value={href} key={href}>
@@ -92,6 +57,26 @@ export default function MenuItem({
           ))}
         </AccordionItem>
       </Accordion>
+    );
+  }
+
+  if (subMenus && collapsed) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger>
+          <Menu
+            {...{ href, Icon, label, isNavbar, collapsed }}
+            active={pathname.includes(href)}
+          />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-40" side="right" sideOffset={8}>
+          {subMenus.map((sub) => (
+            <DropdownMenuItem asChild className="p-0 my-1" key={sub.label}>
+              <Menu {...sub} subMenu />
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
     );
   }
 

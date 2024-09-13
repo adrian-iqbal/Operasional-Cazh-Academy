@@ -5,7 +5,6 @@ import { useTheme } from 'next-themes';
 
 const Footer = () => {
   const { resolvedTheme } = useTheme();
-
   const isDark = resolvedTheme === 'dark';
 
   return (

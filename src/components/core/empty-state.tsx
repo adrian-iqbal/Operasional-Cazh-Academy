@@ -1,8 +1,5 @@
-import React from 'react';
-
-import { useCurrentParams } from '@/hooks';
-
 import { EmptyIllustration } from '@/assets/svg';
+import { useCurrentParams } from '@/hooks';
 
 export type EmptyStateType = { title: string; description: string };
 
