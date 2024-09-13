@@ -1,7 +1,7 @@
 'use client';
 
 import DataTable from '@/components/ui/data-table';
-
+import { PartnerStoreType } from '@/app/(dashboard)/partner/partner';
 import columns from './columns';
 import EmptyState from '@/components/core/empty-state';
 
@@ -20,8 +20,9 @@ const PartnerStoreTable = ({
   data,
   onItemClick,
 }: {
-  data: any | undefined;
-  onItemClick: (item: any) => void;
+  data: PartnerStoreType[];
+  onItemClick: (item: PartnerStoreType) => void;
+
 }) => {
   if (!data) return null;
 

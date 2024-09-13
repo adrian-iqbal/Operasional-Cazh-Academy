@@ -34,7 +34,7 @@ import {
   SelectValue,
   SelectGroup,
 } from '@/components/ui/select';
-import { PartnerCategoryStoreType } from '../../partner';
+import { PartnerCategoryStoreType, PartnerStoreType } from '../../partner';
 import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
 import { useRouter } from 'next/navigation';
@@ -42,34 +42,14 @@ import { useEffect, useState } from 'react';
 
 interface PartnerStoreModalProps {
   partnerId: string;
-  storeData: DetailStore;
+  storeData: PartnerStoreType;
   categoryStore: PartnerCategoryStoreType[];
-}
-
-interface DetailStore {
-  id: string;
-  name: string;
-  address: string;
-  phone: string;
-  pic: string;
-  picPhone: string;
-  category: string;
-  isRetailStore: boolean;
-  enablePpob: boolean;
-  roundType: string;
-  round: number;
-  enableTaxStore: boolean;
-  enableDailyLimit: boolean;
-  taxStoreName: string;
-  taxStorePercent: number;
-  footerPrinter: string[];
-  status: string;
 }
 
 interface PartnerStoreFormProps {
   categoryStore: PartnerCategoryStoreType[];
   partnerId: string;
-  detailStore?: DetailStore;
+  detailStore?: PartnerStoreType;
 }
 
 const SubmitButton = () => {
@@ -408,9 +388,8 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
 
               {footerPrinters &&
                 footerPrinters.map((_, index) => (
-                  <div className="flex gap-2">
+                  <div className="flex gap-2" key={index}>
                     <Input
-                      key={index}
                       placeholder="Footer Printer"
                       onChange={({ target }) => {
                         const newFooterPrinters = [...footerPrinters];
@@ -529,7 +508,7 @@ const DetailPartnerStoreModal = ({
   categoryStore,
   partnerId,
 }: {
-  storeData: DetailStore;
+  storeData: PartnerStoreType;
   categoryStore: PartnerCategoryStoreType[];
   partnerId: string;
 }) => {

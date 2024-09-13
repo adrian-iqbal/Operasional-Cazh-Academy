@@ -5,7 +5,7 @@ import {
   PartnerListResponseType,
   PartnerSummaryResponseType,
   PartnerCategoryStoreResponseType,
-  PartnerBankingByIdResponseType
+  PartnerBankingByIdResponseType,
 } from '@/app/(dashboard)/partner/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
@@ -213,7 +213,7 @@ export const editPartnerStore = async (
   partnerId: string,
   storeId: string,
   body: Record<string, unknown>,
-): Promise<any> => {
+) => {
   try {
     const response = await fetchServer().post({
       url: `v1/partner/${partnerId}/store/${storeId}`,
@@ -225,14 +225,16 @@ export const editPartnerStore = async (
   }
 };
 
-export const getPartnerBankingById = async (id: string): Promise<PartnerBankingByIdResponseType> => {
+export const getPartnerBankingById = async (
+  id: string,
+): Promise<PartnerBankingByIdResponseType> => {
   try {
     const response = await fetchServer().get({
       url: `v1/banking/${id}`,
-    })
-    return response
+    });
+    return response;
   } catch (error) {
-    throw handleErrorResponse({ error: error as Error })
+    throw handleErrorResponse({ error: error as Error });
   }
-}
+};
 
