@@ -1,5 +1,5 @@
 import { toast } from '@/hooks';
-import { editPartner } from '@/services';
+import { addPartnerStore, editPartner, editPartnerStore } from '@/services';
 import { PartnerDataType } from '../../partner';
 
 interface EditPartnerResponse {
@@ -45,5 +45,90 @@ export default function useActions() {
     }
   };
 
-  return { editPartnerAction };
+  const addPartnerStoreAction = async (
+    formData: FormData,
+    partnerId: string,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        address: formData.get('address') as string,
+        phone: formData.get('phone') as string,
+        pic: formData.get('pic') as string,
+        picPhone: formData.get('picPhone') as string,
+        category: formData.get('category') as string,
+        isRetailStore: formData.get('isRetailStore') === 'true',
+        enablePPOB: formData.get('enablePPOB') === 'true',
+        roundType: formData.get('roundType') as string,
+        round: Number(formData.get('round')),
+        enableTaxStore: formData.get('enableTaxStore') === 'true',
+        taxStorePercent: Number(formData.get('taxStorePercent')),
+        footerPrinter: formData.get('footerPrinter') as string,
+        status: formData.get('status') as string,
+      };
+
+      const result = await addPartnerStore(partnerId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner store');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner store ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const editPartnerStoreAction = async (
+    formData: FormData,
+    partnerId: string,
+    storeId: string,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        address: formData.get('address') as string,
+        phone: formData.get('phone') as string,
+        pic: formData.get('pic') as string,
+        picPhone: formData.get('picPhone') as string,
+        category: formData.get('category') as string,
+        isRetailStore: formData.get('isRetailStore') === 'on',
+        enablePpob: formData.get('enablePpob') === 'on',
+        roundType: formData.get('roundType') as string,
+        round: Number(formData.get('round')),
+        enableTaxStore: formData.get('enableTaxStore') === 'on',
+        enableDailyLimit: formData.get('enableDailyLimit') === 'on',
+        taxStoreName: formData.get('taxStoreName') as string,
+        taxStorePercent: Number(formData.get('taxStorePercent')),
+        footerPrinter: (formData.get('footerPrinter') as string).split(','),
+        status: formData.get('status') as string,
+      };
+
+      const result = await editPartnerStore(partnerId, storeId, data);
+
+      if (!result) {
+        throw Error('Failed to update partner store');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner store ${result.data.name} updated successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  return { editPartnerAction, addPartnerStoreAction, editPartnerStoreAction };
 }
