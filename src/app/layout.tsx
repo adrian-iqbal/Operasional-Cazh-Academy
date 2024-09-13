@@ -4,7 +4,8 @@ import { Inter as FontSans } from 'next/font/google';
 import '@/styles/globals.css';
 import { cn } from '@/lib/utils';
 import Provider from '@/providers';
-import { BaseLayout } from '@/components/layouts';
+import { BaseLayout, ConditionalWrapper } from '@/components/layouts';
+import { cookies } from 'next/headers';
 
 const fontSans = FontSans({
   weight: ['400', '500', '600', '700'],
@@ -25,6 +26,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isLoggedIn = !!cookies().get('operational_dashboard_access_token')
+    ?.value;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
@@ -35,7 +39,11 @@ export default function RootLayout({
         )}
       >
         <Provider>
-          <BaseLayout>{children}</BaseLayout>
+          <ConditionalWrapper
+            condition={isLoggedIn}
+            {...{ children }}
+            wrapper={(children) => <BaseLayout>{children}</BaseLayout>}
+          />
         </Provider>
         {/* <SpeedInsights /> */}
       </body>

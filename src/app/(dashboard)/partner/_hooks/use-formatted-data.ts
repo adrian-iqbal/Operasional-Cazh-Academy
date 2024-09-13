@@ -3,12 +3,12 @@ import { Dispatch, SetStateAction } from 'react';
 import { formatDateSeparator } from '@/lib/helpers/format-date-separator';
 
 import { getAllPartner } from '@/services/partner-service';
-import { useSnackbarService } from '@/services/use-snackbar-service';
+import { useToast } from '@/hooks';
 
 export default function useFormattedData(
   setIsLoading: Dispatch<SetStateAction<boolean>>,
 ) {
-  const snackbar = useSnackbarService();
+  const { toast } = useToast();
   let refetch = true;
   let page = 1;
 
@@ -73,20 +73,20 @@ export default function useFormattedData(
             }
           }
         } catch (error: unknown) {
-          if (error instanceof Error) {
-            snackbar.error(error.message);
-          } else {
-            snackbar.error('An unknown error occurred');
-          }
+          toast({
+            title: 'An error occured!',
+            description: 'An unknown error occurred',
+            variant: 'destructive',
+          });
         }
       } while (refetch);
     } catch (error: unknown) {
       setIsLoading(false);
-      if (error instanceof Error) {
-        snackbar.error(error.message);
-      } else {
-        snackbar.error('An unknown error occurred');
-      }
+      toast({
+        title: 'An error occured!',
+        description: 'An unknown error occurred',
+        variant: 'destructive',
+      });
     } finally {
       setIsLoading(false);
     }

@@ -16,11 +16,11 @@ export default function useUser() {
     [user],
   );
 
-  const logOut = useCallback(async () => {
+  const logOut = () => {
     // await userLogOut();
     localStorage.clear();
     replace('/logout');
-  }, [replace]);
+  };
 
   const logIn = useCallback(
     (userData: UserType) => {
