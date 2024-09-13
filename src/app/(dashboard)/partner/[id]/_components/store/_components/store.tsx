@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 
 import PartnerStoreModal from '../../../_modal/partner-store-modal';
 import PartnerStoreTable from '../store-table';
-import HeaderActionButton from '../store-table/header-action-button';
-import { PartnerCategoryStoreType } from '@/app/(dashboard)/partner/partner';
+import {
+  PartnerCategoryStoreType,
+  PartnerStoreType,
+} from '@/app/(dashboard)/partner/partner';
 
 export default function Store({
   partnerId,
@@ -15,8 +17,8 @@ export default function Store({
   categoryStore,
 }: {
   partnerId: string;
-  data: any;
-  storeData: any;
+  data: PartnerStoreType[];
+  storeData: PartnerStoreType;
   categoryStore: PartnerCategoryStoreType[];
 }) {
   const router = useRouter();
@@ -45,14 +47,9 @@ export default function Store({
     setIsVisible(true, item.id);
   };
 
-  const handleClose = () => {
-    setIsVisible(false);
-  };
-
   return (
     <div>
       <div className="px-4 pt-4">
-        {/* <HeaderActionButton {...{ setIsVisible }} /> */}
         <PartnerStoreModal {...{ categoryStore, partnerId, storeData }} />
       </div>
       <PartnerStoreTable {...{ data, onItemClick }} />

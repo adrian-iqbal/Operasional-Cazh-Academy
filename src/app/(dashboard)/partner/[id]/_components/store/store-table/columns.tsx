@@ -1,7 +1,8 @@
+import { PartnerStoreType } from '@/app/(dashboard)/partner/partner';
 import { Badge } from '@/components/ui/badge';
 import { ColumnType } from '@/components/ui/data-table/data-table';
 
-const columns: ColumnType<any>[] = [
+const columns: ColumnType<PartnerStoreType>[] = [
   {
     header: 'Date',
     accessorKey: 'createdAt',
