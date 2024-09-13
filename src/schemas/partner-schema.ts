@@ -31,3 +31,28 @@ export const editPartnerSchema = z.object({
   package: z.string({ required_error: 'Paket wajib diisi' }),
   status: z.string({ required_error: 'Status wajib diisi' }),
 });
+
+export const addPartnerStoreSchema = z.object({
+  name: z.string({ required_error: 'Nama wajib diisi' }),
+  address: z.string({ required_error: 'Alamat wajib diisi' }),
+  phone: z.string({ required_error: 'Nomor telepon wajib diisi' }),
+  pic: z.string({ required_error: 'PIC wajib diisi' }),
+  picPhone: z.string({ required_error: 'Nomor telepon PIC wajib diisi' }),
+  category: z.string({ required_error: 'Kategori wajib diisi' }),
+  isRetailStore: z
+    .boolean({ required_error: 'Toko wajib diisi' })
+    .default(false),
+  enablePpob: z.boolean({ required_error: 'PPOB wajib diisi' }).default(false),
+  roundType: z.string({ required_error: 'Pembulatan wajib diisi' }),
+  round: z.number({ required_error: 'Pembulatan wajib diisi' }),
+  enableTaxStore: z
+    .boolean({ required_error: 'Pajak wajib diisi' })
+    .default(false),
+  enableDailyLimit: z
+    .boolean({ required_error: 'Batas harian wajib diisi' })
+    .default(false),
+  taxStoreName: z.string({ required_error: 'Pajak wajib diisi' }),
+  taxStorePercent: z.number({ required_error: 'Pajak wajib diisi' }),
+  footerPrinter: z.string({ required_error: 'Footer printer wajib diisi' }),
+  status: z.string({ required_error: 'Status wajib diisi' }),
+});

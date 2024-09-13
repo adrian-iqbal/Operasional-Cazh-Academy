@@ -11,6 +11,8 @@ import {
   getPartnerCategoryStore,
   getPartnerStoreListById,
   partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -30,4 +32,6 @@ export {
   getPartnerCategoryStore,
   getPartnerStoreListById,
   partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore
 };
