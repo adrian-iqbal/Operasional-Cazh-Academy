@@ -4,6 +4,7 @@ import {
   PartnerDataType,
   PartnerListResponseType,
   PartnerSummaryResponseType,
+  PartnerBankingByIdResponseType
 } from '@/app/(dashboard)/partner/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
@@ -141,3 +142,14 @@ export const addPartner = async ({
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const getPartnerBankingById = async (id: string): Promise<PartnerBankingByIdResponseType> => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/banking/${id}`,
+    })
+    return response
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error })
+  }
+}

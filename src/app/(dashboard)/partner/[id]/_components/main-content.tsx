@@ -1,6 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Params } from '../page';
-// import PartnerDetailBanking from './banking'
+import PartnerDetailBanking from './banking';
 // import PartnerDetailCampaign from './campaign'
 // import PartnerDetailCashier from './cashier'
 import PartnerDetailInfo from './info';
@@ -23,7 +23,11 @@ const PartnerDetailContent = ({
       label: 'Info Partner',
       tabContent: <PartnerDetailInfo {...{ id, searchParams }} />,
     },
-    // { key: 'banking', label: 'Banking', tabContent: <PartnerDetailBanking {...{ id }} /> },
+    {
+      key: 'banking',
+      label: 'Banking',
+      tabContent: <PartnerDetailBanking {...{ id }} />,
+    },
     // { key: 'campaign', label: 'Campaign', tabContent: <PartnerDetailCampaign {...{ id }} /> },
     // { key: 'store', label: 'Store', tabContent: <PartnerDetailStore {...{ id, searchParams }} /> },
     // { key: 'cashier', label: 'Cashier', tabContent: <PartnerDetailCashier {...{ id }} /> },
