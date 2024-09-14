@@ -4,6 +4,7 @@ import DataTable from '@/components/ui/data-table';
 
 import useTableColumns from './columns';
 import EmptyState from '@/components/core/empty-state';
+import { PartnerCashierByIdType } from '@/app/(dashboard)/partner/partner';
 
 const ListEmptyComponent = () => {
   return (
@@ -16,11 +17,17 @@ const ListEmptyComponent = () => {
   );
 };
 
-const PartnerCashierTable = ({ data }: { data: any | undefined }) => {
+const PartnerCashierTable = ({
+  data,
+  onItemClick,
+}: {
+  data: PartnerCashierByIdType[];
+  onItemClick: (item: { id: string }) => void;
+}) => {
   const columns = useTableColumns();
   if (!data) return null;
 
-  return <DataTable {...{ data, columns, ListEmptyComponent }} />;
+  return <DataTable {...{ data, columns, ListEmptyComponent, onItemClick }} />;
 };
 
 export default PartnerCashierTable;

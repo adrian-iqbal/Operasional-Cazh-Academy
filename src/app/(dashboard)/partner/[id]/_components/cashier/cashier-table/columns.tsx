@@ -1,17 +1,18 @@
-import { useCurrentParams } from '@/hooks'
-import { Badge } from '@/components/ui/badge'
-import { Trash } from '@phosphor-icons/react/dist/ssr'
-import { ColumnType } from '@/components/ui/data-table/data-table'
+import { useCurrentParams } from '@/hooks';
+import { Badge } from '@/components/ui/badge';
+import { Trash } from '@phosphor-icons/react/dist/ssr';
+import { ColumnType } from '@/components/ui/data-table/data-table';
+import { PartnerCashierByIdType } from '@/app/(dashboard)/partner/partner';
 
 const useTableColumns = () => {
-  const { currentParams, push } = useCurrentParams()
+  const { currentParams, push } = useCurrentParams();
 
   const handleDeleteCashier = (id: string) => {
-    currentParams.set('selectedCashier', id)
-    push()
-  }
+    currentParams.set('selectedCashier', id);
+    push();
+  };
 
-  const columns: ColumnType<any>[] = [
+  const columns: ColumnType<PartnerCashierByIdType>[] = [
     {
       header: 'Date',
       accessorKey: 'createdAt',
@@ -54,9 +55,9 @@ const useTableColumns = () => {
         </div>
       ),
     },
-  ]
+  ];
 
-  return columns
-}
+  return columns;
+};
 
-export default useTableColumns
+export default useTableColumns;

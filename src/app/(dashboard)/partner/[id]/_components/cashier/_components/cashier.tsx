@@ -4,17 +4,20 @@ import React from 'react';
 import { useCurrentParams } from '@/hooks';
 import { useRouter } from 'next/navigation';
 
-// import { PartnerCashierModal } from '../../../_modal/partner-cashier-modal'
+import PartnerCashierModal from '../../../_modal/partner-cashier-modal';
 import PartnerCashierTable from '../cashier-table';
-import { PartnerCashierByIdType } from '@/app/(dashboard)/partner/partner';
+import {
+  PartnerCashierByIdType,
+  PartnerStoreType,
+} from '@/app/(dashboard)/partner/partner';
 
 type Props = {
   partnerId: string;
   data: PartnerCashierByIdType[];
-  storeListData: any;
+  storeListData: PartnerStoreType[];
 };
 
-const Cashier = ({ partnerId, data, storeListData }: Props) => {
+const Cashier = ({ data, storeListData, partnerId }: Props) => {
   const router = useRouter();
   const { currentParams, replace } = useCurrentParams();
   const isVisible =
@@ -36,12 +39,19 @@ const Cashier = ({ partnerId, data, storeListData }: Props) => {
     router.refresh();
   };
 
+  const onItemClick = (item: { id: string }) => {
+    currentParams.set('selectedCashier', item.id);
+    replace();
+    router.refresh();
+  };
+
   return (
-    <div>
-      <div className="px-4 pt-4"></div>
-      <PartnerCashierTable {...{ data }} />
-      {/* <PartnerCashierModal {...{ isVisible, handleClose, partnerId, storeListData }} /> */}
-    </div>
+    <>
+      <div className="px-4 pt-4">
+        <PartnerCashierModal {...{ partnerId, storeListData }} />
+      </div>
+      <PartnerCashierTable {...{ data, onItemClick }} />
+    </>
   );
 };
 
