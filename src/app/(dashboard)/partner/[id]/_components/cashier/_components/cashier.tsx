@@ -20,24 +20,24 @@ type Props = {
 const Cashier = ({ data, storeListData, partnerId }: Props) => {
   const router = useRouter();
   const { currentParams, replace } = useCurrentParams();
-  const isVisible =
-    currentParams.has('selectedCashier') ||
-    currentParams.get('isAddCashier') === 'true';
+  // const isVisible =
+  //   currentParams.has('selectedCashier') ||
+  //   currentParams.get('isAddCashier') === 'true';
 
-  const setIsVisible = (v: boolean) => {
-    if (v) {
-      currentParams.set('isAddCashier', 'true');
-    } else {
-      if (currentParams.has('selectedCashier')) {
-        currentParams.delete('selectedCashier');
-      }
-      if (currentParams.has('isAddCashier')) {
-        currentParams.delete('isAddCashier');
-      }
-    }
-    replace();
-    router.refresh();
-  };
+  // const setIsVisible = (v: boolean) => {
+  //   if (v) {
+  //     currentParams.set('isAddCashier', 'true');
+  //   } else {
+  //     if (currentParams.has('selectedCashier')) {
+  //       currentParams.delete('selectedCashier');
+  //     }
+  //     if (currentParams.has('isAddCashier')) {
+  //       currentParams.delete('isAddCashier');
+  //     }
+  //   }
+  //   replace();
+  //   router.refresh();
+  // };
 
   const onItemClick = (item: { id: string }) => {
     currentParams.set('selectedCashier', item.id);
