@@ -8,6 +8,12 @@ import {
   getPartnerSummary,
   implementPartnerPackage,
   partnerList,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore,
+  getPartnerBankingById,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -20,8 +26,14 @@ export {
   getPartnerSummary,
   implementPartnerPackage,
   partnerList,
+  getPartnerBankingById,
   permissionList,
   provinceList,
   userChangePassword,
   userLogin,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore
 };
