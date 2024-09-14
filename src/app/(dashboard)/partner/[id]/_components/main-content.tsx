@@ -1,12 +1,12 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Params } from '../page';
-// import PartnerDetailBanking from './banking'
+import PartnerDetailBanking from './banking';
 // import PartnerDetailCampaign from './campaign'
 import PartnerDetailCashier from './cashier';
 import PartnerDetailInfo from './info';
 // import PartnerDetailProduct from './product'
 // import PartnerDetailProductCategory from './product-category'
-// import PartnerDetailStore from './store'
+import PartnerDetailStore from './store';
 import SectionHeader from '@/components/core/section-header';
 
 const PartnerDetailContent = ({
@@ -23,7 +23,11 @@ const PartnerDetailContent = ({
       label: 'Info Partner',
       tabContent: <PartnerDetailInfo {...{ id, searchParams }} />,
     },
-    // { key: 'banking', label: 'Banking', tabContent: <PartnerDetailBanking {...{ id }} /> },
+    {
+      key: 'banking',
+      label: 'Banking',
+      tabContent: <PartnerDetailBanking {...{ id }} />,
+    },
     // { key: 'campaign', label: 'Campaign', tabContent: <PartnerDetailCampaign {...{ id }} /> },
     // { key: 'store', label: 'Store', tabContent: <PartnerDetailStore {...{ id, searchParams }} /> },
     {
@@ -31,6 +35,12 @@ const PartnerDetailContent = ({
       label: 'Cashier',
       tabContent: <PartnerDetailCashier {...{ id }} />,
     },
+    {
+      key: 'store',
+      label: 'Store',
+      tabContent: <PartnerDetailStore {...{ id, searchParams }} />,
+    },
+    // { key: 'cashier', label: 'Cashier', tabContent: <PartnerDetailCashier {...{ id }} /> },
     // { key: 'productCategory', label: 'Product Category', tabContent: <PartnerDetailProductCategory {...{ id }} /> },
     // { key: 'product', label: 'Product', tabContent: <PartnerDetailProduct {...{ id }} /> },
     // { key: 'setting', label: 'Setting', tabContent: <PartnerDetailSetting {...{ id }} /> },

@@ -12,6 +12,12 @@ import {
   partnerStoreList,
   addPartnerCashier,
   deletePartnerCashier,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore,
+  getPartnerBankingById,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -24,6 +30,7 @@ export {
   getPartnerSummary,
   implementPartnerPackage,
   partnerList,
+  getPartnerBankingById,
   permissionList,
   provinceList,
   userChangePassword,
@@ -32,4 +39,9 @@ export {
   partnerStoreList,
   addPartnerCashier,
   deletePartnerCashier,
+  getPartnerCategoryStore,
+  getPartnerStoreListById,
+  partnerStoreDetail,
+  addPartnerStore,
+  editPartnerStore,
 };
