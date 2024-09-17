@@ -1,5 +1,11 @@
 import { toast } from '@/hooks';
-import { addPartnerStore, editPartner, editPartnerStore } from '@/services';
+import {
+  addPartnerStore,
+  editPartner,
+  editPartnerStore,
+  addPartnerCashier,
+  deletePartnerCashier,
+} from '@/services';
 import { PartnerDataType } from '../../partner';
 
 interface EditPartnerResponse {
@@ -130,5 +136,65 @@ export default function useActions() {
     }
   };
 
-  return { editPartnerAction, addPartnerStoreAction, editPartnerStoreAction };
+  const addPartnerCashierAction = async (
+    formData: FormData,
+    partnerId: string,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        email: formData.get('email') as string,
+        storeId: formData.get('store') as string,
+      };
+
+      const result = await addPartnerCashier(partnerId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner cashier');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner cashier ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const deletePartnerCashierAction = async (
+    partnerId: string,
+    cashierId: string,
+  ) => {
+    try {
+      const result = await deletePartnerCashier(partnerId, cashierId);
+
+      if (!result) {
+        throw Error('Failed to delete partner cashier');
+      }
+
+      toast({
+        title: result.message,
+        description: `Cashier deleted successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  return {
+    editPartnerAction,
+    addPartnerStoreAction,
+    editPartnerStoreAction,
+    addPartnerCashierAction,
+    deletePartnerCashierAction,
+  };
 }
