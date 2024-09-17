@@ -24,6 +24,10 @@ import {
   editPartnerProductCategory,
   addPartnerProduct,
 } from './partner-service';
+import {
+  getPartnerCampaignById,
+  addPartnerCampaign,
+} from './partner-campaign-service';
 import { userChangePassword, userLogin } from './user-service';
 
 export {
@@ -54,4 +58,6 @@ export {
   addPartnerProductCategory,
   editPartnerProductCategory,
   addPartnerProduct,
+  getPartnerCampaignById,
+  addPartnerCampaign,
 };
