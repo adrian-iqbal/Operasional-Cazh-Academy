@@ -17,17 +17,11 @@ const ListEmptyComponent = () => {
   );
 };
 
-const PartnerCashierTable = ({
-  data,
-  onItemClick,
-}: {
-  data: PartnerCashierByIdType[];
-  onItemClick: (item: { id: string }) => void;
-}) => {
+const PartnerCashierTable = ({ data }: { data: PartnerCashierByIdType[] }) => {
   const columns = useTableColumns();
   if (!data) return null;
 
-  return <DataTable {...{ data, columns, ListEmptyComponent, onItemClick }} />;
+  return <DataTable {...{ data, columns, ListEmptyComponent }} />;
 };
 
 export default PartnerCashierTable;

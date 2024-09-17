@@ -34,6 +34,7 @@ import { Input } from '@/components/ui/input';
 import { useFormStatus } from 'react-dom';
 import { PartnerStoreType } from '../../partner';
 import useActions from './actions';
+import { useCurrentParams } from '@/hooks';
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -42,7 +43,15 @@ const SubmitButton = () => {
 };
 
 const CancelButton = () => {
-  return <AlertDialogCancel>Cancel</AlertDialogCancel>;
+  const { currentParams, replace } = useCurrentParams();
+
+  const onCancel = () => {
+    if (currentParams.has('selectedCashier')) {
+      currentParams.delete('selectedCashier');
+    }
+    replace();
+  };
+  return <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>;
 };
 
 const PartnerCashierForm = ({
@@ -155,6 +164,50 @@ const AddPartnerCashierModal = ({
   );
 };
 
+const DeletePartnerCashierModal = ({ partnerId }: { partnerId: string }) => {
+  const { currentParams } = useCurrentParams();
+  const { deletePartnerCashierAction } = useActions();
+  const form = useForm<z.infer<typeof addPartnerCashierSchema>>({
+    resolver: zodResolver(addPartnerCashierSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+    },
+  });
+
+  return (
+    <AlertDialog open={currentParams.has('selectedCashier')}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle className="text-destructive">
+            Delete Cashier
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            Are you sure you want to delete this cashier?
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+
+        <Form {...form}>
+          <form
+            action={() => {
+              deletePartnerCashierAction(
+                partnerId,
+                currentParams.get('selectedCashier') as string,
+              );
+            }}
+            className="space-y-6"
+          >
+            <AlertDialogFooter>
+              <CancelButton />
+              <SubmitButton />
+            </AlertDialogFooter>
+          </form>
+        </Form>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+};
+
 const PartnerCashierModal = ({
   partnerId,
   storeListData,
@@ -165,6 +218,7 @@ const PartnerCashierModal = ({
   return (
     <>
       <AddPartnerCashierModal {...{ partnerId, storeListData }} />
+      <DeletePartnerCashierModal {...{ partnerId }} />
     </>
   );
 };

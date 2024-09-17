@@ -4,6 +4,7 @@ import {
   editPartner,
   editPartnerStore,
   addPartnerCashier,
+  deletePartnerCashier,
 } from '@/services';
 import { PartnerDataType } from '../../partner';
 
@@ -165,10 +166,35 @@ export default function useActions() {
     }
   };
 
+  const deletePartnerCashierAction = async (
+    partnerId: string,
+    cashierId: string,
+  ) => {
+    try {
+      const result = await deletePartnerCashier(partnerId, cashierId);
+
+      if (!result) {
+        throw Error('Failed to delete partner cashier');
+      }
+
+      toast({
+        title: result.message,
+        description: `Cashier deleted successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
     editPartnerStoreAction,
     addPartnerCashierAction,
+    deletePartnerCashierAction,
   };
 }
