@@ -22,7 +22,6 @@ const PartnerStoreTable = ({
 }: {
   data: PartnerStoreType[];
   onItemClick: (item: PartnerStoreType) => void;
-
 }) => {
   if (!data) return null;
 
