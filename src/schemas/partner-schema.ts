@@ -63,3 +63,11 @@ export const partnerBankingSchema = z.object({
   clientSecret: z.string({ required_error: 'Client Secret wajib diisi' }),
   url: z.string({ required_error: 'URL wajib diisi' }),
 });
+
+export const addPartnerCashierSchema = z.object({
+  name: z.string({ required_error: 'Nama wajib diisi' }),
+  email: z
+    .string({ required_error: 'Email wajib diisi' })
+    .email('Email tidak valid'),
+  store: z.string({ required_error: 'Toko wajib diisi' }),
+});
