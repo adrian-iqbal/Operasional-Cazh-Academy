@@ -5,7 +5,7 @@ import PartnerDetailBanking from './banking';
 import PartnerDetailCashier from './cashier';
 import PartnerDetailInfo from './info';
 import PartnerDetailProduct from './product';
-// import PartnerDetailProductCategory from './product-category'
+import PartnerDetailProductCategory from './product-category';
 import PartnerDetailStore from './store';
 import SectionHeader from '@/components/core/section-header';
 
@@ -43,10 +43,16 @@ const PartnerDetailContent = ({
     // { key: 'cashier', label: 'Cashier', tabContent: <PartnerDetailCashier {...{ id }} /> },
     // { key: 'productCategory', label: 'Product Category', tabContent: <PartnerDetailProductCategory {...{ id }} /> },
     {
+      key: 'productCategory',
+      label: 'Product Category',
+      tabContent: <PartnerDetailProductCategory {...{ id }} />,
+    },
+    {
       key: 'product',
       label: 'Product',
       tabContent: <PartnerDetailProduct {...{ id }} />,
     },
+    // { key: 'product', label: 'Product', tabContent: <PartnerDetailProduct {...{ id }} /> },
     // { key: 'setting', label: 'Setting', tabContent: <PartnerDetailSetting {...{ id }} /> },
   ];
 

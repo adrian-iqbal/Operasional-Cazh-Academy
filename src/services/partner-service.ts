@@ -8,6 +8,7 @@ import {
   PartnerCategoryStoreResponseType,
   PartnerBankingByIdResponseType,
   PartnerProductCategoryByIdResponseType,
+  PartnerProductByIdResponseType,
 } from '@/app/(dashboard)/partner/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
@@ -295,12 +296,56 @@ export const getPartnerBankingById = async (
   }
 };
 
-export const getPartnerProductListById = async (
+export const getPartnerProductCategoryListById = async (
   partnerId: string,
 ): Promise<PartnerProductCategoryByIdResponseType> => {
   try {
     const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/category`,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const getPartnerProductListById = async (
+  partnerId: string,
+): Promise<PartnerProductByIdResponseType> => {
+  try {
+    const response = await fetchServer().get({
       url: `v1/partner/${partnerId}/product`,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const addPartnerProductCategory = async (
+  partnerId: string,
+  body: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/category`,
+      body,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const editPartnerProductCategory = async (
+  partnerId: string,
+  categoryId: string,
+  body: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/category/${categoryId}`,
+      body,
     });
     return response;
   } catch (error) {
