@@ -18,6 +18,9 @@ import {
   addPartnerStore,
   editPartnerStore,
   getPartnerBankingById,
+  getPartnerProductCategoryListById,
+  addPartnerProductCategory,
+  editPartnerProductCategory,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -44,4 +47,7 @@ export {
   partnerStoreDetail,
   addPartnerStore,
   editPartnerStore,
+  getPartnerProductCategoryListById,
+  addPartnerProductCategory,
+  editPartnerProductCategory,
 };

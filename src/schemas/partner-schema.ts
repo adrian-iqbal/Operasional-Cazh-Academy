@@ -71,3 +71,8 @@ export const addPartnerCashierSchema = z.object({
     .email('Email tidak valid'),
   store: z.string({ required_error: 'Toko wajib diisi' }),
 });
+
+export const addPartnerProductCategorySchema = z.object({
+  name: z.string({ required_error: 'Nama wajib diisi' }),
+  status: z.string({ required_error: 'Status wajib diisi' }).default('active'),
+});
