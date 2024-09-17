@@ -8,6 +8,7 @@ import {
   addPartnerProductCategory,
   editPartnerProductCategory,
   addPartnerProduct,
+  addPartnerCampaign,
 } from '@/services';
 import { PartnerDataType } from '../../partner';
 
@@ -287,6 +288,35 @@ export default function useActions() {
     }
   };
 
+  const addPartnerCampaignAction = async (
+    formData: FormData,
+    partnerId: string,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        image: formData.get('image') as string,
+      };
+
+      const result = await addPartnerCampaign(partnerId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner campaign');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner campaign ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -296,5 +326,6 @@ export default function useActions() {
     addPartnerProductCategoryAction,
     editPartnerProductCategoryAction,
     addPartnerProductAction,
+    addPartnerCampaignAction,
   };
 }
