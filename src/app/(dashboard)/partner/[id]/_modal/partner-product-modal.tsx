@@ -5,7 +5,7 @@ import {
   AlertDialogContent,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDescription,
+  AlertDialogDescription,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
@@ -192,7 +192,7 @@ const AddPartnerProductModal = ({
 
       <AlertDialogHeader>
         <AlertDialogTitle>Add Product</AlertDialogTitle>
-        <AlertDescription></AlertDescription>
+        <AlertDialogDescription></AlertDialogDescription>
       </AlertDialogHeader>
 
       <AlertDialogContent>
