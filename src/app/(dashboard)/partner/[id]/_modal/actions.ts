@@ -5,6 +5,9 @@ import {
   editPartnerStore,
   addPartnerCashier,
   deletePartnerCashier,
+  addPartnerProductCategory,
+  editPartnerProductCategory,
+  addPartnerProduct,
 } from '@/services';
 import { PartnerDataType } from '../../partner';
 
@@ -190,11 +193,108 @@ export default function useActions() {
     }
   };
 
+  const addPartnerProductCategoryAction = async (
+    formData: FormData,
+    partnerId: string,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        status: formData.get('status') as string,
+      };
+
+      const result = await addPartnerProductCategory(partnerId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner product category');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner product category ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const editPartnerProductCategoryAction = async (
+    partnerId: string,
+    productCategoryId: string,
+    formData: FormData,
+  ) => {
+    try {
+      const data = {
+        name: formData.get('name') as string,
+        status: formData.get('status') as string,
+      };
+
+      const result = await editPartnerProductCategory(
+        partnerId,
+        productCategoryId,
+        data,
+      );
+
+      if (!result) {
+        throw Error('Failed to update partner product category');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner product category ${result.data.name} updated successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const addPartnerProductAction = async (
+    formData: FormData,
+    partnerId: string,
+  ) => {
+    try {
+      const data = {
+        category: formData.get('category') as string,
+        name: formData.get('name') as string,
+        store: formData.get('store') as string,
+        image: formData.get('image') as string,
+      };
+
+      const result = await addPartnerProduct(partnerId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner product');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner product ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
     editPartnerStoreAction,
     addPartnerCashierAction,
     deletePartnerCashierAction,
+    addPartnerProductCategoryAction,
+    editPartnerProductCategoryAction,
+    addPartnerProductAction,
   };
 }

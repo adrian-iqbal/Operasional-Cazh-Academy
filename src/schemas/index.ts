@@ -6,6 +6,8 @@ import {
   addPartnerStoreSchema,
   partnerBankingSchema,
   addPartnerCashierSchema,
+  addPartnerProductCategorySchema,
+  partnerProductSchema,
 } from './partner-schema';
 
 export {
@@ -15,4 +17,6 @@ export {
   addPartnerStoreSchema,
   partnerBankingSchema,
   addPartnerCashierSchema,
+  addPartnerProductCategorySchema,
+  partnerProductSchema,
 };
