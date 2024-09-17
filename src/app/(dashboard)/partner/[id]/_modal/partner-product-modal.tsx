@@ -190,12 +190,11 @@ const AddPartnerProductModal = ({
         <Button>Add Product</Button>
       </AlertDialogTrigger>
 
-      <AlertDialogHeader>
-        <AlertDialogTitle>Add Product</AlertDialogTitle>
-        <AlertDialogDescription></AlertDialogDescription>
-      </AlertDialogHeader>
-
       <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Add Product</AlertDialogTitle>
+          <AlertDialogDescription></AlertDialogDescription>
+        </AlertDialogHeader>
         <PartnerProductForm
           {...{ partnerId, productCategoryData, storeData }}
         />
