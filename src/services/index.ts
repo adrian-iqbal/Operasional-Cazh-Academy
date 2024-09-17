@@ -22,6 +22,7 @@ import {
   getPartnerProductCategoryListById,
   addPartnerProductCategory,
   editPartnerProductCategory,
+  addPartnerProduct,
 } from './partner-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -52,4 +53,5 @@ export {
   getPartnerProductCategoryListById,
   addPartnerProductCategory,
   editPartnerProductCategory,
+  addPartnerProduct,
 };

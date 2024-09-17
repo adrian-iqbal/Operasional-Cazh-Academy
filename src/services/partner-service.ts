@@ -309,19 +309,6 @@ export const getPartnerProductCategoryListById = async (
   }
 };
 
-export const getPartnerProductListById = async (
-  partnerId: string,
-): Promise<PartnerProductByIdResponseType> => {
-  try {
-    const response = await fetchServer().get({
-      url: `v1/partner/${partnerId}/product`,
-    });
-    return response;
-  } catch (error) {
-    throw handleErrorResponse({ error: error as Error });
-  }
-};
-
 export const addPartnerProductCategory = async (
   partnerId: string,
   body: Record<string, unknown>,
@@ -346,6 +333,34 @@ export const editPartnerProductCategory = async (
     const response = await fetchServer().post({
       url: `v1/partner/${partnerId}/category/${categoryId}`,
       body,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const getPartnerProductListById = async (
+  partnerId: string,
+): Promise<PartnerProductByIdResponseType> => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/product`,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const addPartnerProduct = async (
+  partnerId: string,
+  data: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/product`,
+      body: data,
     });
     return response;
   } catch (error) {
