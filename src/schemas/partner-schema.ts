@@ -83,3 +83,4 @@ export const partnerProductSchema = z.object({
   store: z.string({ required_error: 'Toko wajib diisi' }),
   image: z.string({ required_error: 'Gambar wajib diisi' }),
 });
+
