@@ -30,6 +30,8 @@ import {
   addPartnerCampaign,
   getPartnerCampaignDetailById,
   editPartnerCampaign,
+  addPartnerCampaignWallet,
+  editPartnerCampaignWallet,
 } from './partner-campaign-service';
 import { userChangePassword, userLogin } from './user-service';
 
@@ -66,4 +68,6 @@ export {
   getPartnerCampaignDetailById,
   partnerListOnly,
   editPartnerCampaign,
+  addPartnerCampaignWallet,
+  editPartnerCampaignWallet,
 };

@@ -83,10 +83,3 @@ export const partnerProductSchema = z.object({
   store: z.string({ required_error: 'Toko wajib diisi' }),
   image: z.string({ required_error: 'Gambar wajib diisi' }),
 });
-
-export const partnerCampaignSchema = z.object({
-  name: z.string({ required_error: 'Nama wajib diisi' }),
-  image: z.string({ required_error: 'Gambar wajib diisi' }),
-  defaultWallet: z.string({ required_error: 'Dompet wajib diisi' }),
-  status: z.string({ required_error: 'Status wajib diisi' }),
-});

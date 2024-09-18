@@ -10,8 +10,11 @@ import {
   addPartnerProduct,
   addPartnerCampaign,
   editPartnerCampaign,
+  addPartnerCampaignWallet,
+  editPartnerCampaignWallet,
 } from '@/services';
 import { PartnerDataType } from '../../partner';
+import { addDays, format } from 'date-fns';
 
 interface EditPartnerResponse {
   message: string;
@@ -343,6 +346,113 @@ export default function useActions() {
     }
   };
 
+  const addPartnerCampaignWalletAction = async (
+    formData: FormData,
+    campaignId: string,
+  ) => {
+    try {
+      const expiredType = formData.get('expiredType') as string;
+      const expiredDays = Number(formData.get('expiredDays'));
+
+      const data = {
+        name: formData.get('name') as string,
+        createdAt: formData.get('createdAt') as string,
+        id: formData.get('id') as string,
+        unit: formData.get('unit') as string,
+        rate: Number(formData.get('rate')),
+        autoShow: formData.get('autoShow') == 'on',
+        isSuffixUnit: formData.get('isSuffixUnit') == 'on',
+        expiredType: formData.get('expiredType') as string,
+        status: formData.get('status') as string,
+        expiredDays,
+        expiredDate: '',
+      };
+
+      if (expiredType == 'normal') {
+        data.expiredDate = format(
+          addDays(new Date(), expiredDays),
+          'yyyy-MM-dd',
+        );
+      } else {
+        data.expiredDays = 0;
+        data.expiredDate = format(new Date(), 'yyyy-MM-dd');
+      }
+
+      const result = await addPartnerCampaignWallet(campaignId, data);
+
+      if (!result) {
+        throw Error('Failed to add partner campaign wallet');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner campaign wallet ${result.data.name} added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const editPartnerCampaignWalletAction = async (
+    formData: FormData,
+    campaignId: string,
+    walletId: string,
+  ) => {
+    try {
+      const expiredType = formData.get('expiredType') as string;
+      const expiredDays = Number(formData.get('expiredDays'));
+
+      const data = {
+        name: formData.get('name') as string,
+        createdAt: formData.get('createdAt') as string,
+        id: formData.get('id') as string,
+        unit: formData.get('unit') as string,
+        rate: Number(formData.get('rate')),
+        autoShow: formData.get('autoShow') == 'on',
+        isSuffixUnit: formData.get('isSuffixUnit') == 'on',
+        expiredType: formData.get('expiredType') as string,
+        status: formData.get('status') as string,
+        expiredDays,
+        expiredDate: '',
+      };
+
+      if (expiredType == 'normal') {
+        data.expiredDate = format(
+          addDays(new Date(), expiredDays),
+          'yyyy-MM-dd',
+        );
+      } else {
+        data.expiredDays = 0;
+        data.expiredDate = format(new Date(), 'yyyy-MM-dd');
+      }
+
+      const result = await editPartnerCampaignWallet(
+        campaignId,
+        walletId,
+        data,
+      );
+
+      if (!result) {
+        throw Error('Failed to update partner campaign wallet');
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner campaign wallet ${result.data.name} updated successfully`,
+      });
+    } catch (error) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -354,5 +464,7 @@ export default function useActions() {
     addPartnerProductAction,
     addPartnerCampaignAction,
     editPartnerCampaignAction,
+    addPartnerCampaignWalletAction,
+    editPartnerCampaignWalletAction,
   };
 }

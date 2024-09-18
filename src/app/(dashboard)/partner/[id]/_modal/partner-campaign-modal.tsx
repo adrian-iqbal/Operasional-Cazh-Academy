@@ -131,7 +131,9 @@ const PartnerCampaignForm = ({
     resolver: zodResolver(partnerCampaignSchema),
     defaultValues: {
       name: campaignData?.name ?? '',
-      image: campaignData?.image ?? '',
+      image:
+        campaignData?.image ??
+        'https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg',
       defaultWallet: campaignData?.defaultWallet ?? '',
       status: campaignData?.status ?? 'active',
     },
