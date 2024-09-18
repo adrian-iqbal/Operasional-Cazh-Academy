@@ -2,7 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import PartnerCampaignInfo from './info';
 // import PartnerCampaignMembership from './membership'
-// import PartnerCampaignWallet from './wallet'
+import PartnerCampaignWallet from './wallet';
 import SectionHeader from '@/components/core/section-header';
 
 export type CampaignDetailParams = {
@@ -18,7 +18,11 @@ const PartnerCampaignPage = ({ params }: { params: CampaignDetailParams }) => {
       tabContent: <PartnerCampaignInfo {...params} />,
     },
     // { key: 'membership', label: 'Membership', tabContent: <PartnerCampaignMembership {...params} /> },
-    // { key: 'wallet', label: 'Wallet', tabContent: <PartnerCampaignWallet {...params} /> },
+    {
+      key: 'wallet',
+      label: 'Wallet',
+      tabContent: <PartnerCampaignWallet {...params} />,
+    },
   ];
   return (
     <div className="p-8">
