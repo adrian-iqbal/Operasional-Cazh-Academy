@@ -5,13 +5,10 @@ import { useCurrentParams } from '@/hooks';
 import { useRouter } from 'next/navigation';
 import PartnerCampaignWalletModal from '../../../../_modal/partner-campaign-wallet-modal';
 import { CampaignWalletType } from '../wallet-table/columns';
-
-type CampaignWalletsData = {
-  CampaignWallets: CampaignWalletType[];
-};
+import { PartnerCampaignByIdType } from '@/app/(dashboard)/partner/partner';
 
 type Props = {
-  data: CampaignWalletsData;
+  data: PartnerCampaignByIdType;
   id: string;
   campaignId: string;
 };
@@ -71,7 +68,11 @@ const Wallet = ({ data, id, campaignId }: Props) => {
         <PartnerCampaignWalletModal {...{ item, campaignId }} />
       </div>
       <PartnerCampaignWalletTable
-        {...{ id, data: data.CampaignWallets, onItemClick }}
+        {...{
+          id,
+          data: data.CampaignWallets as CampaignWalletType[],
+          onItemClick,
+        }}
       />
     </div>
   );
