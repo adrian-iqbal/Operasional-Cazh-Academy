@@ -27,6 +27,19 @@ export const partnerList = async ({
     throw handleErrorResponse({ error: error as Error });
   }
 };
+export const partnerListOnly = async ({
+  page = 1,
+  perPage = 10,
+}): Promise<PartnerListResponseType> => {
+  try {
+    const partner = await fetchServer().get({
+      url: `v1/partner/only?page=${page}&perPage=${perPage}`,
+    });
+    return partner;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
 
 export const getPartnerSummary =
   async (): Promise<PartnerSummaryResponseType> => {
