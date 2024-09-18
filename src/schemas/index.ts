@@ -8,8 +8,11 @@ import {
   addPartnerCashierSchema,
   addPartnerProductCategorySchema,
   partnerProductSchema,
-  partnerCampaignSchema,
 } from './partner-schema';
+import {
+  partnerCampaignSchema,
+  partnerCampaignWalletSchema,
+} from './partner-campaign-schema';
 
 export {
   loginSchema,
@@ -21,4 +24,5 @@ export {
   addPartnerProductCategorySchema,
   partnerProductSchema,
   partnerCampaignSchema,
+  partnerCampaignWalletSchema,
 };

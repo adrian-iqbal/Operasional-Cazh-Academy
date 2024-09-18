@@ -63,3 +63,34 @@ export const editPartnerCampaign = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const addPartnerCampaignWallet = async (
+  campaignId: string,
+  body: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${campaignId}/campaign_wallet`,
+      body,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const editPartnerCampaignWallet = async (
+  campaignId: string,
+  walletId: string,
+  body: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${campaignId}/campaign_wallet/${walletId}`,
+      body,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
