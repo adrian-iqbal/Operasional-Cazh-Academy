@@ -33,7 +33,6 @@ export default function SectionHeader({
 
   return (
     <>
-      <Breadcrumbs route={[{ link: pathName, label: title }]} />
       <div className="flex flex-col tablet:flex-row items-start gap-y-2 tablet:gap-y-0 tablet:items-center justify-between">
         <div className="flex w-full items-center gap-x-4 py-2 justify-between tablet:justify-start">
           {title && <h3 className="text-2xl font-semibold">{title}</h3>}
@@ -47,6 +46,7 @@ export default function SectionHeader({
         </div>
         {children}
       </div>
+      <Breadcrumbs route={[{ link: pathName, label: title }]} />
     </>
   );
 }

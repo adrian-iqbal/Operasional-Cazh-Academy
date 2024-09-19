@@ -8,8 +8,41 @@ import PartnerDetailProduct from './product';
 import PartnerDetailProductCategory from './product-category';
 import PartnerDetailStore from './store';
 import SectionHeader from '@/components/core/section-header';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Phone, MapPin, Envelope } from '@phosphor-icons/react/dist/ssr';
+import { PartnerByIdResponseType, PartnerByIdType } from '../../partner';
+import { getPartnerById } from '@/services';
 
-const PartnerDetailContent = ({
+const PartnerHeaderProfile = ({ partner }: { partner: PartnerByIdType }) => {
+  return (
+    <header className="w-full mt-6 mb-12">
+      <div className="flex flex-col gap-2 justify-center items-center">
+        <Avatar className="w-24 h-24 ring ring-primary">
+          <AvatarFallback>{partner.name}</AvatarFallback>
+          <AvatarImage src={partner.image} alt="partner" />
+        </Avatar>
+        <h1 className="font-semibold">{partner.name}</h1>
+
+        <div className="flex gap-3 justify-evenly">
+          <p className="text-sm text-muted-foreground flex gap-1 items-center">
+            <Phone size={18} />
+            {partner.phone}
+          </p>
+          <p className="text-sm text-muted-foreground flex gap-1 items-center">
+            <MapPin size={18} />
+            {partner.address}
+          </p>
+          <p className="text-sm text-muted-foreground flex gap-1 items-center">
+            <Envelope size={18} />
+            {partner.email}
+          </p>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+const PartnerDetailContent = async ({
   params,
   searchParams,
 }: {
@@ -17,11 +50,16 @@ const PartnerDetailContent = ({
   searchParams: { [key: string]: string | undefined };
 }) => {
   const { id } = params;
+
+  const partnerById: PartnerByIdResponseType | undefined = await getPartnerById(
+    id,
+  );
+
   const tabs = [
     {
       key: 'infoPartner',
       label: 'Info Partner',
-      tabContent: <PartnerDetailInfo {...{ id, searchParams }} />,
+      tabContent: <PartnerDetailInfo {...{ id }} />,
     },
     {
       key: 'banking',
@@ -59,6 +97,8 @@ const PartnerDetailContent = ({
   return (
     <div>
       <SectionHeader title="Partners" withSearch={false} />
+
+      <PartnerHeaderProfile {...{ partner: partnerById.data }} />
       <div className="bg-background rounded-xl shadow">
         <Tabs defaultValue="infoPartner">
           <TabsList>
