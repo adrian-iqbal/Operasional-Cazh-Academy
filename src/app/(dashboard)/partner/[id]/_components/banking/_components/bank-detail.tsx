@@ -3,7 +3,13 @@ import React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import DropdownType from './dropdown-type';
 import { PartnerBankingByIdType } from '@/app/(dashboard)/partner/partner';
 import { useForm } from 'react-hook-form';
@@ -53,87 +59,105 @@ const BankDetail = ({ data }: { data: PartnerBankingByIdType }) => {
 
   return (
     <div className="p-4 space-y-2">
-      <Form {...form}>
-        <form
-          action={editPartnerBankingAction}
-          className="space-y-6 laptop:w-1/2"
-        >
-          <FormField
-            control={form.control}
-            name="type"
-            render={({ field }) => (
-              <FormItem className="flex justify-center items-center gap-8">
-                <FormLabel className="laptop:w-1/2">Type</FormLabel>
-                <FormControl>
-                  <DropdownType
-                    form={{
-                      onChange: field.onChange,
-                      value: field.value,
-                    }}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="clientId"
-            render={({ field }) => (
-              <FormItem className="flex justify-center items-center gap-8">
-                <FormLabel className="laptop:w-1/2">Client ID</FormLabel>
-                <FormControl>
-                  <Input placeholder="Client ID" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="clientSecret"
-            render={({ field }) => (
-              <FormItem className="flex justify-center items-center gap-8">
-                <FormLabel className="laptop:w-1/2">Client Secret</FormLabel>
-                <FormControl>
-                  <Input placeholder="Client Secret" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="url"
-            render={({ field }) => (
-              <FormItem className="flex justify-center items-center gap-8">
-                <FormLabel className="laptop:w-1/2">URL</FormLabel>
-                <FormControl>
-                  <Input placeholder="URL" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <SubmitButton />
-        </form>
-      </Form>
-
-      <div className="flex flex-row items-center py-4">
+      <div className="flex flex-row items-center justify-between py-4 flex-wrap mobileS:gap-4">
         {datas.map((data) => {
           return (
-            <div key={data.key} className="flex-1">
-              <div className="text-text-weaker text-sm">{data.label}</div>
-              <div className="text-text-neutral-strong text-2xl">
-                {data.value}{' '}
-                {typeof data.value === 'number' && (
-                  <span className="text-text-weak text-base">user</span>
-                )}
-              </div>
-            </div>
+            <Card key={data.label} className="laptop:w-1/6 mobileS:w-full">
+              <CardHeader>
+                <CardDescription className="text-xs">
+                  {data.label}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div key={data.key} className="flex-1">
+                  <div className="text-text-neutral-strong text-2xl">
+                    {data.value}{' '}
+                    {typeof data.value === 'number' && (
+                      <span className="text-text-weak text-base">user</span>
+                    )}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           );
         })}
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Banking Info</CardTitle>
+          <CardDescription>Detail Banking Information</CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <Form {...form}>
+            <form action={editPartnerBankingAction} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem className="flex justify-center items-center gap-8">
+                    <FormLabel className="laptop:w-1/2">Type</FormLabel>
+                    <FormControl>
+                      <DropdownType
+                        form={{
+                          onChange: field.onChange,
+                          value: field.value,
+                        }}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="clientId"
+                render={({ field }) => (
+                  <FormItem className="flex justify-center items-center gap-8">
+                    <FormLabel className="laptop:w-1/2">Client ID</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Client ID" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="clientSecret"
+                render={({ field }) => (
+                  <FormItem className="flex justify-center items-center gap-8">
+                    <FormLabel className="laptop:w-1/2">
+                      Client Secret
+                    </FormLabel>
+                    <FormControl>
+                      <Input placeholder="Client Secret" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="url"
+                render={({ field }) => (
+                  <FormItem className="flex justify-center items-center gap-8">
+                    <FormLabel className="laptop:w-1/2">URL</FormLabel>
+                    <FormControl>
+                      <Input placeholder="URL" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="flex w-full justify-end">
+                <SubmitButton />
+              </div>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 };
