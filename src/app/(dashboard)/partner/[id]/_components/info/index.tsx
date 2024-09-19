@@ -1,7 +1,6 @@
 import Image from 'next/image';
-
-import { cityList, provinceList } from '@/services/data-service';
-import { partnerPackageList, getPartnerById } from '@/services/partner-service';
+// import { cityList, provinceList } from '@/services/data-service';
+import { getPartnerById } from '@/services/partner-service';
 import { Badge } from '@/components/ui/badge';
 import {
   TooltipProvider,
@@ -10,15 +9,58 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { PartnerByIdResponseType } from '../../../partner';
-import PartnerModal from '../../_modal/partner-modal';
+// import PartnerModal from '../../_modal/partner-modal';
 import { Params } from '../../page';
 import ButtonExtendPackage from './button-extend-package';
 import ButtonImplementPackage from './button-implement-package';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { DotsThreeVertical } from '@phosphor-icons/react/dist/ssr';
+
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
+
+export function DropdownAction({ action }: { action: React.ReactNode[] }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost">
+          <DotsThreeVertical className="font-semibold" size={20} />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuLabel>Action</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          {action
+            .filter((item) => item !== null)
+            .map((item, index) => (
+              <DropdownMenuItem key={index}>{item}</DropdownMenuItem>
+            ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export default async function PartnerDetailInfo({
   id,
-  searchParams,
-}: Params & { searchParams: { [key: string]: string | undefined } }) {
+}: Params & { id: string }) {
   const infoData: PartnerByIdResponseType | undefined = await getPartnerById(
     id,
   );
@@ -142,61 +184,60 @@ export default async function PartnerDetailInfo({
     },
   ];
 
-  const provinceName = searchParams['provinceName'];
+  // const provinceName = searchParams['provinceName'];
 
-  const provincesData = await provinceList();
-  const provinces = provincesData?.data;
+  // const provincesData = await provinceList();
+  // const provinces = provincesData?.data;
 
-  const citiesData = await cityList(provinceName ?? String(info?.province));
-  const cities = citiesData?.data;
+  // const citiesData = await cityList(provinceName ?? String(info?.province));
+  // const cities = citiesData?.data;
 
-  const packageData = await partnerPackageList();
-  const packages = packageData?.data;
+  // const packageData = await partnerPackageList();
+  // const packages = packageData?.data;
 
   return (
     <div className="p-4">
-      <div className="flex flex-row space-x-4">
-        {info?.image && (
-          <div className="w-60 h-60 overflow-hidden">
-            <Image
-              src={info?.image}
-              alt="Partner Image"
-              width={100}
-              height={100}
-              layout="responsive"
-            />
-          </div>
-        )}
-        {info && (
-          <div className="flex flex-col tablet:flex-row">
-            <div className="flex flex-col text-sm">
-              {datas.map((data) => {
-                return (
-                  <div
-                    key={data.key}
-                    className="grid grid-cols-3 border-b border-b-border pb-3 mb-3"
-                  >
-                    <span>{data?.label} :</span>
-                    {typeof data?.value === 'string' ||
-                    typeof data?.value === null ? (
-                      <span className="font-semibold">
-                        {data?.value || '-'}
-                      </span>
-                    ) : (
-                      data?.value
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex flex-col space-y-4">
-              <PartnerModal {...{ data: info, provinces, cities, packages }} />
-              <ButtonImplementPackage {...{ data: info }} />
-              <ButtonExtendPackage {...{ data: info }} />
-            </div>
-          </div>
-        )}
-      </div>
+      {info && (
+        <div className="flex flex-col tablet:flex-row">
+          <Card className="w-full">
+            <CardHeader className="flex flex-row justify-between">
+              <header className="flex flex-col gap-2">
+                <CardTitle>Info Partner</CardTitle>
+                <CardDescription>Information Detail Partner</CardDescription>
+              </header>
+              <DropdownAction
+                {...{
+                  action: [
+                    <Link key="edit" href={`/partner/${info.id}/edit`}>
+                      Edit Partner
+                    </Link>,
+                    info?.package !== info?.currentPackage ? (
+                      <ButtonImplementPackage
+                        key="implement"
+                        {...{ data: info }}
+                      />
+                    ) : null,
+                    !info?.packageData?.isDefault ? (
+                      <ButtonExtendPackage key="extend" {...{ data: info }} />
+                    ) : null,
+                  ],
+                }}
+              />
+            </CardHeader>
+            <Separator className="mb-1" />
+            <CardContent className="flex flex-col gap-3 justify-start">
+              {datas.map((data) => (
+                <div key={data.key} className="flex flex-row w-full">
+                  <p className="w-1/2">{data.label}</p>
+                  <p className="text-sm text-muted-foreground w-1/2">
+                    {data.value}
+                  </p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
