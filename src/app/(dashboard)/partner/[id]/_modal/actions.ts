@@ -22,7 +22,11 @@ interface EditPartnerResponse {
 }
 
 export default function useActions() {
-  const editPartnerAction = async (formData: FormData, id: string) => {
+  const editPartnerAction = async (
+    formData: FormData,
+    id: string,
+    images: { image: string; imageHeaderPrinter: string },
+  ) => {
     try {
       const data = {
         name: formData.get('name') as string,
@@ -34,8 +38,8 @@ export default function useActions() {
         email: formData.get('email') as string,
         pic: formData.get('pic') as string,
         picPhone: formData.get('picPhone') as string,
-        image: formData.get('image') as string,
-        imageHeaderPrinter: formData.get('imageHeaderPrinter') as string,
+        image: images.image,
+        imageHeaderPrinter: images.imageHeaderPrinter,
         package: formData.get('package') as string,
         status: formData.get('status') as string,
       };
