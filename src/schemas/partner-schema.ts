@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { string, z } from 'zod';
 
 export const addPartnerSchema = z.object({
   name: z.string({ required_error: 'Nama wajib diisi' }),
@@ -24,7 +24,7 @@ export const editPartnerSchema = z.object({
     .email('Email tidak valid'),
   pic: z.string({ required_error: 'PIC wajib diisi' }),
   picPhone: z.string({ required_error: 'Nomor telepon PIC wajib diisi' }),
-  image: z.string({ required_error: 'Gambar wajib diisi' }),
+  image: string({ required_error: 'Gambar wajib diisi' }),
   imageHeaderPrinter: z.string({
     required_error: 'Gambar header printer wajib diisi',
   }),
@@ -83,4 +83,3 @@ export const partnerProductSchema = z.object({
   store: z.string({ required_error: 'Toko wajib diisi' }),
   image: z.string({ required_error: 'Gambar wajib diisi' }),
 });
-
