@@ -2,6 +2,7 @@ import { string, z } from 'zod';
 
 export const addPartnerSchema = z.object({
   name: z.string({ required_error: 'Nama wajib diisi' }),
+  address: z.string({ required_error: 'Alamat wajib diisi' }),
   company: z.string({ required_error: 'Perusahaan wajib diisi' }),
   phone: z.string({ required_error: 'Nomor telepon wajib diisi' }),
   email: z
