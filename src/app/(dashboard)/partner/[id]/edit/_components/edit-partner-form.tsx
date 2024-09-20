@@ -28,6 +28,8 @@ import useActions from '../../_modal/actions';
 import { Button } from '@/components/ui/button';
 import { useFormStatus } from 'react-dom';
 import Link from 'next/link';
+import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
+import { useState } from 'react';
 
 type EditPartnerFormProps = {
   data: PartnerByIdType;
@@ -62,6 +64,13 @@ const EditPartnerForm = ({
 }: EditPartnerFormProps) => {
   const { currentParams, replace } = useCurrentParams();
   const { editPartnerAction } = useActions();
+  const [images, setImages] = useState<{
+    image: string;
+    imageHeaderPrinter: string;
+  }>({
+    image: data.image,
+    imageHeaderPrinter: data.imageHeaderPrinter as string,
+  });
   const form = useForm<z.infer<typeof editPartnerSchema>>({
     resolver: zodResolver(editPartnerSchema),
     defaultValues: {
@@ -84,7 +93,9 @@ const EditPartnerForm = ({
   return (
     <Form {...form}>
       <form
-        action={(formData: FormData) => editPartnerAction(formData, data.id)}
+        action={(formData: FormData) =>
+          editPartnerAction(formData, data.id, images)
+        }
         method="POST"
         encType="multipart/form-data"
         className="space-y-4"
@@ -252,16 +263,15 @@ const EditPartnerForm = ({
         <FormField
           control={form.control}
           name="image"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Image</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Image"
-                  {...field}
-                  // type="file"
-                  // accept="image/*"
-                  // {...form.register('image')}
+                <FileUploadDropzone
+                  folder="partner"
+                  onUploadedFile={async (urls: string[]) =>
+                    setImages({ ...images, image: urls[0] })
+                  }
                 />
               </FormControl>
               <FormMessage />
@@ -271,16 +281,15 @@ const EditPartnerForm = ({
         <FormField
           control={form.control}
           name="imageHeaderPrinter"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Image Header Printer</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Image Header Printer"
-                  {...field}
-                  // type="file"
-                  // accept="image/*"
-                  // {...form.register('imageHeaderPrinter')}
+                <FileUploadDropzone
+                  folder="partner"
+                  onUploadedFile={async (urls: string[]) =>
+                    setImages({ ...images, imageHeaderPrinter: urls[0] })
+                  }
                 />
               </FormControl>
               <FormMessage />
