@@ -25,7 +25,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useFormStatus } from 'react-dom';
-import useActions from './actions';
+// import useActions from './actions';
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -41,7 +41,7 @@ const CancelButton = () => {
 };
 
 const AddPartnerModal = () => {
-  const { addPartnerAction } = useActions();
+  // const { addPartnerAction } = useActions();
   const form = useForm<z.infer<typeof addPartnerSchema>>({
     resolver: zodResolver(addPartnerSchema),
     defaultValues: {
@@ -70,7 +70,7 @@ const AddPartnerModal = () => {
         <Separator />
 
         <Form {...form}>
-          <form action={addPartnerAction} className="space-y-6">
+          <form className="space-y-6">
             <FormField
               control={form.control}
               name="name"

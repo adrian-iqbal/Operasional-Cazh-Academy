@@ -35,7 +35,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import useActions from './actions';
+// import useActions from './actions';
 import { useFormStatus } from 'react-dom';
 import { useCurrentParams } from '@/hooks';
 
@@ -66,7 +66,7 @@ const PartnerModal = ({
   cities,
   packages,
 }: PartnerModalProps) => {
-  const { editPartnerAction } = useActions();
+  // const { editPartnerAction } = useActions();
   const { currentParams, replace } = useCurrentParams();
 
   const form = useForm<z.infer<typeof editPartnerSchema>>({
@@ -103,9 +103,6 @@ const PartnerModal = ({
 
         <Form {...form}>
           <form
-            action={(formData: FormData) =>
-              editPartnerAction(formData, data.id)
-            }
             method="POST"
             encType="multipart/form-data"
             className="space-y-6"
