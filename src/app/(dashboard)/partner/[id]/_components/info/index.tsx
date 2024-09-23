@@ -183,18 +183,6 @@ export default async function PartnerDetailInfo({
       ),
     },
   ];
-
-  // const provinceName = searchParams['provinceName'];
-
-  // const provincesData = await provinceList();
-  // const provinces = provincesData?.data;
-
-  // const citiesData = await cityList(provinceName ?? String(info?.province));
-  // const cities = citiesData?.data;
-
-  // const packageData = await partnerPackageList();
-  // const packages = packageData?.data;
-
   return (
     <div className="p-4">
       {info && (
