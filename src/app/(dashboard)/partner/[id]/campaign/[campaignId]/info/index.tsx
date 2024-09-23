@@ -1,15 +1,17 @@
-import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import PartnerCampaignModal from '../../../_modal/partner-campaign-modal';
 import { CampaignDetailParams } from '../page';
-import ButtonEditCampaign from './button-edit-campaign';
 import {
   PartnerCampaignByIdType,
   PartnerCampaignDetailByIdResponseType,
   PartnerDataType,
 } from '@/app/(dashboard)/partner/partner';
 import { getPartnerCampaignDetailById, partnerListOnly } from '@/services';
+import { Separator } from '@/components/ui/separator';
+import { DropdownAction } from '../../../_components/info';
+import Link from 'next/link';
 
 export default async function PartnerCampaignCampaign({
   id,
@@ -68,16 +70,20 @@ export default async function PartnerCampaignCampaign({
         campaign?.allowRedeemPartners?.length === 0 ? (
           'All Partner'
         ) : (
-          <div className="font-semibold">
+          <div className="font-semibold flex flex-wrap gap-2 items-center">
             {campaign?.allowRedeemPartners?.map((partner) => {
               const partnerData = partnerListData.find(
                 (data: { id: string; name: string }) => data.id === partner,
               );
               return (
-                <p key={partner}>
+                <Badge
+                  key={partner}
+                  className="laptop:w-1/3 mobileS:w-full flex flex-col gap-2"
+                  variant={'outline'}
+                >
                   {partnerData?.name + ' - '}
                   <p className="font-normal mb-4">{partnerData?.email}</p>
-                </p>
+                </Badge>
               );
             })}
           </div>
@@ -87,12 +93,20 @@ export default async function PartnerCampaignCampaign({
       key: 'applicationMenu',
       label: 'Application Menu',
       value: (
-        <div className="font-semibold">
+        <div className="font-semibold flex flex-wrap items-center gap-2">
           {!campaign?.menu?.filter((m) => m.status).length
             ? '-'
             : campaign?.menu?.map((menu) => {
                 if (menu.status) {
-                  return <p key={menu.label}>{menu.label}</p>;
+                  return (
+                    <Badge
+                      key={menu.label}
+                      variant={'outline'}
+                      className="laptop:w-1/4 mobileS:w-full"
+                    >
+                      {menu.label}
+                    </Badge>
+                  );
                 }
                 return null;
               })}
@@ -113,45 +127,45 @@ export default async function PartnerCampaignCampaign({
   ];
 
   return (
-    <div className="p-4">
-      <div className="flex flex-row space-x-4">
-        {campaign?.image && (
-          <div className="w-60 h-60 overflow-hidden">
-            <Image
-              src={campaign?.image}
-              alt="Partner Image"
-              width={100}
-              height={100}
-              layout="responsive"
-            />
-          </div>
-        )}
-        {campaign && (
-          <div className="flex flex-col tablet:flex-row">
-            <div className="flex flex-col text-sm">
-              {datas.map((data) => {
-                return (
-                  <div
-                    key={data.key}
-                    className="grid grid-cols-3 border-b border-b-border pb-3 mb-3"
-                  >
-                    <span>{data?.label} :</span>
-                    {typeof data?.value === 'string' ||
-                    typeof data?.value === null ? (
-                      <span className="font-semibold">
-                        {data?.value || '-'}
-                      </span>
-                    ) : (
-                      data?.value
-                    )}
-                  </div>
-                );
-              })}
+    <div className="py-4">
+      <Card>
+        <CardHeader className="flex flex-row justify-between">
+          <CardTitle className="flex gap-4 items-center">
+            <Avatar className="w-16 h-16 ring ring-primary">
+              <AvatarFallback>{campaign?.name}</AvatarFallback>
+              <AvatarImage src={campaign?.image} />
+            </Avatar>
+
+            <h1>{campaign?.name}</h1>
+          </CardTitle>
+
+          <DropdownAction
+            {...{
+              action: [
+                <Link
+                  key="edit"
+                  href={`/partner/${id}/campaign/${campaign.id}/edit`}
+                >
+                  Edit Campaign
+                </Link>,
+              ],
+            }}
+          />
+        </CardHeader>
+
+        <Separator className="mb-1" />
+
+        <CardContent className="flex flex-col gap-3 justify-start">
+          {datas.map((data) => (
+            <div key={data.key} className="flex flex-row w-full flex-wrap">
+              <p className="laptop:w-1/2 mobileS:w-full">{data.label}</p>
+              <p className="text-sm text-muted-foreground laptop:w-1/2 mobileS:w-full">
+                {data.value}
+              </p>
             </div>
-            <ButtonEditCampaign />
-          </div>
-        )}
-      </div>
+          ))}
+        </CardContent>
+      </Card>
       <PartnerCampaignModal
         {...{ partnerId: id, campaignData: campaign, partnerListData }}
       />
