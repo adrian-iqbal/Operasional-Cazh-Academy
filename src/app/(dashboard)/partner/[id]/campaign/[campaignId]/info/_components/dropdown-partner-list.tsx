@@ -44,8 +44,8 @@ const DropdownPartnerList = ({
         handleSelectPartnerId(partnerId, index);
       }}
     >
-      <SelectTrigger>
-        <SelectValue placeholder="select partner" />
+      <SelectTrigger className="bg-background mb-1">
+        <SelectValue placeholder={partnerKeyword} />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
