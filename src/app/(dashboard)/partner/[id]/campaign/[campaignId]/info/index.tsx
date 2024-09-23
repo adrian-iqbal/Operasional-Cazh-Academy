@@ -42,22 +42,65 @@ export default async function PartnerCampaignCampaign({
         )?.name ?? '-',
     },
     {
+      key: 'status',
+      label: 'Status',
+      value: (
+        <Badge
+          variant={campaign?.status === 'active' ? 'default' : 'destructive'}
+        >
+          {campaign?.status}
+        </Badge>
+      ),
+    },
+  ];
+
+  const applicationMenus = {
+    key: 'applicationMenu',
+    label: 'Application Menu',
+    value: (
+      <div className="font-semibold flex flex-wrap items-center gap-2">
+        {!campaign?.menu?.filter((m) => m.status).length
+          ? '-'
+          : campaign?.menu?.map((menu) => {
+              if (menu.status) {
+                return (
+                  <Badge
+                    key={menu.label}
+                    variant={'outline'}
+                    className="laptop:w-1/4 mobileS:w-full"
+                  >
+                    {menu.label}
+                  </Badge>
+                );
+              }
+              return null;
+            })}
+      </div>
+    ),
+  };
+
+  const allowedPartners = [
+    {
       key: 'allowTopupPartner',
       label: 'Allow Topup Partner',
       value:
         campaign?.allowTopupPartners?.length === 0 ? (
           'All Partner'
         ) : (
-          <div className="font-semibold">
+          <div className="font-semibold flex flex-wrap gap-2 items-center">
             {campaign?.allowTopupPartners?.map((partner) => {
               const partnerData = partnerListData.find(
                 (data: { id: string; name: string }) => data.id === partner,
               );
               return (
-                <p key={partner}>
+                <Badge
+                  key={partner}
+                  className="laptop:w-1/3 mobileS:w-full flex flex-col gap-2"
+                  variant={'outline'}
+                >
                   {partnerData?.name + ' - '}
                   <p className="font-normal mb-4">{partnerData?.email}</p>
-                </p>
+                </Badge>
               );
             })}
           </div>
@@ -89,83 +132,72 @@ export default async function PartnerCampaignCampaign({
           </div>
         ),
     },
-    {
-      key: 'applicationMenu',
-      label: 'Application Menu',
-      value: (
-        <div className="font-semibold flex flex-wrap items-center gap-2">
-          {!campaign?.menu?.filter((m) => m.status).length
-            ? '-'
-            : campaign?.menu?.map((menu) => {
-                if (menu.status) {
-                  return (
-                    <Badge
-                      key={menu.label}
-                      variant={'outline'}
-                      className="laptop:w-1/4 mobileS:w-full"
-                    >
-                      {menu.label}
-                    </Badge>
-                  );
-                }
-                return null;
-              })}
-        </div>
-      ),
-    },
-    {
-      key: 'status',
-      label: 'Status',
-      value: (
-        <Badge
-          variant={campaign?.status === 'active' ? 'default' : 'destructive'}
-        >
-          {campaign?.status}
-        </Badge>
-      ),
-    },
   ];
 
   return (
-    <div className="py-4">
-      <Card>
-        <CardHeader className="flex flex-row justify-between">
-          <CardTitle className="flex gap-4 items-center">
-            <Avatar className="w-16 h-16 ring ring-primary">
-              <AvatarFallback>{campaign?.name}</AvatarFallback>
-              <AvatarImage src={campaign?.image} />
-            </Avatar>
+    <div className="py-4 flex flex-wrap">
+      <div className="p-2 laptop:w-1/3 mobileS:w-full">
+        <Card className="h-full">
+          <CardHeader className="flex flex-row justify-between">
+            <CardTitle className="flex gap-4 items-center">
+              <Avatar className="w-16 h-16 ring ring-primary">
+                <AvatarFallback>{campaign?.name}</AvatarFallback>
+                <AvatarImage src={campaign?.image} />
+              </Avatar>
 
-            <h1>{campaign?.name}</h1>
-          </CardTitle>
+              <h1>{campaign?.name}</h1>
+            </CardTitle>
 
-          <DropdownAction
-            {...{
-              action: [
-                <Link
-                  key="edit"
-                  href={`/partner/${id}/campaign/${campaign.id}/edit`}
-                >
-                  Edit Campaign
-                </Link>,
-              ],
-            }}
-          />
-        </CardHeader>
+            <DropdownAction
+              {...{
+                action: [
+                  <Link
+                    key="edit"
+                    href={`/partner/${id}/campaign/${campaign.id}/edit`}
+                  >
+                    Edit Campaign
+                  </Link>,
+                ],
+              }}
+            />
+          </CardHeader>
 
-        <Separator className="mb-1" />
+          <Separator className="mb-1" />
 
-        <CardContent className="flex flex-col gap-3 justify-start">
-          {datas.map((data) => (
-            <div key={data.key} className="flex flex-row w-full flex-wrap">
-              <p className="laptop:w-1/2 mobileS:w-full">{data.label}</p>
-              <p className="text-sm text-muted-foreground laptop:w-1/2 mobileS:w-full">
-                {data.value}
-              </p>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+          <CardContent className="flex flex-col gap-3 justify-start">
+            {datas.map((data) => (
+              <div key={data.key} className="flex flex-row w-full flex-wrap">
+                <p className="laptop:w-1/2 mobileS:w-full">{data.label}</p>
+                <p className="text-sm text-muted-foreground laptop:w-1/2 mobileS:w-full">
+                  {data.value}
+                </p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="laptop:w-2/3 p-2 mobileS:w-full">
+        <Card>
+          <CardHeader>
+            <CardTitle>Application Menu</CardTitle>
+          </CardHeader>
+
+          <CardContent>{applicationMenus.value}</CardContent>
+        </Card>
+      </div>
+
+      {allowedPartners.map((data) => (
+        <div className="laptop:w-1/2 p-2 mobileS:w-full" key={data.key}>
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle>{data.label}</CardTitle>
+            </CardHeader>
+
+            <CardContent>{data.value}</CardContent>
+          </Card>
+        </div>
+      ))}
       <PartnerCampaignModal
         {...{ partnerId: id, campaignData: campaign, partnerListData }}
       />
