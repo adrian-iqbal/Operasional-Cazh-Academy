@@ -198,7 +198,6 @@ export default async function PartnerCampaignCampaign({
           </Card>
         </div>
       ))}
-
       <PartnerCampaignModal
         {...{ partnerId: id, campaignData: campaign, partnerListData }}
       />
