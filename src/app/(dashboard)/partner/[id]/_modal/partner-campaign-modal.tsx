@@ -39,6 +39,7 @@ import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
 import { PartnerCampaignByIdType, PartnerDataType } from '../../partner';
 import DropdownPartnerList from '../campaign/[campaignId]/info/_components/dropdown-partner-list';
+import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
 
 type PartnerCampaignModalProps = {
   partnerId: string;
@@ -76,6 +77,10 @@ const PartnerCampaignForm = ({
   const { addPartnerCampaignAction, editPartnerCampaignAction } = useActions();
   const { currentParams } = useCurrentParams();
   const isEditCampaign = currentParams.get('isEditCampaign') == 'true';
+  const [image, setImage] = useState<string>(
+    campaignData?.image ??
+      'https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg',
+  );
 
   const [topupPartnerIds, setTopupPartnerIds] = useState<string[]>([]);
   const [redeemPartnerIds, setRedeemPartnerIds] = useState<string[]>([]);
@@ -131,9 +136,7 @@ const PartnerCampaignForm = ({
     resolver: zodResolver(partnerCampaignSchema),
     defaultValues: {
       name: campaignData?.name ?? '',
-      image:
-        campaignData?.image ??
-        'https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg',
+      image,
       defaultWallet: campaignData?.defaultWallet ?? '',
       status: campaignData?.status ?? 'active',
     },
@@ -145,7 +148,7 @@ const PartnerCampaignForm = ({
           if (campaignData) {
             const data = {
               name: formData.get('name') as string,
-              image: formData.get('image') as string,
+              image,
               defaultWallet: formData.get('defaultWallet') as string,
               allowTopupPartners: topupPartnerIds,
               allowRedeemPartners: redeemPartnerIds,
@@ -159,7 +162,7 @@ const PartnerCampaignForm = ({
               data,
             );
           } else {
-            addPartnerCampaignAction(formData, partnerId);
+            addPartnerCampaignAction(formData, partnerId, image);
           }
         }}
       >
@@ -179,11 +182,14 @@ const PartnerCampaignForm = ({
         <FormField
           control={form.control}
           name="image"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Image</FormLabel>
               <FormControl>
-                <Input placeholder="Image" {...field} />
+                <FileUploadDropzone
+                  folder="partner"
+                  onUploadedFile={(urls: string[]) => setImage(urls[0])}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

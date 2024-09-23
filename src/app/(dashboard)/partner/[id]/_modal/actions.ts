@@ -299,11 +299,12 @@ export default function useActions() {
   const addPartnerCampaignAction = async (
     formData: FormData,
     partnerId: string,
+    image: string,
   ) => {
     try {
       const data = {
         name: formData.get('name') as string,
-        image: formData.get('image') as string,
+        image,
       };
 
       const result = await addPartnerCampaign(partnerId, data);
