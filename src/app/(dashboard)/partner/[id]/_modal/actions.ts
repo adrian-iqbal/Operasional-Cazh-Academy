@@ -12,6 +12,7 @@ import {
   editPartnerCampaign,
   addPartnerCampaignWallet,
   editPartnerCampaignWallet,
+  generatePartnerCampaignMembership,
 } from '@/services';
 import { PartnerDataType } from '../../partner';
 import { addDays, format } from 'date-fns';
@@ -458,6 +459,35 @@ export default function useActions() {
     }
   };
 
+  const generatePartnerMembershipActions = async (
+    data: Record<string, unknown>,
+    partnerId: string,
+    campaignId: string,
+  ) => {
+    try {
+      const result = await generatePartnerCampaignMembership(
+        partnerId,
+        campaignId,
+        data,
+      );
+
+      if (!result) {
+        throw Error('Failed to generate partner campaign membership');
+      }
+
+      toast({
+        title: result.message,
+        description: 'Partner campaign membership generated successfully',
+      });
+    } catch (error) {
+      toast({
+        title: 'An error occured!',
+        description: (error as Error)?.message,
+        variant: 'destructive',
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -471,5 +501,6 @@ export default function useActions() {
     editPartnerCampaignAction,
     addPartnerCampaignWalletAction,
     editPartnerCampaignWalletAction,
+    generatePartnerMembershipActions,
   };
 }

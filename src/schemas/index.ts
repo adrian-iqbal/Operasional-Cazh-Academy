@@ -12,6 +12,8 @@ import {
 import {
   partnerCampaignSchema,
   partnerCampaignWalletSchema,
+  partnerCampaignMembershipQtySchema,
+  partnerCampaignMembershipCustomNumberSchema
 } from './partner-campaign-schema';
 
 export {
@@ -25,4 +27,6 @@ export {
   partnerProductSchema,
   partnerCampaignSchema,
   partnerCampaignWalletSchema,
+  partnerCampaignMembershipQtySchema,
+  partnerCampaignMembershipCustomNumberSchema
 };
