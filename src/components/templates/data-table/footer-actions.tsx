@@ -6,7 +6,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { TableActions } from '@/types/data-table';
 import { Table } from '@tanstack/react-table';
 import {
   ChevronLeft,
