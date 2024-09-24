@@ -94,3 +94,18 @@ export const editPartnerCampaignWallet = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const getPartnerCampaignMembershipDetail = async (
+  id: string,
+  campaignId: string,
+  membershipId: string,
+) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${id}/campaign/${campaignId}/batch/${membershipId}`,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
