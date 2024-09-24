@@ -135,7 +135,7 @@
     --border-strong: 216 11% 27%;
     --border-success: 131 38% 19%;
     --border-warning: 52 100% 14%;
-    --border: 213 12% 21%;
+    --border: 213 13% 25%;
 
     --button: 221 12% 13%;
     --button-hover: 225 12% 17%;
@@ -196,6 +196,12 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
 }
 
