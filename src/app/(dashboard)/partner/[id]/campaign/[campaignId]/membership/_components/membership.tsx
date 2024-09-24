@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { PartnerCampaignMembershipBatch } from '@/app/(dashboard)/partner/partner';
 import PartnerCampaignMembershipModal from '../../../../_modal/partner-campaign-membership-modal';
 
+
 type Props = {
   data: { MembershipBatches: PartnerCampaignMembershipBatch[] };
   id: string;
