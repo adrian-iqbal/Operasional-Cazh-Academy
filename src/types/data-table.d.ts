@@ -1,6 +1,3 @@
-import { ColumnDef, OnChangeFn, SortingState } from '@tanstack/react-table';
-import { Filters } from './api';
-
 export type TableActions =
   | 'export'
   | 'import'
