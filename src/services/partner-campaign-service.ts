@@ -109,3 +109,19 @@ export const getPartnerCampaignMembershipDetail = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const generatePartnerCampaignMembership = async (
+  id: string,
+  campaignId: string,
+  body: Record<string, unknown>,
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${id}/campaign/${campaignId}/generate_membership`,
+      body,
+    });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

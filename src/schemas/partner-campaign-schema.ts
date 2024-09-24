@@ -17,3 +17,13 @@ export const partnerCampaignWalletSchema = z.object({
   expiredDays: z.number({ required_error: 'Hari kadaluarsa wajib diisi' }),
   status: z.string({ required_error: 'Status wajib diisi' }),
 });
+
+export const partnerCampaignMembershipQtySchema = z.object({
+  qty: z.number({ required_error: 'Qty wajib diisi' }),
+  physicalCard: z.boolean({ required_error: 'Physical card wajib diisi' }),
+});
+
+export const partnerCampaignMembershipCustomNumberSchema = z.object({
+  file: z.string({ required_error: 'File wajib diisi' }),
+  physicalCard: z.boolean({ required_error: 'Physical card wajib diisi' }),
+});
