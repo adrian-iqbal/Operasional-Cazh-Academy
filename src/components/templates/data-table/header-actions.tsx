@@ -1,0 +1,176 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { DropdownMenu } from '@radix-ui/react-dropdown-menu';
+import { FileDown, FileUp, ListFilter, Plus } from 'lucide-react';
+import { DataTableProps } from '@/types/data-table';
+import Search from '@/components/ui/search';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Label } from '@/components/ui/label';
+import { useMemo, useState } from 'react';
+
+export default function HeaderActions<T>({
+  addLabel,
+  actions,
+  filterData,
+  actionsData,
+  isExportLoading = false,
+  isLoadingFilterData = false,
+  searchPlaceholder,
+  data,
+}: Partial<DataTableProps<T>>) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+
+  const currentParams = useMemo(
+    () => new URLSearchParams(Array.from(searchParams.entries())),
+    [searchParams],
+  );
+
+  if (actions?.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="flex items-center justify-between gap-x-4">
+      {actions?.includes('search') && (
+        <Search placeholder={searchPlaceholder} />
+      )}
+      <div className="ml-auto flex items-center gap-2">
+        {actions?.includes('filter') && (
+          <DropdownMenu
+            open={isDropdownOpen}
+            onOpenChange={(v) => setIsDropdownOpen(v)}
+          >
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-10 gap-1">
+                <ListFilter className="h-3.5 w-3.5" />
+                <span className="sr-only tablet:not-sr-only tablet:whitespace-nowrap">
+                  Filter
+                </span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Filter by</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <div className="px-2 pb-2">
+                {isLoadingFilterData ? (
+                  <div className="flex h-32 w-full items-center justify-center">
+                    <span className="h-6 w-6 animate-spin rounded-full border-2 border-primary-foreground/50 border-t-primary" />
+                  </div>
+                ) : (
+                  filterData?.map((filter) => (
+                    <div className="mb-1.5" key={filter.key}>
+                      <Label htmlFor={filter.key}>{filter.label}</Label>
+                      <Select
+                        name={filter.key}
+                        {...(searchParams.has(filter.key) && {
+                          defaultValue: searchParams.get(filter.key) as string,
+                        })}
+                        onValueChange={(v) => currentParams.set(filter.key, v)}
+                      >
+                        <SelectTrigger className="mt-1 w-[180px]">
+                          <SelectValue placeholder={'Pilih ' + filter.label} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {filter.data?.map((dataFilter) => (
+                            <SelectItem
+                              key={dataFilter?.value}
+                              value={dataFilter.value}
+                            >
+                              {dataFilter?.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  ))
+                )}
+              </div>
+              <DropdownMenuSeparator />
+              <div className="flex items-center justify-between gap-2 p-1">
+                <Button
+                  className="w-full"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    router.push(pathname);
+                    setIsDropdownOpen(false);
+                  }}
+                >
+                  Reset
+                </Button>
+                <Button
+                  className="w-full"
+                  size="sm"
+                  onClick={() => {
+                    currentParams.has('page') && currentParams.delete('page');
+                    router.push('?' + currentParams);
+
+                    setIsDropdownOpen(false);
+                  }}
+                >
+                  Terapkan
+                </Button>
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+        {actions?.includes('import') && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-10 gap-1.5"
+            onClick={() => actionsData?.import?.()}
+          >
+            <FileUp className="h-3.5 w-3.5" />
+            <span className="sr-only tablet:not-sr-only tablet:whitespace-nowrap">
+              Import
+            </span>
+          </Button>
+        )}
+        {data && data?.length > 0 && actions?.includes('export') && (
+          <Button
+            isLoading={isExportLoading}
+            size="sm"
+            variant="outline"
+            className="h-10 gap-1.5"
+            onClick={() => actionsData?.export?.()}
+          >
+            <FileDown className="h-3.5 w-3.5" />
+            <span className="sr-only tablet:not-sr-only tablet:whitespace-nowrap">
+              Export
+            </span>
+          </Button>
+        )}
+        {actions?.includes('add') && (
+          <Button
+            size="sm"
+            className="h-10 gap-1.5"
+            onClick={() => actionsData?.add?.()}
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span className="sr-only xl:not-sr-only xl:whitespace-nowrap">
+              {addLabel || 'Add'}
+            </span>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
