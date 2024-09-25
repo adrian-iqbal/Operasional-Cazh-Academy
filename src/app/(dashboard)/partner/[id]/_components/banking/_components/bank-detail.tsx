@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import DropdownType from './dropdown-type';
-import { PartnerBankingByIdType } from '@/app/(dashboard)/partner/partner';
+import { PartnerBankingByIdType } from '@/types/partner';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';

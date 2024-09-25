@@ -3,7 +3,7 @@ import MainContent from './_components/main-content';
 
 const AddPartnerPage = async () => {
   return (
-    <SectionWrapper isWithPagination={false}>
+    <SectionWrapper>
       <MainContent />
     </SectionWrapper>
   );

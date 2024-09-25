@@ -1,4 +1,4 @@
-import Cashier from './_components/cashier';
+import Cashier from './cashier';
 import { getPartnerCashierListById, partnerStoreList } from '@/services';
 
 const PartnerDetailCashier = async ({ id }: { id: string }) => {

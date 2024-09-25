@@ -3,7 +3,7 @@
 import DataTable from '@/components/ui/data-table';
 
 import columns from './columns';
-import { PartnerCampaignDetailMembershipType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailMembershipType } from '@/types/partner';
 
 const PartnerCampaignDetailMembershipTable = ({
   data,

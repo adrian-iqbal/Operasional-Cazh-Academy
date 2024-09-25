@@ -35,7 +35,7 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { useFormStatus } from 'react-dom';
 import { useCurrentParams } from '@/hooks';
-import { CampaignWalletType } from '../campaign/[campaignId]/wallet/wallet-table/columns';
+import { CampaignWalletType } from '../campaign/[campaignId]/wallet/columns';
 import useActions from './actions';
 
 interface PartnerCampaignWalletModalProps {

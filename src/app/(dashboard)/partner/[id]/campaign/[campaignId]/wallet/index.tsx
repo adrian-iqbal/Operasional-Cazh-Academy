@@ -1,6 +1,6 @@
-import { PartnerCampaignDetailByIdResponseType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailByIdResponseType } from '@/types/partner';
 import { getPartnerCampaignDetailById } from '@/services';
-import Wallet from './_components/wallet';
+import Wallet from './wallet';
 
 const PartnerCampaignWallet = async ({
   id,

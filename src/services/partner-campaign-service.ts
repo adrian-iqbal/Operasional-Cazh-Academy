@@ -4,7 +4,7 @@ import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response
 import {
   PartnerCampaignByIdResponseType,
   PartnerCampaignDetailByIdResponseType,
-} from '@/app/(dashboard)/partner/partner';
+} from '@/types/partner';
 
 export const getPartnerCampaignDetailById = async (
   id: string,

@@ -14,7 +14,7 @@ import {
   editPartnerCampaignWallet,
   generatePartnerCampaignMembership,
 } from '@/services';
-import { PartnerDataType } from '../../partner';
+import { PartnerDataType } from '@/types/partner';
 import { addDays, format } from 'date-fns';
 
 interface EditPartnerResponse {

@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { ColumnType } from '@/components/ui/data-table/data-table';
 
-import { PartnerCampaignDetailMembershipType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailMembershipType } from '@/types/partner';
 
 const columns: ColumnType<PartnerCampaignDetailMembershipType>[] = [
   {
