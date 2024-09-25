@@ -1,6 +1,6 @@
-import { PartnerCampaignDetailByIdResponseType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailByIdResponseType } from '@/types/partner';
 import { getPartnerCampaignDetailById } from '@/services';
-import Membership from './_components/membership';
+import Membership from './membership';
 
 const PartnerCampaignMembership = async ({
   id,
@@ -11,7 +11,7 @@ const PartnerCampaignMembership = async ({
   campaignId: string;
   // searchParams: { [key: string]: string | undefined };
 }) => {
-  const campaignData: PartnerCampaignDetailByIdResponseType | undefined =
+  const campaignData: PartnerCampaignDetailByIdResponseType =
     await getPartnerCampaignDetailById(id, campaignId);
   const data = campaignData?.data;
 

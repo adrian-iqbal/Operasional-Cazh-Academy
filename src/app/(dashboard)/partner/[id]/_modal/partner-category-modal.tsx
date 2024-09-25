@@ -33,7 +33,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useFormStatus } from 'react-dom';
 import { useCurrentParams } from '@/hooks';
-import { PartnerProductCategoryByIdType } from '../../partner';
+import { PartnerProductCategoryByIdType } from '@/types/partner';
 import useActions from './actions';
 
 type PartnerProductCategoryProps = {

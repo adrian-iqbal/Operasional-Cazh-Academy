@@ -11,10 +11,7 @@ import { partnerCampaignSchema } from '@/schemas';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, UseFormReturn } from 'react-hook-form';
-import {
-  PartnerCampaignByIdType,
-  PartnerDataType,
-} from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignByIdType, PartnerDataType } from '@/types/partner';
 import { useState, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import FileUploadDropzone from '@/components/ui/file-upload-dropzone';

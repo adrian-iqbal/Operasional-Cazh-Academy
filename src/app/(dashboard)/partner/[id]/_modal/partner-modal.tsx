@@ -1,5 +1,5 @@
 'use client';
-import { CityType, ProvinceType, PackageType } from '@/app/(dashboard)/type';
+import { CityType, ProvinceType, PackageType } from '@/types/type';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -11,7 +11,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { PartnerByIdType } from '../../partner';
+import { PartnerByIdType } from '@/types/partner';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';

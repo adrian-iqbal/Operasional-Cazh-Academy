@@ -1,6 +1,6 @@
 'use server';
 
-import { CityResponseType, ProvinceResponseType } from '@/app/(dashboard)/type';
+import { CityResponseType, ProvinceResponseType } from '@/types/type';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
 

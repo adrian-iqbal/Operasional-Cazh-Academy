@@ -1,4 +1,4 @@
-import PartnerDetailContent from './_components/main-content';
+import PartnerDetailContent from './main-content';
 import SectionWrapper from '@/components/core/section-wrapper';
 
 export type Params = { id: string };
@@ -11,7 +11,7 @@ export default function PartnerDetailPage({
   searchParams: { [key: string]: string | undefined };
 }) {
   return (
-    <SectionWrapper isWithPagination={false}>
+    <SectionWrapper>
       <PartnerDetailContent {...{ params, searchParams }} />
     </SectionWrapper>
   );

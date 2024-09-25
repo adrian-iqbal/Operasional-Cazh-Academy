@@ -37,7 +37,7 @@ import { Input } from '@/components/ui/input';
 import { useFormStatus } from 'react-dom';
 import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
-import { PartnerCampaignByIdType, PartnerDataType } from '../../partner';
+import { PartnerCampaignByIdType, PartnerDataType } from '@/types/partner';
 import DropdownPartnerList from '../campaign/[campaignId]/info/_components/dropdown-partner-list';
 import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
 

@@ -2,7 +2,7 @@
 import { extendPartnerPackage } from '@/services/partner-service';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { PartnerByIdType } from '../../../partner';
+import { PartnerByIdType } from '@/types/partner';
 import { useToast } from '@/hooks';
 
 type Props = {

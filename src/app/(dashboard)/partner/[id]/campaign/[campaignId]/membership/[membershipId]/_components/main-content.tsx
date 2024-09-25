@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import PartnerCampaignDetailMembershipTable from './detail-membership-table';
-import { PartnerCampaignDetailMembershipType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailMembershipType } from '@/types/partner';
 
 const MainContent = ({
   data,

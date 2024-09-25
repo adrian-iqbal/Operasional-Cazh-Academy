@@ -1,11 +1,13 @@
-import { getPartnerProductCategoryListById } from '@/services'
-import ProductCategory from './_components/product-category'
+import { getPartnerProductCategoryListById } from '@/services';
+import ProductCategory from './product-category';
 
 const PartnerDetailProductCategory = async ({ id }: { id: string }) => {
-  const partnerProductCategoryData = await getPartnerProductCategoryListById(id)
-  const data = partnerProductCategoryData?.data
+  const partnerProductCategoryData = await getPartnerProductCategoryListById(
+    id,
+  );
+  const data = partnerProductCategoryData?.data;
 
-  return <ProductCategory {...{ data, partnerId: id }} />
-}
+  return <ProductCategory {...{ data, partnerId: id }} />;
+};
 
-export default PartnerDetailProductCategory
+export default PartnerDetailProductCategory;
