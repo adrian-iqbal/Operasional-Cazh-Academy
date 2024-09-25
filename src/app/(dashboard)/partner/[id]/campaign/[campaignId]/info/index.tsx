@@ -7,7 +7,7 @@ import {
   PartnerCampaignByIdType,
   PartnerCampaignDetailByIdResponseType,
   PartnerDataType,
-} from '@/app/(dashboard)/partner/partner';
+} from '@/types/partner';
 import { getPartnerCampaignDetailById, partnerListOnly } from '@/services';
 import { Separator } from '@/components/ui/separator';
 import { DropdownAction } from '../../../_components/info';

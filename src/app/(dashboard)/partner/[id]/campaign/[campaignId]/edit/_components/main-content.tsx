@@ -3,7 +3,7 @@ import EditCampaignForm from './edit-campaign-form';
 import {
   PartnerCampaignDetailByIdResponseType,
   PartnerDataType,
-} from '@/app/(dashboard)/partner/partner';
+} from '@/types/partner';
 import { getPartnerCampaignDetailById, partnerListOnly } from '@/services';
 
 const MainContent = async ({

@@ -2,9 +2,9 @@ import { getPartnerCampaignById } from '@/services';
 import {
   PartnerCampaignByIdResponseType,
   PartnerCampaignByIdType,
-} from '../../../partner';
+} from '@/types/partner';
 import { Params } from '../../page';
-import Campaign from './_components/campaign';
+import Campaign from './campaign';
 
 const PartnerDetailCampaign = async ({ id }: Params) => {
   const campaignData: PartnerCampaignByIdResponseType | undefined =

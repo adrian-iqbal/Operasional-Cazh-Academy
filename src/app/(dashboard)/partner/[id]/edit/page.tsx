@@ -9,7 +9,7 @@ const EditPartnerPage = async ({
   searchParams: { [key: string]: string | undefined };
 }) => {
   return (
-    <SectionWrapper isWithPagination={false}>
+    <SectionWrapper>
       <MainContent {...{ params, searchParams }}></MainContent>
     </SectionWrapper>
   );

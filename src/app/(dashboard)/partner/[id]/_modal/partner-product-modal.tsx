@@ -35,7 +35,7 @@ import { partnerProductSchema } from '@/schemas';
 import {
   PartnerProductCategoryByIdType,
   PartnerStoreType,
-} from '../../partner';
+} from '@/types/partner';
 import useActions from './actions';
 import { useFormStatus } from 'react-dom';
 

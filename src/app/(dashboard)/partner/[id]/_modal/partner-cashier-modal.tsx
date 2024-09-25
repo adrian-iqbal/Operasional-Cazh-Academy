@@ -32,7 +32,7 @@ import { useForm } from 'react-hook-form';
 import { addPartnerCashierSchema } from '@/schemas';
 import { Input } from '@/components/ui/input';
 import { useFormStatus } from 'react-dom';
-import { PartnerStoreType } from '../../partner';
+import { PartnerStoreType } from '@/types/partner';
 import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
 

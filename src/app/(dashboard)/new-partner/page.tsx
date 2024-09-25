@@ -13,7 +13,7 @@ const PartnerPage = async ({
     ? searchParams['keyword'][0]
     : searchParams['keyword'] ?? '';
 
-  const partnerData: PartnerListResponseType | undefined = await partnerList({
+  const partnerData: PartnerListResponseType = await partnerList({
     page,
     perPage,
     keyword,

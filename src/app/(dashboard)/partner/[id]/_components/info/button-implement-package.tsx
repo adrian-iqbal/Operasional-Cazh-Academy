@@ -1,6 +1,6 @@
 'use client';
 import { Button } from '@/components/ui/button';
-import { PartnerByIdType } from '../../../partner';
+import { PartnerByIdType } from '@/types/partner';
 import { implementPartnerPackage } from '@/services/partner-service';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks';
