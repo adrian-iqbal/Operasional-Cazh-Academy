@@ -24,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import DropdownPartnerList from '../info/dropdown-partner-list';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
@@ -38,6 +37,14 @@ import {
 import { useFormStatus } from 'react-dom';
 import Link from 'next/link';
 import useActions from './actions';
+import {
+  MultiSelector,
+  MultiSelectorContent,
+  MultiSelectorInput,
+  MultiSelectorItem,
+  MultiSelectorList,
+  MultiSelectorTrigger,
+} from '@/components/ui/extension/multi-select';
 
 interface EditCampaignFormProps {
   campaignData: PartnerCampaignByIdType;
@@ -250,38 +257,6 @@ const AllowedPartnerSection = ({
   partnerId: string;
   campaignId: number;
 }) => {
-  const handleSelectTopupPartnerId = (id: string, index: number) => {
-    const updatedPartnerIds = [...topupPartnerIds];
-    updatedPartnerIds[index] = id;
-    setTopupPartnerIds(updatedPartnerIds);
-  };
-
-  const handleDeleteTopupPartnerId = () => {
-    const updatedPartnerIds = [...topupPartnerIds];
-    updatedPartnerIds.splice(topupPartnerIds.length - 1, 1);
-    setTopupPartnerIds(updatedPartnerIds);
-  };
-
-  const handleAddTopupPartnerId = () => {
-    setTopupPartnerIds([...topupPartnerIds, '']);
-  };
-
-  const handleDeleteRedeemPartnerId = () => {
-    const updatedPartnerIds = [...redeemPartnerIds];
-    updatedPartnerIds.splice(redeemPartnerIds.length - 1, 1);
-    setRedeemPartnerIds(updatedPartnerIds);
-  };
-
-  const handleAddRedeemPartnerId = () => {
-    setRedeemPartnerIds([...redeemPartnerIds, '']);
-  };
-
-  const handleSelectRedeemPartnerId = (id: string, index: number) => {
-    const updatedPartnerIds = [...redeemPartnerIds];
-    updatedPartnerIds[index] = id;
-    setRedeemPartnerIds(updatedPartnerIds);
-  };
-
   return (
     <div className="w-full p-2 h-full">
       <Card>
@@ -294,60 +269,50 @@ const AllowedPartnerSection = ({
           {partnerListData && (
             <div className="my-4">
               <span className="text-sm">Allowed Topup Partners</span>
-              {topupPartnerIds.map((partnerId: string, index: number) => (
-                <DropdownPartnerList
-                  key={partnerId}
-                  partnerListData={partnerListData}
-                  partnerId={partnerId}
-                  index={index}
-                  handleSelectPartnerId={handleSelectTopupPartnerId}
-                />
-              ))}
-
-              <div className="flex flex-row items-center justify-end gap-2 mt-2">
-                {!!topupPartnerIds.length && (
-                  <Button
-                    type="button"
-                    variant={'destructive'}
-                    onClick={handleDeleteTopupPartnerId}
-                  >
-                    Delete
-                  </Button>
-                )}
-                <Button type="button" onClick={handleAddTopupPartnerId}>
-                  Add
-                </Button>
-              </div>
+              <MultiSelector
+                values={topupPartnerIds}
+                onValuesChange={setTopupPartnerIds}
+                loop
+                className="w-full"
+              >
+                <MultiSelectorTrigger>
+                  <MultiSelectorInput placeholder="Select Allowed Topup Partner" />
+                </MultiSelectorTrigger>
+                <MultiSelectorContent>
+                  <MultiSelectorList>
+                    {partnerListData.map((partner) => (
+                      <MultiSelectorItem key={partner.id} value={partner.id}>
+                        {partner.name} - {partner.email}
+                      </MultiSelectorItem>
+                    ))}
+                  </MultiSelectorList>
+                </MultiSelectorContent>
+              </MultiSelector>
             </div>
           )}
 
           {partnerListData && (
             <div className="my-4">
               <span className="text-sm">Allowed Redeem Partners</span>
-              {redeemPartnerIds.map((partnerId: string, index: number) => (
-                <DropdownPartnerList
-                  key={partnerId}
-                  partnerListData={partnerListData}
-                  partnerId={partnerId}
-                  index={index}
-                  handleSelectPartnerId={handleSelectRedeemPartnerId}
-                />
-              ))}
-
-              <div className="flex flex-row items-center justify-end gap-2 mt-2">
-                {!!redeemPartnerIds.length && (
-                  <Button
-                    type="button"
-                    variant={'destructive'}
-                    onClick={handleDeleteRedeemPartnerId}
-                  >
-                    Delete
-                  </Button>
-                )}
-                <Button type="button" onClick={handleAddRedeemPartnerId}>
-                  Add
-                </Button>
-              </div>
+              <MultiSelector
+                values={redeemPartnerIds}
+                onValuesChange={setRedeemPartnerIds}
+                loop
+                className="w-full"
+              >
+                <MultiSelectorTrigger>
+                  <MultiSelectorInput placeholder="Select Allowed Redeem Partner" />
+                </MultiSelectorTrigger>
+                <MultiSelectorContent>
+                  <MultiSelectorList>
+                    {partnerListData.map((partner) => (
+                      <MultiSelectorItem key={partner.id} value={partner.id}>
+                        {partner.name} - {partner.email}
+                      </MultiSelectorItem>
+                    ))}
+                  </MultiSelectorList>
+                </MultiSelectorContent>
+              </MultiSelector>
             </div>
           )}
 
