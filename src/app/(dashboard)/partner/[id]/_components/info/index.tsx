@@ -8,7 +8,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { PartnerByIdResponseType } from '../../../partner';
+import { PartnerByIdResponseType } from '@/types/partner';
 // import PartnerModal from '../../_modal/partner-modal';
 import { Params } from '../../page';
 import ButtonExtendPackage from './button-extend-package';

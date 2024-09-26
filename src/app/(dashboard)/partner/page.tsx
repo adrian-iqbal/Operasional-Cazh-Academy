@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
-import { PartnerListResponseType, PartnerSummaryResponseType } from './partner';
+import {
+  PartnerListResponseType,
+  PartnerSummaryResponseType,
+} from '@/types/partner';
 import { partnerList, getPartnerSummary } from '@/services/partner-service';
-import MainContent from './_components/main-content';
+import MainContent from './main-content';
 import SectionWrapper from '@/components/core/section-wrapper';
 
 export const metadata: Metadata = {
@@ -32,7 +35,7 @@ const PartnerPage = async ({
 
   return (
     <>
-      <SectionWrapper totalData={partnerData?.data?.count}>
+      <SectionWrapper>
         <MainContent {...{ data, partnerSummary }} />
       </SectionWrapper>
     </>

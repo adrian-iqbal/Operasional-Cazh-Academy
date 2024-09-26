@@ -3,12 +3,12 @@ import {
   getPartnerProductCategoryListById,
   partnerStoreList,
 } from '@/services';
-import PartnerProductTable from './product-table';
+import PartnerProductTable from './data-table';
 import {
   PartnerProductByIdType,
   PartnerProductCategoryByIdType,
   PartnerStoreType,
-} from '../../../partner';
+} from '@/types/partner';
 import PartnerProductModal from '../../_modal/partner-product-modal';
 
 const PartnerDetailProduct = async ({ id }: { id: string }) => {

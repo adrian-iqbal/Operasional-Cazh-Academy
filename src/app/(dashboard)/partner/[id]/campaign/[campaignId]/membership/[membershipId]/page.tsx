@@ -1,4 +1,4 @@
-import { PartnerCampaignDetailMembershipType } from '@/app/(dashboard)/partner/partner';
+import { PartnerCampaignDetailMembershipType } from '@/types/partner';
 import HeaderActionButton from './_components/detail-membership-table/header-action-button';
 import MainContent from './_components/main-content';
 import SectionHeader from '@/components/core/section-header';
@@ -68,7 +68,7 @@ export default async function MembershipPage({
 
   return (
     <div>
-      <SectionWrapper isWithPagination totalData={membershipData?.data?.length}>
+      <SectionWrapper>
         <SectionHeader withSearch={false} title="Membership Detail">
           <HeaderActionButton {...{ dataToExport, membershipId }} />
         </SectionHeader>

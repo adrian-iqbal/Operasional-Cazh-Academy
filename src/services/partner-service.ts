@@ -9,7 +9,7 @@ import {
   PartnerBankingByIdResponseType,
   PartnerProductCategoryByIdResponseType,
   PartnerProductByIdResponseType,
-} from '@/app/(dashboard)/partner/partner';
+} from '@/types/partner';
 import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
 import fetchServer from '@/lib/helpers/server/fetch-server';
 

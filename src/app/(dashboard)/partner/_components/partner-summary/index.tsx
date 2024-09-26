@@ -1,6 +1,6 @@
 import { formatDistanceToNow } from 'date-fns';
 
-import { PartnerSummaryType } from '../../partner';
+import { PartnerSummaryType } from '@/types/partner';
 
 const PartnerSummary = ({
   partnerSummary,

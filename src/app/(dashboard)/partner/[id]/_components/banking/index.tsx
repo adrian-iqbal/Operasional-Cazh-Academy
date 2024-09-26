@@ -1,4 +1,4 @@
-import { PartnerBankingByIdResponseType } from '../../../partner';
+import { PartnerBankingByIdResponseType } from '@/types/partner';
 import { Params } from '../../page';
 import BankDetail from './_components/bank-detail';
 import { getPartnerBankingById } from '@/services';

@@ -34,7 +34,7 @@ import {
   SelectValue,
   SelectGroup,
 } from '@/components/ui/select';
-import { PartnerCategoryStoreType, PartnerStoreType } from '../../partner';
+import { PartnerCategoryStoreType, PartnerStoreType } from '@/types/partner';
 import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
 import { useRouter } from 'next/navigation';

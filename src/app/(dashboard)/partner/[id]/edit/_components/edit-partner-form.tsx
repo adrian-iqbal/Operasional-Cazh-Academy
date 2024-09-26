@@ -11,7 +11,7 @@ import { editPartnerSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
-import { PartnerByIdType } from '../../../partner';
+import { PartnerByIdType } from '@/types/partner';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useCurrentParams } from '@/hooks';
-import { CityType, PackageType, ProvinceType } from '@/app/(dashboard)/type';
+import { CityType, PackageType, ProvinceType } from '@/types/type';
 import useActions from '../../_modal/actions';
 import { Button } from '@/components/ui/button';
 import { useFormStatus } from 'react-dom';
