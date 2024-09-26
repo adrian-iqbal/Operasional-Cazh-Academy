@@ -1,5 +1,5 @@
 import SectionWrapper from '@/components/core/section-wrapper';
-import MainContent from './_components/main-content';
+import MainContent from './main-content';
 
 const AddPartnerPage = async () => {
   return (
