@@ -24,7 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import DropdownPartnerList from '../../info/_components/dropdown-partner-list';
+import DropdownPartnerList from '../info/dropdown-partner-list';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';

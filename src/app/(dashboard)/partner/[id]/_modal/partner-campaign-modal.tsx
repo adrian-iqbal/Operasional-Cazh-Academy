@@ -38,7 +38,7 @@ import { useFormStatus } from 'react-dom';
 import useActions from './actions';
 import { useCurrentParams } from '@/hooks';
 import { PartnerCampaignByIdType, PartnerDataType } from '@/types/partner';
-import DropdownPartnerList from '../campaign/[campaignId]/info/_components/dropdown-partner-list';
+import DropdownPartnerList from '../campaign/[campaignId]/info/dropdown-partner-list';
 import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
 
 type PartnerCampaignModalProps = {
