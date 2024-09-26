@@ -1,6 +1,6 @@
 import { PartnerCampaignDetailMembershipType } from '@/types/partner';
-import HeaderActionButton from './_components/detail-membership-table/header-action-button';
-import MainContent from './_components/main-content';
+import HeaderActionButton from './detail-membership-table/header-action-button';
+import MainContent from './main-content';
 import SectionHeader from '@/components/core/section-header';
 import SectionWrapper from '@/components/core/section-wrapper';
 import { getPartnerCampaignMembershipDetail } from '@/services';

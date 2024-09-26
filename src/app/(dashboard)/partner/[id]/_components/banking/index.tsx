@@ -1,6 +1,6 @@
 import { PartnerBankingByIdResponseType } from '@/types/partner';
 import { Params } from '../../page';
-import BankDetail from './_components/bank-detail';
+import BankDetail from './bank-detail';
 import { getPartnerBankingById } from '@/services';
 
 const PartnerDetailBanking = async ({ id }: Params) => {
