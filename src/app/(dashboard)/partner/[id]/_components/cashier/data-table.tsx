@@ -3,7 +3,7 @@
 import { DataTable } from '@/components/templates';
 
 import useTableColumns from './columns';
-import EmptyState from '@/components/core/empty-state';
+import { EmptyState } from '@/components/templates';
 import { PartnerCashierByIdType } from '@/types/partner';
 
 const ListEmptyComponent = () => {

@@ -3,7 +3,7 @@
 import { DataTable } from '@/components/templates';
 import { PartnerStoreType } from '@/types/partner';
 import columns from './columns';
-import EmptyState from '@/components/core/empty-state';
+import { EmptyState } from '@/components/templates';
 
 const ListEmptyComponent = () => {
   return (

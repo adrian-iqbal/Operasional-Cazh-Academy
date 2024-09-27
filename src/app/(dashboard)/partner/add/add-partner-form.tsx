@@ -12,7 +12,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Input } from '@/components/ui/input';
-import useActions from '../_modal/actions';
+import useActions from './actions';
 import { Button } from '@/components/ui/button';
 import { useFormStatus } from 'react-dom';
 import Link from 'next/link';

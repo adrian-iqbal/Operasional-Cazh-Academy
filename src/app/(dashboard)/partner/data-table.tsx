@@ -1,8 +1,11 @@
 'use client';
+
 import { DataTable } from '@/components/templates';
 import { PartnerDataType } from '@/types/partner';
 import columns from './columns';
-import EmptyState from '@/components/core/empty-state';
+import { EmptyState } from '@/components/templates';
+import { SectionWrapper } from '@/components/layouts';
+import { useRouter } from 'next/navigation';
 
 const ListEmptyComponent = () => {
   return (
@@ -13,17 +16,25 @@ const ListEmptyComponent = () => {
   );
 };
 
-const PartnerTable = ({ data }: { data: PartnerDataType[] | undefined }) => {
+const PartnerTable = ({
+  data,
+  totalData,
+}: {
+  data: PartnerDataType[] | undefined;
+  totalData: number;
+}) => {
+  const router = useRouter();
+
   if (!data) return null;
 
   return (
-    <DataTable<PartnerDataType>
-      data={data}
-      actions={['export', 'search', 'pagination']}
-      columns={columns}
-      totalData={data.length}
-      ListEmptyComponent={ListEmptyComponent}
-    />
+    <SectionWrapper>
+      <DataTable
+        {...{ data, columns, ListEmptyComponent, totalData }}
+        actionsData={{ detail: (id) => router.push('/partner/' + id) }}
+        actions={['export', 'search', 'pagination', 'detail']}
+      />
+    </SectionWrapper>
   );
 };
 

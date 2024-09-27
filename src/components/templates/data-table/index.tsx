@@ -27,7 +27,13 @@ export default function Table<T>({
   isLoadingFilterData,
   searchPlaceholder,
 }: DataTableProps<T>) {
-  const table = useDataTable(data, columns, totalData);
+  const table = useDataTable({
+    actionsData,
+    data,
+    actions,
+    columns,
+    totalData,
+  });
 
   return (
     <Card className="border-none shadow-sm">

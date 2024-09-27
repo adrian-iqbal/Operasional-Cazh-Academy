@@ -3,7 +3,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PartnerCampaignInfo from './info';
 import PartnerCampaignMembership from './membership';
 import PartnerCampaignWallet from './wallet';
-import SectionHeader from '@/components/core/section-header';
 
 export type CampaignDetailParams = {
   id: string;
@@ -30,7 +29,7 @@ const PartnerCampaignPage = ({ params }: { params: CampaignDetailParams }) => {
   ];
   return (
     <div className="p-8">
-      <SectionHeader title="Detail Campaign" withSearch={false} />
+      {/* <SectionHeader title="Detail Campaign" withSearch={false} /> */}
       <div className="bg-background rounded-xl shadow">
         <Tabs defaultValue="infoCampaign">
           <TabsList>

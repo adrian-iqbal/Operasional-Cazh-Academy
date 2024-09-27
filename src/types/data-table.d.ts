@@ -5,6 +5,7 @@ export type TableActions =
   | 'search'
   | 'add'
   | 'pagination'
+  | 'detail'
   | 'edit'
   | 'delete';
 
