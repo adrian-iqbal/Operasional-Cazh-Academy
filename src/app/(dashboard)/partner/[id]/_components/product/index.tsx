@@ -28,7 +28,9 @@ const PartnerDetailProduct = async ({ id }: { id: string }) => {
           {...{ partnerId: id, productCategoryData, storeData }}
         />
       </div>
-      <PartnerProductTable {...{ data }} />
+      <div className="px-4">
+        <PartnerProductTable {...{ data }} />
+      </div>
     </>
   );
 };
