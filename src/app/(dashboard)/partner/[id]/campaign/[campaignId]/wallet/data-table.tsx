@@ -2,7 +2,7 @@
 
 import { DataTable } from '@/components/templates';
 
-import EmptyState from '@/components/core/empty-state';
+import { EmptyState } from '@/components/templates';
 import columns from './columns';
 
 const ListEmptyComponent = () => {
