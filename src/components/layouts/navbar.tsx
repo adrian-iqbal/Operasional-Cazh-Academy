@@ -1,16 +1,39 @@
-import { List } from '@phosphor-icons/react/dist/ssr';
+import { List, SignOut } from '@phosphor-icons/react/dist/ssr';
 import menu from '@/constants/menu';
 import Link from 'next/link';
 import Header from '../molecules/header';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { MenuItem, ProfileDropdownMenu } from '../molecules';
+import { Button } from '../ui/button';
+import { useUser } from '@/hooks';
+
+const CommandTrigger = () => {
+  'use client';
+
+  const isMac = navigator?.userAgent?.includes?.('Mac');
+
+  return (
+    <div className="hidden laptop:flex">
+      <kbd className="pointer-events-none inline-flex h-6 select-none items-center gap-1 rounded border bg-surface-raised px-1.5 font-mono text-[12px] font-medium text-muted-foreground opacity-100">
+        {isMac ? (
+          <span className="text-base">⌘</span>
+        ) : (
+          <span className="text-xs">Ctrl</span>
+        )}
+        {' + '}K
+      </kbd>
+    </div>
+  );
+};
 
 export default function Navbar({ title }: { title?: string }) {
+  const { logOut } = useUser();
+
   return (
-    <header className="h-16 laptop:px-8 px-6 w-full flex items-center justify-between border-b border-b-border laptop:hidden bg-nav-surface z-10">
+    <header className="!h-16 laptop:px-8 px-6 w-full flex items-center justify-between border-b border-b-border/50 bg-nav-surface z-10 !sticky !top-0">
       <h3 className="laptop:text-xl text-lg font-semibold">{title}</h3>
       <Sheet>
-        <div className="flex items-center">
+        <div className="flex laptop:hidden items-center gap-x-2.5">
           <SheetTrigger asChild>
             <List size={24} weight="regular" />
           </SheetTrigger>
@@ -26,10 +49,22 @@ export default function Navbar({ title }: { title?: string }) {
             ))}
           </nav>
           <div className="mt-auto">
-            <ProfileDropdownMenu />
+            <div className="flex items-center justify-between">
+              <ProfileDropdownMenu />
+              <Button
+                onClick={logOut}
+                variant="outline"
+                className="hover:bg-destructive/10 bg-destructive/5 border-destructive/10 hover:border hover:border-destructive/15 self-center"
+                size="icon"
+              >
+                <SignOut className="text-text-error text-xl" weight="duotone" />
+              </Button>
+            </div>
           </div>
         </SheetContent>
       </Sheet>
+
+      <CommandTrigger />
     </header>
   );
 }

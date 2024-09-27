@@ -6,7 +6,6 @@ export type SidebarState = {
 };
 
 export type SidebarActions = {
-  toggleCollapse: () => void;
   openSidebar: () => void;
   collapseSidebar: () => void;
 };
@@ -24,8 +23,6 @@ export const createSidebarStore = (
     persist(
       (set) => ({
         ...initState,
-        toggleCollapse: () =>
-          set(({ collapsed }) => ({ collapsed: !collapsed })),
         openSidebar: () => set({ collapsed: false }),
         collapseSidebar: () => set({ collapsed: true }),
       }),
