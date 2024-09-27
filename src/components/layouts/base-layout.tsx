@@ -2,9 +2,10 @@
 import { ReactNode, Suspense } from 'react';
 import Sidebar from './sidebar';
 import { useSidebar, useUser } from '@/hooks';
-import Loading from '@/app/(dashboard)/loading';
 import { cn } from '@/lib';
 import { usePathname } from 'next/navigation';
+import { Spinner } from '../ui/spinner';
+import { CommandMenu } from './command-menu';
 
 export default function BaseLayout({ children }: { children: ReactNode }) {
   const { user } = useUser();
@@ -14,7 +15,7 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
   if (!user || pathname === '/login' || pathname === '/logout') return children;
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden">
+    <>
       <Sidebar />
       <main
         className={cn(
@@ -22,10 +23,13 @@ export default function BaseLayout({ children }: { children: ReactNode }) {
           collapsed ? 'laptop:ml-20' : 'laptop:ml-64',
         )}
       >
-        <div className="mx-auto">
-          <Suspense fallback={<Loading />}>{children}</Suspense>
+        <div className="mx-auto -z-10">
+          <Suspense fallback={<Spinner size={32} />}>
+            {children}
+            <CommandMenu />
+          </Suspense>
         </div>
       </main>
-    </div>
+    </>
   );
 }

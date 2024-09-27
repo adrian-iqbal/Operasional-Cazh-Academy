@@ -7,7 +7,7 @@ import { Sidebar } from '@phosphor-icons/react/dist/ssr';
 export default function SideHeader() {
   const { collapsed, collapseSidebar } = useSidebar();
   return (
-    <div className="flex justify-between items-center laptop:py-6 px-6 py-4 sticky top-0 bg-nav-surface">
+    <div className="flex justify-between items-center laptop:py-6 px-6 py-4 sticky top-0 bg-nav-surface group">
       <Link href="/">
         <Header
           iconClassName="w-7 h-7"

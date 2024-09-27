@@ -3,6 +3,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
+import { Spinner } from './spinner';
 
 const buttonVariants = cva(
   'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
@@ -34,20 +35,6 @@ const buttonVariants = cva(
   },
 );
 
-const loadingVariants = cva('h-6 w-6 animate-spin rounded-full border-2', {
-  variants: {
-    variant: {
-      default: 'border-primary-foreground/25 border-t-primary-foreground',
-      outline: 'border-primary/15 border-t-primary',
-      ghost: 'border-primary/15 border-t-primary',
-      link: 'border-primary/15 border-t-primary',
-      secondary: 'border-primary/15 border-t-primary',
-      destructive:
-        'border-destructive-foreground/15 border-t-destructive-foreground',
-    },
-  },
-});
-
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
@@ -75,11 +62,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
       >
-        {isLoading ? (
-          <span className={cn(loadingVariants({ variant }))} />
-        ) : (
-          children
-        )}
+        {isLoading ? <Spinner /> : children}
       </Comp>
     );
   },
