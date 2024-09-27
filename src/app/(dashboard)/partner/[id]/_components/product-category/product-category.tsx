@@ -43,12 +43,14 @@ const ProductCategory = ({ data, partnerId }: Props) => {
 
   return (
     <div>
-      <div className="px-4 pt-4">
+      <div className="p-4">
         <PartnerProductCategoryModal
           {...{ partnerId, detailProductCategory: item }}
         />
       </div>
-      <PartnerProductCategoryTable {...{ data, onItemClick }} />
+      <div className="px-4">
+        <PartnerProductCategoryTable {...{ data, onItemClick }} />
+      </div>
     </div>
   );
 };
