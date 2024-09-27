@@ -19,13 +19,15 @@ const Campaign = ({
     replace();
   };
   return (
-    <div>
-      <div className="py-4">
+    <>
+      <div className="p-4">
         <Button onClick={onAddCampaign}>Add Campaign</Button>
         <PartnerCampaignModal {...{ partnerId: id }} />
       </div>
-      <PartnerCampaignTable {...{ data }} />
-    </div>
+      <div className="px-4">
+        <PartnerCampaignTable {...{ data }} />
+      </div>
+    </>
   );
 };
 

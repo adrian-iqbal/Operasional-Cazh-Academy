@@ -45,11 +45,13 @@ export default function Store({
   };
 
   return (
-    <div>
-      <div className="px-4 pt-4">
+    <>
+      <div className="p-4">
         <PartnerStoreModal {...{ categoryStore, partnerId, storeData }} />
       </div>
-      <PartnerStoreTable {...{ data, onItemClick }} />
-    </div>
+      <div className="px-4">
+        <PartnerStoreTable {...{ data, onItemClick }} />
+      </div>
+    </>
   );
 }

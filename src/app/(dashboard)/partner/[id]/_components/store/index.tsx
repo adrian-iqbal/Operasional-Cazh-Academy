@@ -1,5 +1,4 @@
 import Store from './store';
-import SectionWrapper from '@/components/core/section-wrapper';
 import {
   getPartnerCategoryStore,
   getPartnerStoreListById,
@@ -33,11 +32,9 @@ const PartnerDetailStore = async ({
   const storeData = partnerStoreDetailData?.data;
 
   return (
-    <SectionWrapper isWithFooter={false}>
-      <Store
-        {...{ partnerId: id, data, storeData, page, perPage, categoryStore }}
-      />
-    </SectionWrapper>
+    <Store
+      {...{ partnerId: id, data, storeData, page, perPage, categoryStore }}
+    />
   );
 };
 
