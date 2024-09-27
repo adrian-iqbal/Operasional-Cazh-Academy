@@ -63,7 +63,7 @@ export default function MenuItem({
   if (subMenus && collapsed) {
     return (
       <DropdownMenu>
-        <DropdownMenuTrigger>
+        <DropdownMenuTrigger className="focus:outline-none">
           <Menu
             {...{ href, Icon, label, isNavbar, collapsed }}
             active={pathname.includes(href)}
