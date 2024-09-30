@@ -2,6 +2,7 @@ import SectionWrapper from '@/components/layouts/section-wrapper';
 import CardPage from './card';
 import { cardList } from '@/services';
 import { ListCardDataType } from '@/types/card';
+import { Navbar } from '@/components/layouts';
 
 type SearchParamsType = {
   [key: string]: string | undefined;
@@ -31,9 +32,13 @@ const Page = async ({
   });
   const data = cardData?.data ?? [];
   return (
-    <SectionWrapper>
-      <CardPage {...{ data }} />
-    </SectionWrapper>
+    <>
+      <Navbar title="Card" />
+
+      <SectionWrapper>
+        <CardPage {...{ data }} />
+      </SectionWrapper>
+    </>
   );
 };
 
