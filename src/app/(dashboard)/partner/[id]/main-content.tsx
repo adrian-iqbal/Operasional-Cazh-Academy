@@ -7,7 +7,6 @@ import PartnerDetailInfo from './_components/info';
 import PartnerDetailProduct from './_components/product';
 import PartnerDetailProductCategory from './_components/product-category';
 import PartnerDetailStore from './_components/store';
-import SectionHeader from '@/components/core/section-header';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Phone, MapPin, Envelope } from '@phosphor-icons/react/dist/ssr';
 import { PartnerByIdResponseType, PartnerByIdType } from '@/types/partner';
@@ -94,7 +93,7 @@ const PartnerDetailContent = async ({
 
   return (
     <div>
-      <SectionHeader title="Partners" withSearch={false} />
+      {/* <SectionHeader title="Partners" withSearch={false} /> */}
 
       <PartnerHeaderProfile {...{ partner: partnerById.data }} />
       <div className="bg-background rounded-xl shadow">

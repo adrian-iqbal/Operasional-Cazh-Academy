@@ -59,13 +59,13 @@ export default function Search({
 
   return (
     <div className="relative flex-1">
-      <SearchIcon className="absolute left-2.5 top-3 z-10 h-4 w-4 text-muted-foreground" />
+      <SearchIcon className="absolute left-2.5 top-3 h-4 w-4 text-muted-foreground z-10" />
       <Input
         type="search"
         placeholder={placeholder || 'Search...'}
         value={searchQuery}
         onChange={handleChange}
-        className="w-full rounded-lg bg-background pl-8 md:w-[280px] lg:w-[336px]"
+        className="w-full rounded-lg bg-surface-raised pl-8 md:w-[280px] lg:w-[336px]"
       />
     </div>
   );

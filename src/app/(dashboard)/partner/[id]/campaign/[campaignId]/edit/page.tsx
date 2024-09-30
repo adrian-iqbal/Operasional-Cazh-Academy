@@ -1,4 +1,4 @@
-import SectionWrapper from '@/components/core/section-wrapper';
+import SectionWrapper from '@/components/layouts/section-wrapper';
 import MainContent from './main-content';
 
 const Page = ({ params }: { params: { id: string; campaignId: string } }) => {

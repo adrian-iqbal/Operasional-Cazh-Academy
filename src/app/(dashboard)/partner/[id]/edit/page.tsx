@@ -1,4 +1,4 @@
-import SectionWrapper from '@/components/core/section-wrapper';
+import SectionWrapper from '@/components/layouts/section-wrapper';
 import MainContent from './_components/main-content';
 
 const EditPartnerPage = async ({

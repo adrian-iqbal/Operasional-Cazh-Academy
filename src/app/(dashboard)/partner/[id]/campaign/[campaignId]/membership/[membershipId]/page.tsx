@@ -1,8 +1,7 @@
 import { PartnerCampaignDetailMembershipType } from '@/types/partner';
 import HeaderActionButton from './detail-membership-table/header-action-button';
 import MainContent from './main-content';
-import SectionHeader from '@/components/core/section-header';
-import SectionWrapper from '@/components/core/section-wrapper';
+import SectionWrapper from '@/components/layouts/section-wrapper';
 import { getPartnerCampaignMembershipDetail } from '@/services';
 
 type Params = {
@@ -69,9 +68,9 @@ export default async function MembershipPage({
   return (
     <div>
       <SectionWrapper>
-        <SectionHeader withSearch={false} title="Membership Detail">
+        {/* <SectionHeader withSearch={false} title="Membership Detail">
           <HeaderActionButton {...{ dataToExport, membershipId }} />
-        </SectionHeader>
+        </SectionHeader> */}
         <MainContent {...{ data: paginatedData, id }} />
       </SectionWrapper>
     </div>

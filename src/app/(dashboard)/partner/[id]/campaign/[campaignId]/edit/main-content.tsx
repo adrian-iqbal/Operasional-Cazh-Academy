@@ -1,4 +1,3 @@
-import SectionHeader from '@/components/core/section-header';
 import EditCampaignForm from './edit-campaign-form';
 import {
   PartnerCampaignDetailByIdResponseType,
@@ -23,7 +22,7 @@ const MainContent = async ({
   const partnerListData: PartnerDataType[] = listPartnerOnlyData?.data?.data;
   return (
     <>
-      <SectionHeader title="Edit Campaign" withSearch={false} />
+      {/* <SectionHeader title="Edit Campaign" withSearch={false} /> */}
       <EditCampaignForm
         {...{ campaignData, partnerListData, partnerId: params.id }}
       />
