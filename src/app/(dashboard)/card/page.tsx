@@ -1,4 +1,4 @@
-import SectionWrapper from '@/components/core/section-wrapper';
+import SectionWrapper from '@/components/layouts/section-wrapper';
 import CardPage from './card';
 import { cardList } from '@/services';
 import { ListCardDataType } from '@/types/card';
