@@ -36,6 +36,7 @@ import {
   generatePartnerCampaignMembership,
 } from './partner-campaign-service';
 import { userChangePassword, userLogin } from './user-service';
+import { cardList } from './card-service';
 
 export {
   cityList,
@@ -74,4 +75,5 @@ export {
   editPartnerCampaignWallet,
   getPartnerCampaignMembershipDetail,
   generatePartnerCampaignMembership,
+  cardList,
 };
