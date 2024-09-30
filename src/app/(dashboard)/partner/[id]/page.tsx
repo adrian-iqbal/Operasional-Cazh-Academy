@@ -1,5 +1,5 @@
 import PartnerDetailContent from './main-content';
-import SectionWrapper from '@/components/core/section-wrapper';
+import SectionWrapper from '@/components/layouts/section-wrapper';
 
 export type Params = { id: string };
 

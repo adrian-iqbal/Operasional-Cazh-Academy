@@ -1,7 +1,7 @@
 'use client';
 import { DataTable } from '@/components/templates';
 import { PartnerCampaignByIdType } from '@/types/partner';
-import EmptyState from '@/components/core/empty-state';
+import { EmptyState } from '@/components/templates';
 import columns from './columns';
 
 const ListEmptyComponent = () => {

@@ -1,4 +1,3 @@
-import SectionHeader from '@/components/core/section-header';
 import EditPartnerForm from './edit-partner-form';
 import { getPartnerById } from '@/services';
 import { provinceList, cityList } from '@/services';
@@ -28,7 +27,7 @@ export default async function MainContent({
   const packages = packageData?.data;
   return (
     <>
-      <SectionHeader title={'Edit Partner'} withSearch={false} />
+      {/* <SectionHeader title={'Edit Partner'} withSearch={false} /> */}
 
       <EditPartnerForm
         {...{ data: partnerData, provinces, cities, packages }}

@@ -1,11 +1,8 @@
 import { Metadata } from 'next';
-import {
-  PartnerListResponseType,
-  PartnerSummaryResponseType,
-} from '@/types/partner';
-import { partnerList, getPartnerSummary } from '@/services/partner-service';
-import MainContent from './main-content';
-import SectionWrapper from '@/components/core/section-wrapper';
+import { PartnerListResponseType } from '@/types/partner';
+import { partnerList } from '@/services/partner-service';
+import PartnerTable from './data-table';
+import { Navbar } from '@/components/layouts';
 
 export const metadata: Metadata = {
   title: 'Partner',
@@ -29,15 +26,10 @@ const PartnerPage = async ({
   });
   const data = partnerData?.data?.data;
 
-  const partnerSummaryData: PartnerSummaryResponseType =
-    await getPartnerSummary();
-  const partnerSummary = partnerSummaryData?.data;
-
   return (
     <>
-      <SectionWrapper>
-        <MainContent {...{ data, partnerSummary }} />
-      </SectionWrapper>
+      <Navbar title="Partner" />
+      <PartnerTable {...{ data }} totalData={partnerData?.data?.count} />
     </>
   );
 };
