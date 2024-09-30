@@ -1,6 +1,5 @@
 import { CardDataType, CardType } from '@/types/card';
-import EmptyState from '@/components/core/empty-state';
-import { DataTable } from '@/components/templates';
+import { DataTable, EmptyState } from '@/components/templates';
 import columns from './columns';
 
 const ListEmptyComponent = () => {

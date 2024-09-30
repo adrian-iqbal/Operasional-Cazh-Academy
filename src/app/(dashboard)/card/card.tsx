@@ -1,12 +1,12 @@
 'use client';
-import SectionHeader from '@/components/core/section-header';
+import { Navbar } from '@/components/layouts';
 import CardTable from './data-table';
 import { CardDataType } from '@/types/card';
 
 const CardPage = async ({ data }: { data: CardDataType }) => {
   return (
     <>
-      <SectionHeader title="Card" withSearch={false} />
+      <Navbar title="Card" />
       <div className="mt-4">
         <CardTable {...{ data }} />
       </div>
