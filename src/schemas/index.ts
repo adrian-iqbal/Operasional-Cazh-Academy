@@ -13,8 +13,14 @@ import {
   partnerCampaignSchema,
   partnerCampaignWalletSchema,
   partnerCampaignMembershipQtySchema,
-  partnerCampaignMembershipCustomNumberSchema
+  partnerCampaignMembershipCustomNumberSchema,
 } from './partner-campaign-schema';
+import {
+  walletSchema,
+  rfidSchema,
+  topupSchema,
+  redeemSchema,
+} from './card-schema';
 
 export {
   loginSchema,
@@ -28,5 +34,9 @@ export {
   partnerCampaignSchema,
   partnerCampaignWalletSchema,
   partnerCampaignMembershipQtySchema,
-  partnerCampaignMembershipCustomNumberSchema
+  partnerCampaignMembershipCustomNumberSchema,
+  walletSchema,
+  rfidSchema,
+  topupSchema,
+  redeemSchema,
 };
