@@ -3,6 +3,9 @@
 import { ColumnDef } from '@tanstack/react-table';
 import { CardType } from '@/types/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { formatDateSeparator } from '@/lib/helpers';
 
 const columns: ColumnDef<CardType>[] = [
   {
@@ -35,7 +38,11 @@ const columns: ColumnDef<CardType>[] = [
   },
   {
     header: 'Last Transaction',
-    accessorKey: 'lastTransaction',
+    accessorKey: 'lastTransaction.createdAt',
+    accessorFn: ({ lastTransaction }) =>
+      lastTransaction?.createdAt
+        ? formatDateSeparator({ param: new Date(lastTransaction.createdAt) })
+        : '-',
   },
   {
     header: 'Status',
@@ -46,6 +53,14 @@ const columns: ColumnDef<CardType>[] = [
       >
         {row.original.status}
       </Badge>
+    ),
+  },
+  {
+    header: 'Action',
+    cell: ({ row }) => (
+      <Link href={`/card/${row.original.cardNo}`}>
+        <Button size="sm">Detail</Button>
+      </Link>
     ),
   },
 ];

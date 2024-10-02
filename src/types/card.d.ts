@@ -1,6 +1,7 @@
 export type CardDataWalletsType = {
   id: number;
   balance: string;
+  maximumBalance: string;
   CampaignWallet: {
     id: number;
     name: string;
@@ -14,6 +15,7 @@ export type CardDataWalletsType = {
 export type CardType = {
   createdAt: string;
   type: string;
+  rfid: string;
   version: 'v1' | 'v2';
   relation: string;
   identifyId: string;
@@ -91,6 +93,7 @@ export type CardTransactionByMembershipIdType = {
   transactionCashier: string;
   createdAt: string;
   updatedAt: string;
+  platform?: string;
   Wallet: {
     id: number;
     MembershipId: number;

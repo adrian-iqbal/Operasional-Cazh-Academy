@@ -6,3 +6,4 @@ export { getImageData } from './get-image-data';
 export { jsonExport } from './json-export';
 export { setCurrentParams } from './set-current-params';
 export { removeParam } from './remove-param';
+export { formatCurrency } from './format-currency';

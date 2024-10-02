@@ -10,7 +10,8 @@ import { Button } from '../ui/button';
 import { useUser } from '@/hooks';
 
 const CommandTrigger = () => {
-  const isMac = navigator?.userAgent?.includes?.('Mac');
+  const isMac =
+    typeof window !== 'undefined' && navigator?.userAgent?.includes?.('Mac');
 
   return (
     <div className="hidden laptop:flex">
