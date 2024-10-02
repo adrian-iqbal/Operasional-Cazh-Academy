@@ -1,0 +1,96 @@
+'use client';
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { walletSchema } from '@/schemas';
+import { useForm } from 'react-hook-form';
+import { Input } from '@/components/ui/input';
+import { CardDataWalletsType } from '@/types/card';
+import useActions from './actions';
+import { useFormStatus } from 'react-dom';
+
+const SubmitButton = () => {
+  const { pending } = useFormStatus();
+
+  return <Button isLoading={pending}>Save</Button>;
+};
+
+const CancelButton = () => {
+  return <AlertDialogCancel>Cancel</AlertDialogCancel>;
+};
+
+const EditMaximumBalanceWalletModal = ({
+  wallet,
+}: {
+  wallet: CardDataWalletsType;
+}) => {
+  const { setMaxBalanceWalletAction } = useActions();
+  const form = useForm<z.infer<typeof walletSchema>>({
+    resolver: zodResolver(walletSchema),
+    defaultValues: {
+      maximumBalance: wallet.maximumBalance,
+    },
+  });
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger>
+        <Button size={'sm'}>Edit</Button>
+      </AlertDialogTrigger>
+
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Edit Limit Wallet</AlertDialogTitle>
+          <AlertDialogDescription></AlertDialogDescription>
+        </AlertDialogHeader>
+
+        <Form {...form}>
+          <form
+            action={(formData: FormData) =>
+              setMaxBalanceWalletAction(formData, wallet.id)
+            }
+            className="space-y-6"
+          >
+            <FormField
+              control={form.control}
+              name="maximumBalance"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Limit</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Limit" type="number" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <AlertDialogFooter>
+              <CancelButton />
+              <SubmitButton />
+            </AlertDialogFooter>
+          </form>
+        </Form>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+};
+
+export default EditMaximumBalanceWalletModal;

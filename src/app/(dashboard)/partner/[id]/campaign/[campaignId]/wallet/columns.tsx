@@ -10,6 +10,7 @@ export type CampaignWalletType = {
   rate: number | null;
   autoShow?: boolean | null;
   isSuffixUnit?: boolean | null;
+  limit?: number | null;
   expiredType: string | null;
   expiredDays: number | null;
   status: string | null;
