@@ -17,7 +17,7 @@ const PaymentMethodTabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'flex flex-col h-auto rounded-lg p-1 text-muted-foreground w-[15%]',
+      'flex flex-col h-auto rounded-lg p-1 text-muted-foreground',
       className,
     )}
     {...props}
