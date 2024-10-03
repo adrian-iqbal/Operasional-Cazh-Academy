@@ -1,6 +1,9 @@
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import TopupCazhpoin from './tabs/topup-cazhpoin';
 import TopupCard from './tabs/topup-card';
+import WithdrawCard from './tabs/withdraw-card';
+import ExtendPacket from './tabs/extend-packet';
+import Packets from './tabs/packets';
 
 const PaymentSetting = () => {
   const tabs = [
@@ -17,17 +20,17 @@ const PaymentSetting = () => {
     {
       key: 'withdrawCard',
       label: 'Withdraw Kartu',
-      tabContent: '',
+      tabContent: <WithdrawCard />,
     },
     {
       key: 'extendPacket',
       label: 'Perpanjang Paket',
-      tabContent: '',
+      tabContent: <ExtendPacket />,
     },
     {
       key: 'packets',
       label: 'Pembelian Paket',
-      tabContent: '',
+      tabContent: <Packets />,
     },
   ];
   return (
