@@ -1,62 +1,32 @@
+'use server';
+import { paymentSettingList } from '@/services';
 import {
   PaymentMethodTabs,
   PaymentMethodTabsContent,
   PaymentMethodTabsList,
   PaymentMethodTabsTrigger,
 } from '../components/payment-method-tab';
+import { ReactNode } from 'react';
+import { PaymentChannelType } from '@/types/payment-setting';
+import DetailPaymentChannel from '../components/detail-payment-channel';
 
-const TopupCazhpoin = () => {
-  const tabs = [
-    {
-      key: 'topupCazhpoin',
-      label: 'Topup Cazhpoin',
-      tabContent: (
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur quae
-          corporis quaerat ipsam consequuntur omnis tenetur dolorem culpa
-          necessitatibus modi, tempora dolorum facilis? Consequuntur amet enim
-          autem. A, vitae impedit.
-        </p>
-      ),
-    },
-    {
-      key: 'topupCard',
-      label: 'Topup Kartu',
-      tabContent: (
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ut quidem
-          nesciunt molestiae porro reiciendis deserunt est at vel eveniet totam
-          quod, esse unde beatae fuga sint, fugit ex enim vitae perferendis
-          ipsum necessitatibus. Deserunt molestias quas vitae ipsum provident
-          quo vero. Optio, quibusdam id? Voluptate ipsam minus architecto,
-          molestiae aliquam accusantium qui placeat natus distinctio ab delectus
-          quis eius sequi laudantium rem dignissimos blanditiis odio? Impedit
-          quo voluptates libero. Porro quisquam dolorem expedita nobis officia
-          suscipit, a incidunt unde velit dolorum amet eius maiores enim,
-          laudantium totam debitis sint ab soluta voluptate et repellendus
-          nostrum. Quam reiciendis nisi aliquid natus.
-        </p>
-      ),
-    },
-    {
-      key: 'withdrawCard',
-      label: 'Withdraw Kartu',
-      tabContent: <p></p>,
-    },
-    {
-      key: 'extendPacket',
-      label: 'Perpanjang Paket',
-      tabContent: '',
-    },
-    {
-      key: 'packets',
-      label: 'Pembelian Paket',
-      tabContent: '',
-    },
-  ];
+const TopupCazhpoin = async () => {
+  const paymentSettingData = await paymentSettingList({
+    transactionType: 'TOPUP_CAZHPOIN',
+  });
+
+  const tabs: {
+    key: string;
+    label: string;
+    tabContent: JSX.Element | ReactNode;
+  }[] = paymentSettingData?.data.map((payment: PaymentChannelType) => ({
+    key: payment.paymentChannel,
+    label: payment.name,
+    tabContent: <DetailPaymentChannel {...{ payment }} />,
+  }));
   return (
     <div className="bg-background rounded-xl shadow mt-12">
-      <PaymentMethodTabs defaultValue="topupCazhpoin">
+      <PaymentMethodTabs defaultValue={tabs[0].key}>
         <div className="flex">
           <PaymentMethodTabsList className="p-0">
             {tabs.map((tab) => (

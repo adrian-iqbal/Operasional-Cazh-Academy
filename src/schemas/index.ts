@@ -21,6 +21,7 @@ import {
   topupSchema,
   redeemSchema,
 } from './card-schema';
+import { paymentChannelSchema } from './payment-setting-schema';
 
 export {
   loginSchema,
@@ -39,4 +40,5 @@ export {
   rfidSchema,
   topupSchema,
   redeemSchema,
+  paymentChannelSchema,
 };
