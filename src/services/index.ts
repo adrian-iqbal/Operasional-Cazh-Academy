@@ -47,6 +47,10 @@ import {
   block,
   unblock,
 } from './card-service';
+import {
+  paymentSettingList,
+  updatePaymentSetting,
+} from './payment-setting-service';
 
 export {
   cityList,
@@ -94,4 +98,6 @@ export {
   redeem,
   block,
   unblock,
+  paymentSettingList,
+  updatePaymentSetting,
 };
