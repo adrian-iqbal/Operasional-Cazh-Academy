@@ -1,5 +1,6 @@
 import { Tabs, TabsList, TabsContent, TabsTrigger } from '@/components/ui/tabs';
 import TopupCazhpoin from './tabs/topup-cazhpoin';
+import TopupCard from './tabs/topup-card';
 
 const PaymentSetting = () => {
   const tabs = [
@@ -11,7 +12,7 @@ const PaymentSetting = () => {
     {
       key: 'topupCard',
       label: 'Topup Kartu',
-      tabContent: '',
+      tabContent: <TopupCard />,
     },
     {
       key: 'withdrawCard',
