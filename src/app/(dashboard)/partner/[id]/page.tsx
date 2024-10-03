@@ -1,5 +1,6 @@
 import PartnerDetailContent from './main-content';
 import SectionWrapper from '@/components/layouts/section-wrapper';
+import { Navbar } from '@/components/layouts';
 
 export type Params = { id: string };
 
@@ -11,8 +12,11 @@ export default function PartnerDetailPage({
   searchParams: { [key: string]: string | undefined };
 }) {
   return (
-    <SectionWrapper>
-      <PartnerDetailContent {...{ params, searchParams }} />
-    </SectionWrapper>
+    <>
+      <Navbar title="Detail Partner" />
+      <SectionWrapper>
+        <PartnerDetailContent {...{ params, searchParams }} />
+      </SectionWrapper>
+    </>
   );
 }
