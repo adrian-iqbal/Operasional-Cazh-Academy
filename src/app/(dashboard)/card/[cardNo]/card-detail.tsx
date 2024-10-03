@@ -71,7 +71,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
       key: 'campaign',
       label: 'Campaign',
       value: (
-        <div className="flex gap-2">
+        <div className="flex laptop:flex-row gap-2 flex-col">
           <p>{card.data.Campaign.name}</p>
           <Badge
             variant={
@@ -133,7 +133,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
   return (
     <>
       <div className="flex flex-wrap">
-        <div className="p-2 lg:w-1/3 w-full">
+        <div className="p-2 laptop:w-1/3 w-full">
           <Card className="h-full">
             <CardContent className="flex flex-col  pt-5 justify-center items-center h-full w-full gap-2">
               <Image
@@ -153,7 +153,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
             </CardContent>
           </Card>
         </div>
-        <div className="p-2 lg:w-2/3 w-full">
+        <div className="p-2 laptop:w-2/3 w-full">
           <Card className="h-full">
             <CardHeader className="pb-1">
               <CardTitle>Card</CardTitle>
@@ -164,8 +164,12 @@ const CardDetail = ({ card }: { card: CardType }) => {
             <CardContent>
               {dataCard.map((item, index) => (
                 <div key={index} className="flex justify-between">
-                  <span className="text-gray-500">{item.label}</span>
-                  <span className="font-semibold">{item.value}</span>
+                  <span className="text-gray-500 laptop:text-base text-sm">
+                    {item.label}
+                  </span>
+                  <span className="font-semibold laptop:text-base text-sm">
+                    {item.value}
+                  </span>
                 </div>
               ))}
             </CardContent>
@@ -174,7 +178,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
       </div>
 
       <div className="flex flex-wrap">
-        <div className="p-2 lg:w-1/2 w-full">
+        <div className="p-2 laptop:w-1/2 w-full">
           <Card className="h-full">
             <CardHeader className="pb-1">
               <CardTitle>Campaign</CardTitle>
@@ -185,8 +189,12 @@ const CardDetail = ({ card }: { card: CardType }) => {
             <CardContent className="flex flex-col gap-2">
               {dataCampaign.map((item, index) => (
                 <div key={index} className="flex justify-between">
-                  <span className="text-gray-500">{item.label}</span>
-                  <span className="font-semibold">{item.value}</span>
+                  <span className="text-gray-500 laptop:text-base text-sm">
+                    {item.label}
+                  </span>
+                  <span className="font-semibold laptop:text-base text-sm">
+                    {item.value}
+                  </span>
                 </div>
               ))}
             </CardContent>
@@ -209,8 +217,8 @@ const CardDetail = ({ card }: { card: CardType }) => {
                   <span className="text-gray-500">
                     {wallet.CampaignWallet.name}
                   </span>
-                  <div className="flex gap-2">
-                    <span className="font-semibold">
+                  <div className="flex laptop:flex-row flex-col gap-2">
+                    <span className="font-semibold laptop:text-base text-sm">
                       {wallet.CampaignWallet.isSuffixUnit
                         ? `${formatCurrency(Number(wallet.balance))} ${
                             wallet.CampaignWallet.unit
@@ -227,7 +235,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
           </Card>
         </div>
 
-        <div className="p-2 lg:w-1/2 w-full">
+        <div className="p-2 laptop:w-1/2 w-full">
           <Card className="h-full">
             <CardHeader className="pb-1">
               <CardTitle>User</CardTitle>
@@ -238,8 +246,12 @@ const CardDetail = ({ card }: { card: CardType }) => {
             <CardContent className="flex flex-col gap-2">
               {userData.map((item, index) => (
                 <div key={index} className="flex justify-between">
-                  <span className="text-gray-500">{item.label}</span>
-                  <span className="font-semibold">{item.value}</span>
+                  <span className="text-gray-500 laptop:text-base text-sm">
+                    {item.label}
+                  </span>
+                  <span className="font-semibold laptop:text-base text-sm">
+                    {item.value}
+                  </span>
                 </div>
               ))}
             </CardContent>
@@ -255,8 +267,12 @@ const CardDetail = ({ card }: { card: CardType }) => {
             <CardContent className="flex flex-col gap-2">
               {customerData.map((item, index) => (
                 <div key={index} className="flex justify-between">
-                  <span className="text-gray-500">{item.label}</span>
-                  <span className="font-semibold">{item.value}</span>
+                  <span className="text-gray-500 laptop:text-base text-sm">
+                    {item.label}
+                  </span>
+                  <span className="font-semibold laptop:text-base text-sm">
+                    {item.value}
+                  </span>
                 </div>
               ))}
             </CardContent>
