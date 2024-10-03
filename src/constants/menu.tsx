@@ -14,6 +14,7 @@ import {
   Key,
   DeviceMobileCamera,
   IdentificationCard,
+  CreditCard,
 } from '@phosphor-icons/react/dist/ssr';
 
 const menu: MenuItemProps[] = [
@@ -32,7 +33,14 @@ const menu: MenuItemProps[] = [
       { label: 'Client', href: '/user-management/client', Icon: UserSwitch },
     ],
   },
-  { label: 'Setting', href: '/setting', Icon: GearSix },
+  {
+    label: 'Setting',
+    href: '/setting',
+    Icon: GearSix,
+    subMenus: [
+      { label: 'Payment Setting', href: '/payment-setting', Icon: CreditCard },
+    ],
+  },
   {
     label: 'Log',
     href: '/log',
