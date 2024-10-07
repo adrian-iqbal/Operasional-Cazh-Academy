@@ -11,12 +11,14 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Phone, MapPin, Envelope } from '@phosphor-icons/react/dist/ssr';
 import { PartnerByIdResponseType, PartnerByIdType } from '@/types/partner';
 import { getPartnerById } from '@/services';
+import { Card, CardContent } from '@/components/ui/card';
+import Particles from '@/components/magicui/particles';
 
 const PartnerHeaderProfile = ({ partner }: { partner: PartnerByIdType }) => {
   return (
-    <header className="w-full mt-6 mb-12">
-      <div className="flex flex-col gap-2 justify-center items-center">
-        <Avatar className="w-24 h-24 ring ring-primary">
+    <Card className="w-full mt-6 mb-12">
+      <CardContent className="flex flex-col gap-2 justify-center items-center relative">
+        <Avatar className="w-24 h-24 ring ring-primary mt-5">
           <AvatarFallback>{partner.name}</AvatarFallback>
           <AvatarImage src={partner.image} alt="partner" />
         </Avatar>
@@ -36,8 +38,14 @@ const PartnerHeaderProfile = ({ partner }: { partner: PartnerByIdType }) => {
             {partner.email}
           </p>
         </div>
-      </div>
-    </header>
+        <Particles
+          className="absolute inset-0"
+          quantity={250}
+          ease={100}
+          refresh
+        />
+      </CardContent>
+    </Card>
   );
 };
 
