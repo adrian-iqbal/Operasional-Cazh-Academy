@@ -1,0 +1,19 @@
+'use server';
+import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
+import fetchServer from '@/lib/helpers/server/fetch-server';
+
+export const orderList = async (
+  perPage: number = 10,
+  page: number = 1,
+  keyword: string = '',
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/order?page=${page}&perPage=${perPage}&keyword=${keyword}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
