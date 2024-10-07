@@ -38,7 +38,11 @@ const menu: MenuItemProps[] = [
     href: '/setting',
     Icon: GearSix,
     subMenus: [
-      { label: 'Payment Setting', href: '/payment-setting', Icon: CreditCard },
+      {
+        label: 'Payment Setting',
+        href: '/setting/payment-setting',
+        Icon: CreditCard,
+      },
     ],
   },
   {

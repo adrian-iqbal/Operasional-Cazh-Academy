@@ -4,7 +4,6 @@
 import * as React from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { ChevronDown } from 'lucide-react';
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -15,18 +14,14 @@ const PaymentMethodTabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
 >(({ className, ...props }, ref) => (
-  <ScrollArea className="w-full">
-    <TabsPrimitive.List
-      ref={ref}
-      className={cn(
-        'flex flex-col h-auto rounded-lg p-1 text-muted-foreground',
-        className,
-      )}
-      {...props}
-    />
-
-    <ScrollBar orientation="vertical" />
-  </ScrollArea>
+  <TabsPrimitive.List
+    ref={ref}
+    className={cn(
+      'flex flex-col h-auto rounded-lg p-1 text-muted-foreground',
+      className,
+    )}
+    {...props}
+  />
 ));
 PaymentMethodTabsList.displayName = TabsPrimitive.List.displayName;
 
