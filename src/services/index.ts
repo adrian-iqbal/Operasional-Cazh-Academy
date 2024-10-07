@@ -51,6 +51,7 @@ import {
   paymentSettingList,
   updatePaymentSetting,
 } from './payment-setting-service';
+import { orderList } from './order-service';
 
 export {
   cityList,
@@ -100,4 +101,5 @@ export {
   unblock,
   paymentSettingList,
   updatePaymentSetting,
+  orderList,
 };
