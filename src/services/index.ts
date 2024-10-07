@@ -1,4 +1,4 @@
-import { cityList, permissionList, provinceList } from './data-service';
+import { cityList, permissionList, provinceList } from "./data-service";
 
 import {
   editPartner,
@@ -24,7 +24,7 @@ import {
   editPartnerProductCategory,
   addPartnerProduct,
   partnerListOnly,
-} from './partner-service';
+} from "./partner-service";
 import {
   getPartnerCampaignById,
   addPartnerCampaign,
@@ -34,8 +34,8 @@ import {
   editPartnerCampaignWallet,
   getPartnerCampaignMembershipDetail,
   generatePartnerCampaignMembership,
-} from './partner-campaign-service';
-import { userChangePassword, userLogin } from './user-service';
+} from "./partner-campaign-service";
+import { userChangePassword, userLogin } from "./user-service";
 import {
   getCardByNumber,
   cardList,
@@ -46,12 +46,12 @@ import {
   redeem,
   block,
   unblock,
-} from './card-service';
+} from "./card-service";
 import {
   paymentSettingList,
   updatePaymentSetting,
-} from './payment-setting-service';
-import { orderList } from './order-service';
+} from "./payment-setting-service";
+import { orderList, orderDetail } from "./order-service";
 
 export {
   cityList,
@@ -102,4 +102,5 @@ export {
   paymentSettingList,
   updatePaymentSetting,
   orderList,
+  orderDetail,
 };
