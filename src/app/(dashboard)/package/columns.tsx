@@ -1,6 +1,7 @@
 import { formatCurrency, formatDateSeparator } from "@/lib/helpers";
 import { PackageType } from "@/types/package";
 import { ColumnDef } from "@tanstack/react-table";
+import EditPackageModal from "./edit-package-modal";
 
 export default function useColumns() {
   const columns: ColumnDef<PackageType>[] = [
@@ -54,6 +55,11 @@ export default function useColumns() {
       header: "Total Partner",
       accessorKey: "countPartner",
       accessorFn: ({ countPartner }) => `${countPartner} Partner`,
+    },
+    {
+      header: "Action",
+      accessorKey: "action",
+      cell: ({ row }) => <EditPackageModal data={row.original} />,
     },
   ];
 
