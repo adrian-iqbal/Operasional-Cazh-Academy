@@ -49,6 +49,7 @@ export default function useActions() {
 
           toast({
             title: "Exporting...",
+            variant: "info",
             description: `Exporting ${results.length} data from page ${page}`,
           });
 
