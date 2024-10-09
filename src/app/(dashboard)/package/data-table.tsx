@@ -24,7 +24,8 @@ const PackageTable = ({ data }: { data: PackageResponseType | undefined }) => {
   return (
     <DataTable<PackageType>
       data={packageData}
-      actions={["export", "search", "pagination", "add"]}
+      actions={["search", "pagination", "add"]}
+
       actionsData={{
         add: () => {
           currentParams.set("isAddPackage", "true");

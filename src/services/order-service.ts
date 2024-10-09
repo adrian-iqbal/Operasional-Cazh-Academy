@@ -5,11 +5,13 @@ import fetchServer from "@/lib/helpers/server/fetch-server";
 export const orderList = async (
   perPage: number = 10,
   page: number = 1,
-  keyword: string = ""
+  keyword: string = "",
+  data: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
       url: `v1/order?page=${page}&perPage=${perPage}&keyword=${keyword}`,
+      body: data,
     });
 
     return response;
