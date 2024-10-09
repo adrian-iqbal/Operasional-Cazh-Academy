@@ -52,7 +52,7 @@ import {
   updatePaymentSetting,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
-import { packageList, packageUpdate } from "./package-service";
+import { packageList, packageCreate, packageUpdate } from "./package-service";
 
 export {
   cityList,
@@ -106,4 +106,5 @@ export {
   orderDetail,
   packageList,
   packageUpdate,
+  packageCreate,
 };
