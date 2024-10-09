@@ -18,6 +18,19 @@ export const packageList = async (
   }
 };
 
+export const packageCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/package`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
 export const packageUpdate = async (
   packageId: string,
   data: Record<string, unknown>

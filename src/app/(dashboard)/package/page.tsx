@@ -1,6 +1,7 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import { packageList } from "@/services";
 import PackageTable from "./data-table";
+import AddPackageModal from "./add-package-modal";
 
 type SearchParamsType = {
   [key: string]: string | undefined;
@@ -25,6 +26,7 @@ const Page = async ({
       <Navbar title="Package" />
       <SectionWrapper>
         <PackageTable data={data} />
+        <AddPackageModal />
       </SectionWrapper>
     </>
   );

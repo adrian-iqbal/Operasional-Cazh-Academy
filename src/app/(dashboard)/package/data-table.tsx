@@ -1,8 +1,8 @@
 "use client";
 import { DataTable, EmptyState } from "@/components/templates";
 import useColumns from "./columns";
-// import { useRouter } from "next/navigation";
 import { PackageType, PackageResponseType } from "@/types/package";
+import { useCurrentParams } from "@/hooks";
 
 const ListEmptyComponent = () => {
   return (
@@ -15,7 +15,7 @@ const ListEmptyComponent = () => {
 
 const PackageTable = ({ data }: { data: PackageResponseType | undefined }) => {
   const { columns } = useColumns();
-  // const router = useRouter();
+  const { currentParams, replace } = useCurrentParams();
 
   if (!data) return null;
 
@@ -24,8 +24,13 @@ const PackageTable = ({ data }: { data: PackageResponseType | undefined }) => {
   return (
     <DataTable<PackageType>
       data={packageData}
-      actions={["export", "search", "pagination"]}
-      // actionsData={{ detail: (id) => router.push("/package/" + id) }}
+      actions={["export", "search", "pagination", "add"]}
+      actionsData={{
+        add: () => {
+          currentParams.set("isAddPackage", "true");
+          replace();
+        },
+      }}
       columns={columns}
       totalData={data.count}
       ListEmptyComponent={ListEmptyComponent}
