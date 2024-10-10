@@ -1,6 +1,7 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import ClientPage from "./client";
 import { clientList } from "@/services";
+export const dynamic = "force-dynamic";
 
 const Page = async () => {
   const clientData = await clientList();
