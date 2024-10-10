@@ -3,7 +3,7 @@ export type UserType = {
   identifyId: null | string;
   name: string;
   email: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
   phoneNumber: string;
   phoneNumberDana: null | string;
   lastChangePassword: null | Date;
@@ -22,7 +22,12 @@ export type UserType = {
   permissions: string[];
 };
 
-export type KYCStatus = 'NEED_KYC' | 'WAITING_APPROVAL' | 'APPROVED';
+export type UserResponseType = {
+  count: number;
+  data: UserType[];
+};
+
+export type KYCStatus = "NEED_KYC" | "WAITING_APPROVAL" | "APPROVED";
 
 export type TokenType = {
   tokenType: string;
