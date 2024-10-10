@@ -28,7 +28,7 @@ export default function useColumns(permissions: string[]) {
         </Badge>
       ),
     },
-    {
+     {
       header: "Action",
       accessorKey: "action",
       cell: ({ row }) => {
