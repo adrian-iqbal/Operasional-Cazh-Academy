@@ -54,7 +54,7 @@ import {
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
 import { userList, userDetail, userCreate, userUpdate } from "./sales-service";
-import { clientList } from "./client-service";
+import { clientList, clientUpdate } from "./client-service";
 
 export {
   cityList,
@@ -114,4 +114,5 @@ export {
   userUpdate,
   userCreate,
   clientList,
+  clientUpdate,
 };
