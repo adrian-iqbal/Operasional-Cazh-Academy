@@ -17,3 +17,28 @@ export const userList = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const userDetail = async (id: string) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/user/${id}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const userUpdate = async (id: string, data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/user/${id}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

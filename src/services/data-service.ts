@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import { CityResponseType, ProvinceResponseType } from '@/types/type';
-import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
-import fetchServer from '@/lib/helpers/server/fetch-server';
+import { CityResponseType, ProvinceResponseType } from "@/types/type";
+import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
+import fetchServer from "@/lib/helpers/server/fetch-server";
 
 export const permissionList = async () => {
   try {
@@ -28,7 +28,7 @@ export const provinceList = async (): Promise<ProvinceResponseType> => {
 };
 
 export const cityList = async (
-  province?: string,
+  province?: string
 ): Promise<CityResponseType> => {
   try {
     const response = await fetchServer().get({

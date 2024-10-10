@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import {
   Form,
   FormControl,
@@ -6,13 +6,13 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { editPartnerSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, UseFormReturn } from 'react-hook-form';
-import { z } from 'zod';
-import { PartnerByIdType } from '@/types/partner';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/form";
+import { editPartnerSchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, UseFormReturn } from "react-hook-form";
+import { z } from "zod";
+import { PartnerByIdType } from "@/types/partner";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -21,22 +21,22 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useCurrentParams } from '@/hooks';
-import { CityType, PackageType, ProvinceType } from '@/types/type';
-import useActions from '../../_modal/actions';
-import { Button } from '@/components/ui/button';
-import { useFormStatus } from 'react-dom';
-import Link from 'next/link';
-import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
-import { useState } from 'react';
+} from "@/components/ui/select";
+import { useCurrentParams } from "@/hooks";
+import { CityType, PackageType, ProvinceType } from "@/types/type";
+import useActions from "../../_modal/actions";
+import { Button } from "@/components/ui/button";
+import { useFormStatus } from "react-dom";
+import Link from "next/link";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
+import { useState } from "react";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
+} from "@/components/ui/card";
 
 type EditPartnerFormProps = {
   data: PartnerByIdType;
@@ -58,7 +58,7 @@ const SubmitButton = () => {
 const CancelButton = ({ partnerId }: { partnerId: string }) => {
   return (
     <Link type="button" href={`/partner/${partnerId}`}>
-      <Button variant={'outline'}>Cancel</Button>
+      <Button variant={"outline"}>Cancel</Button>
     </Link>
   );
 };
@@ -239,7 +239,7 @@ const LocationPartnerSection = ({
               <FormControl>
                 <Select
                   onValueChange={(value: string) => {
-                    currentParams.set('provinceName', value);
+                    currentParams.set("provinceName", value);
                     replace();
                     field.onChange(value);
                   }}
@@ -450,15 +450,15 @@ const EditPartnerForm = ({
       email: data.email,
       phone: data.phone,
       address: data.address,
-      city: data.city ?? '',
+      city: data.city ?? "",
       company: data.company,
       image: data.image,
       status: data.status,
-      imageHeaderPrinter: data.imageHeaderPrinter ?? '',
+      imageHeaderPrinter: data.imageHeaderPrinter ?? "",
       package: data.package,
       pic: data.pic,
       picPhone: data.picPhone,
-      province: data.province ?? '',
+      province: data.province ?? "",
     },
   });
 
