@@ -79,282 +79,231 @@ const AddPackageForm = () => {
   });
   return (
     <Form {...form}>
-      <form className="space-y-2" action={addPackageAction}>
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Name</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Name"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="type"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Type</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Type"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="description"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Description</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Description"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="maxStore"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Max Store</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Max Store"
-                  type="number"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="maxCashier"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Max Cashier</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Max Cashier"
-                  type="number"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="maxProduct"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Max Product</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Max Product"
-                  type="number"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="maxVariant"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Max Variant</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Max Variant"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="expiredDays"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Expired Days</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Expired Days"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="expiredDaysDiscount"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">
-                Expired Days Discount
-              </FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Expired Days Discount"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="price"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Price</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Price"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="priceDiscount"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Price Discount</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Price Discount"
-                  {...field}
-                  className="mt-2 laptop:mt-0"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="status"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Status</FormLabel>
-              <FormControl>
-                <Select
-                  onValueChange={field.onChange}
-                  value={field.value}
-                  name="status"
-                >
-                  <SelectTrigger className="bg-background">
-                    <SelectValue placeholder="Select status" />
-                  </SelectTrigger>
+      <form action={addPackageAction}>
+        <div className="flex flex-wrap">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Name</FormLabel>
+                <FormControl>
+                  <Input placeholder="Name" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="type"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Type</FormLabel>
+                <FormControl>
+                  <Input placeholder="Type" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Description</FormLabel>
+                <FormControl>
+                  <Input placeholder="Description" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxStore"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Max Store</FormLabel>
+                <FormControl>
+                  <Input placeholder="Max Store" type="number" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxCashier"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Max Cashier</FormLabel>
+                <FormControl>
+                  <Input placeholder="Max Cashier" type="number" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxProduct"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Max Product</FormLabel>
+                <FormControl>
+                  <Input placeholder="Max Product" type="number" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="maxVariant"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Max Variant</FormLabel>
+                <FormControl>
+                  <Input placeholder="Max Variant" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="expiredDays"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Expired Days</FormLabel>
+                <FormControl>
+                  <Input placeholder="Expired Days" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="expiredDaysDiscount"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Expired Days Discount</FormLabel>
+                <FormControl>
+                  <Input placeholder="Expired Days Discount" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="price"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Price</FormLabel>
+                <FormControl>
+                  <Input placeholder="Price" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="priceDiscount"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Price Discount</FormLabel>
+                <FormControl>
+                  <Input placeholder="Price Discount" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="status"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2">
+                <FormLabel>Status</FormLabel>
+                <FormControl>
+                  <Select
+                    onValueChange={field.onChange}
+                    value={field.value}
+                    name="status"
+                  >
+                    <SelectTrigger className="bg-background">
+                      <SelectValue placeholder="Select status" />
+                    </SelectTrigger>
 
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value="active">Active</SelectItem>
-                      <SelectItem value="inactive">Inactive</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="isDefault"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">
-                As Default Package
-              </FormLabel>
-              <FormControl>
-                <Switch
-                  onCheckedChange={field.onChange}
-                  checked={field.value}
-                  name="isDefault"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="isDefaultOnboarding"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">
-                As Default Package Onboarding
-              </FormLabel>
-              <FormControl>
-                <Switch
-                  onCheckedChange={field.onChange}
-                  checked={field.value}
-                  name="isDefaultOnboarding"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="isPublic"
-          render={({ field }) => (
-            <FormItem className="flex flex-col laptop:flex-row laptop:items-center">
-              <FormLabel className="laptop:w-[30%]">Public Package</FormLabel>
-              <FormControl>
-                <Switch
-                  onCheckedChange={field.onChange}
-                  checked={field.value}
-                  name="isPublic"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem value="active">Active</SelectItem>
+                        <SelectItem value="inactive">Inactive</SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="isDefault"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2 flex items-center gap-2">
+                <FormLabel>As Default Package</FormLabel>
+                <FormControl>
+                  <Switch
+                    onCheckedChange={field.onChange}
+                    checked={field.value}
+                    name="isDefault"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="isDefaultOnboarding"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2 flex items-center gap-2">
+                <FormLabel>As Default Package Onboarding</FormLabel>
+                <FormControl>
+                  <Switch
+                    onCheckedChange={field.onChange}
+                    checked={field.value}
+                    name="isDefaultOnboarding"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="isPublic"
+            render={({ field }) => (
+              <FormItem className="laptop:w-1/2 w-full p-2 flex items-center gap-2">
+                <FormLabel>Public Package</FormLabel>
+                <FormControl>
+                  <Switch
+                    onCheckedChange={field.onChange}
+                    checked={field.value}
+                    name="isPublic"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <AlertDialogFooter className="mt-5">
           <CancelButton />
