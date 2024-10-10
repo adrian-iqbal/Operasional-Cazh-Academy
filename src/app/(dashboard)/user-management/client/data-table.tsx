@@ -2,7 +2,7 @@
 import { DataTable, EmptyState } from "@/components/templates";
 import useColumns from "./columns";
 import { useCurrentParams } from "@/hooks";
-import { ClientResponseType, ClientType } from "@/types/client";
+import { ClientType } from "@/types/client";
 
 const ListEmptyComponent = () => {
   return (
@@ -13,7 +13,7 @@ const ListEmptyComponent = () => {
   );
 };
 
-const ClientTable = ({ data }: { data: ClientResponseType | undefined }) => {
+const ClientTable = ({ data }: { data: ClientType[] | undefined }) => {
   const { columns } = useColumns();
   const { currentParams, replace } = useCurrentParams();
 
@@ -21,8 +21,8 @@ const ClientTable = ({ data }: { data: ClientResponseType | undefined }) => {
 
   return (
     <DataTable<ClientType>
-      data={data as unknown as ClientType[]}
-      actions={["search", "pagination", "add", "detail"]}
+      data={data}
+      actions={["search", "add", "detail"]}
       actionsData={{
         add: () => {
           currentParams.set("isAddClient", "true");
@@ -30,7 +30,7 @@ const ClientTable = ({ data }: { data: ClientResponseType | undefined }) => {
         },
       }}
       columns={columns}
-      totalData={data.count}
+      totalData={data.length}
       ListEmptyComponent={ListEmptyComponent}
     />
   );

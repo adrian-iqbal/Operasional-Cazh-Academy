@@ -11,8 +11,3 @@ export type ClientType = {
   updatedAt: string;
   __v: number;
 };
-
-export type ClientResponseType = {
-  count: number;
-  data: ClientType[];
-};

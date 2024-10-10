@@ -1,7 +1,7 @@
-import { ClientResponseType } from "@/types/client";
+import { ClientType } from "@/types/client";
 import ClientTable from "./data-table";
 
-const ClientPage = ({ data }: { data: ClientResponseType }) => {
+const ClientPage = ({ data }: { data: ClientType[] }) => {
   return <ClientTable {...{ data }} />;
 };
 
