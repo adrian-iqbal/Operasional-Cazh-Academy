@@ -30,6 +30,19 @@ export const userDetail = async (id: string) => {
   }
 };
 
+export const userCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/user`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
 export const userUpdate = async (id: string, data: Record<string, unknown>) => {
   try {
     const response = await fetchServer().post({

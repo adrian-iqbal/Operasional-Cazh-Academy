@@ -1,7 +1,36 @@
 import { toast } from "@/hooks";
-import { userUpdate } from "@/services";
+import { userCreate, userUpdate } from "@/services";
 
 export default function useActions() {
+  const addSalesAction = async (formData: FormData, permissions: string[]) => {
+    try {
+      const data = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phoneNumber: formData.get("phoneNumber"),
+        status: formData.get("status"),
+        permissions,
+      };
+
+      const response = await userCreate(data);
+
+      if (!response) {
+        throw new Error("Failed to create sales");
+      }
+
+      toast({
+        title: "Success!",
+        description: response.message,
+      });
+    } catch (error) {
+      toast({
+        title: "An error occured!",
+        description: (error as Error)?.message,
+        variant: "destructive",
+      });
+    }
+  };
+
   const editSalesAction = async (
     formData: FormData,
     permissions: string[],
@@ -34,5 +63,5 @@ export default function useActions() {
     }
   };
 
-  return { editSalesAction };
+  return { addSalesAction, editSalesAction };
 }

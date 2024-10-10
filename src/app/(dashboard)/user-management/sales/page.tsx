@@ -1,6 +1,7 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import SalesPage from "./sales";
 import { permissionList, userList } from "@/services";
+import AddSalesModal from "./add-sales-modal";
 
 type SearchParamsType = {
   [key: string]: string | undefined;
@@ -29,6 +30,7 @@ const Page = async ({
       <Navbar title="Sales Management" />
       <SectionWrapper>
         <SalesPage {...{ data, permissions }} />
+        <AddSalesModal {...{ permissions }} />
       </SectionWrapper>
     </>
   );
