@@ -13,8 +13,14 @@ const ListEmptyComponent = () => {
   );
 };
 
-const SalesTable = ({ data }: { data: UserResponseType | undefined }) => {
-  const { columns } = useColumns();
+const SalesTable = ({
+  data,
+  permissions,
+}: {
+  data: UserResponseType | undefined;
+  permissions: string[];
+}) => {
+  const { columns } = useColumns(permissions);
   const { currentParams, replace } = useCurrentParams();
 
   if (!data) return null;
@@ -24,7 +30,7 @@ const SalesTable = ({ data }: { data: UserResponseType | undefined }) => {
   return (
     <DataTable<UserType>
       data={salesData}
-      actions={["search", "pagination", "add", "detail"]}
+      actions={["search", "pagination", "add"]}
       actionsData={{
         add: () => {
           currentParams.set("isAddSales", "true");

@@ -1,8 +1,9 @@
 import { Badge } from "@/components/ui/badge";
 import { UserType } from "@/types/auth";
 import { ColumnDef } from "@tanstack/react-table";
+import EditSalesModal from "./edit-sales-modal";
 
-export default function useColumns() {
+export default function useColumns(permissions: string[]) {
   const columns: ColumnDef<UserType>[] = [
     {
       header: "Name",
@@ -26,6 +27,15 @@ export default function useColumns() {
           {row.original.status}
         </Badge>
       ),
+    },
+     {
+      header: "Action",
+      accessorKey: "action",
+      cell: ({ row }) => {
+        return (
+          <EditSalesModal sales={row.original} permissions={permissions} />
+        );
+      },
     },
   ];
 
