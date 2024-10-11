@@ -22,7 +22,7 @@ const ClientTable = ({ data }: { data: ClientType[] | undefined }) => {
   return (
     <DataTable<ClientType>
       data={data}
-      actions={["search", "add", "detail"]}
+      actions={["search", "add"]}
       actionsData={{
         add: () => {
           currentParams.set("isAddClient", "true");
