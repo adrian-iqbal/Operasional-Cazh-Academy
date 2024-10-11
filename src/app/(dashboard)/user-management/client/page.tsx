@@ -1,6 +1,7 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import ClientPage from "./client";
 import { clientList } from "@/services";
+import AddClientModal from "./add-client-modal";
 export const dynamic = "force-dynamic";
 
 const Page = async () => {
@@ -11,6 +12,7 @@ const Page = async () => {
       <Navbar title="Client Management" />
       <SectionWrapper>
         <ClientPage {...{ data }} />
+        <AddClientModal />
       </SectionWrapper>
     </>
   );

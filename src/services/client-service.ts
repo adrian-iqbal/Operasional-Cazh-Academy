@@ -29,3 +29,16 @@ export const clientUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const clientCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/client`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
