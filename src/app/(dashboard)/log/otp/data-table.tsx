@@ -2,7 +2,7 @@
 import { DataTable, EmptyState } from "@/components/templates";
 import { OTPListResponseType, OTPType } from "@/types/otp";
 import useColumns from "./columns";
-import useActions from "../actions";
+import useActions from "./actions";
 
 const ListEmptyComponent = () => {
   return (

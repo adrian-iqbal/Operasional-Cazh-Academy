@@ -56,6 +56,7 @@ import { packageList, packageCreate, packageUpdate } from "./package-service";
 import { userList, userDetail, userCreate, userUpdate } from "./sales-service";
 import { clientList, clientUpdate, clientCreate } from "./client-service";
 import { otpList } from "./otp-service";
+import { pinList } from "./pin-service";
 
 export {
   cityList,
@@ -118,4 +119,5 @@ export {
   clientUpdate,
   clientCreate,
   otpList,
+  pinList,
 };
