@@ -3,6 +3,7 @@ import OTPPage from "./otp";
 import { otpList } from "@/services";
 import { SearchParamsType } from "@/types/general";
 
+
 const Page = async ({
   searchParams = {
     page: `1`,
