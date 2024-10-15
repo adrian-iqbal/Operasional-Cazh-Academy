@@ -1,10 +1,8 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import OTPPage from "./otp";
 import { otpList } from "@/services";
+import { SearchParamsType } from "@/types/general";
 
-type SearchParamsType = {
-  [key: string]: string | undefined;
-};
 
 const Page = async ({
   searchParams = {
