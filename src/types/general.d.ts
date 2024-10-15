@@ -3,3 +3,7 @@ export type ResponseType<T> = {
   message: string;
   data: T;
 };
+
+export type SearchParamsType = {
+  [key: string]: string | undefined;
+};
