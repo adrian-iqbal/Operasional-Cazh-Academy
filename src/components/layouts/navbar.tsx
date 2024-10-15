@@ -41,16 +41,15 @@ export default function Navbar({ title }: { title?: string }) {
             </SheetTrigger>
           </div>
           <SheetContent side="left" className="flex flex-col">
-            <nav className="grid gap-2 text-lg font-medium">
-              <Link className="mb-6" href="/">
-                <Header iconClassName="w-7 h-7" textClassName="w-16 h-4" />
-              </Link>
-
+            <Link className="pb-4 sticky top-0 bg-background" href="/">
+              <Header iconClassName="w-7 h-7" textClassName="w-16 h-4" />
+            </Link>
+            <nav className="grid gap-2 text-lg font-medium overflow-y-scroll">
               {menu.map((data, index) => (
                 <MenuItem key={index} {...data} isNavbar />
               ))}
             </nav>
-            <div className="mt-auto">
+            <div className="mt-auto sticky bottom-0 pb-4 bg-background">
               <div className="flex items-center justify-between">
                 <ProfileDropdownMenu />
                 <Button

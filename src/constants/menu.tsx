@@ -42,6 +42,13 @@ const menu: MenuItemProps[] = [
         label: 'Payment Setting',
         href: '/setting/payment-setting',
         Icon: CreditCard,
+        menus: [
+          {
+            label: 'Payment Method',
+            href: '/setting/payment-setting/payment-method',
+          },
+          { label: 'Vendor', href: '/setting/payment-setting/vendor' },
+        ],
       },
     ],
   },
