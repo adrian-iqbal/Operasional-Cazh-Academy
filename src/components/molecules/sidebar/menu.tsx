@@ -103,6 +103,7 @@ const Menu = ({
   const pathname = usePathname();
   const isActive = useMemo(() => {
     if (tabMenu && pathname.startsWith(href + '/')) return true;
+    if (!tabMenu && href !== '/' && pathname.includes(href)) return true;
     return Boolean(href === pathname);
   }, [tabMenu, href, pathname]);
 

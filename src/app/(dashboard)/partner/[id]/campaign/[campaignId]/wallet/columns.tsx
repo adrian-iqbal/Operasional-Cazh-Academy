@@ -43,9 +43,7 @@ const columns: ColumnDef<CampaignWalletType>[] = [
     header: 'Status',
     accessorKey: 'status',
     cell: ({ row }) => (
-      <Badge
-        variant={row.original.status === 'active' ? 'default' : 'destructive'}
-      >
+      <Badge variant={row.original.status === 'active' ? 'success' : 'pending'}>
         {row.original.status}
       </Badge>
     ),

@@ -18,7 +18,7 @@ const PartnerHeaderProfile = ({ partner }: { partner: PartnerByIdType }) => {
   return (
     <Card className="w-full mt-6 mb-12">
       <CardContent className="flex flex-col gap-2 justify-center items-center relative">
-        <Avatar className="w-24 h-24 ring ring-primary mt-5">
+        <Avatar className="w-24 h-24 mt-5">
           <AvatarFallback>{partner.name}</AvatarFallback>
           <AvatarImage src={partner.image} alt="partner" />
         </Avatar>
