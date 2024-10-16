@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Navbar } from '@/components/layouts';
+import { Navbar } from "@/components/layouts";
 
 export default function Home() {
   return (
