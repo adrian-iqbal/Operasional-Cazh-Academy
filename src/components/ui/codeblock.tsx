@@ -1,16 +1,40 @@
-import { FC, ReactNode } from "react";
-import { PrismAsyncLight as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
+import React, { useState } from "react";
+import MonacoEditor from "@monaco-editor/react";
 
-const CodeBlock: FC<{ children: string | string[]; language: string }> = ({
-  children,
-  language,
-}): ReactNode => {
+interface CodeBlockProps {
+  language?: string;
+  initialCode?: string;
+  onChange?: (value: string) => void;
+}
+
+const CodeBlock: React.FC<CodeBlockProps> = ({
+  language = "javascript",
+  initialCode = `// Start typing your code here\nconsole.log('Hello, World!');`,
+  onChange,
+}) => {
+  const [code, setCode] = useState<string>(initialCode);
+
+  const handleEditorChange = (value: string | undefined) => {
+    setCode(value || "");
+
+    if (onChange) {
+      onChange(value || "");
+    }
+  };
+
   return (
-    <div className="code relative">
-      <SyntaxHighlighter language={language} style={oneDark} showLineNumbers>
-        {children}
-      </SyntaxHighlighter>
+    <div style={{ height: "500px", border: "1px solid #ddd" }}>
+      <MonacoEditor
+        height="100%"
+        language={language}
+        theme="vs-dark"
+        value={code}
+        onChange={handleEditorChange}
+        options={{
+          selectOnLineNumbers: true,
+          automaticLayout: true,
+        }}
+      />
     </div>
   );
 };
