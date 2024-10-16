@@ -10,7 +10,7 @@ export default function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed left-0 z-20 hidden h-screen border-r border-r-border/25 bg-nav-surface lg:block transition-all duration-300 group',
+        'fixed left-0 z-20 hidden h-screen border-r border-r-border/25 bg-nav-surface tablet:block transition-all duration-300 group',
         collapsed ? 'w-20' : 'w-64',
       )}
     >
@@ -19,7 +19,7 @@ export default function Sidebar() {
         <div className="flex-1">
           <nav
             className={cn(
-              'grid gap-y-3.5 px-2 text-sm font-medium lg:px-4',
+              'grid gap-y-2.5 px-2 text-sm font-medium lg:px-4',
               collapsed && 'place-items-center',
             )}
           >

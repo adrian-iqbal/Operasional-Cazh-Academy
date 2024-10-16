@@ -15,6 +15,7 @@ import {
   DeviceMobileCamera,
   IdentificationCard,
   CreditCard,
+  BellRinging,
 } from '@phosphor-icons/react/dist/ssr';
 
 const menu: MenuItemProps[] = [
@@ -42,6 +43,32 @@ const menu: MenuItemProps[] = [
         label: 'Payment Setting',
         href: '/setting/payment-setting',
         Icon: CreditCard,
+        menus: [
+          {
+            label: 'Payment Method',
+            href: '/setting/payment-setting/payment-method',
+          },
+          { label: 'Vendor', href: '/setting/payment-setting/vendor' },
+          {
+            label: 'Transaction',
+            href: '/setting/payment-setting/transaction',
+          },
+        ],
+      },
+      {
+        label: 'Services',
+        href: '/setting/services',
+        Icon: BellRinging,
+        menus: [
+          {
+            label: 'Email Notification',
+            href: '/setting/services/email-notification',
+          },
+          {
+            label: 'Push Notification',
+            href: '/setting/services/push-notification',
+          },
+        ],
       },
     ],
   },
