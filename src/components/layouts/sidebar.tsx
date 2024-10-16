@@ -19,7 +19,7 @@ export default function Sidebar() {
         <div className="flex-1">
           <nav
             className={cn(
-              'grid gap-y-3.5 px-2 text-sm font-medium lg:px-4',
+              'grid gap-y-2.5 px-2 text-sm font-medium lg:px-4',
               collapsed && 'place-items-center',
             )}
           >

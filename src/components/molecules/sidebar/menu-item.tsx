@@ -44,10 +44,11 @@ export default function MenuItem({
                 ? 'text-primary'
                 : 'text-muted-foreground',
             )}
+            title={label}
           >
-            <div className="flex gap-x-3">
-              <Icon className="h-5 w-5" weight="duotone" />
-              {label}
+            <div className="flex gap-x-2">
+              <Icon className="size-5 flex-shrink-0" weight="duotone" />
+              <span className="line-clamp-1">{label}</span>
             </div>
           </AccordionTrigger>
           {subMenus.map((sub) => (

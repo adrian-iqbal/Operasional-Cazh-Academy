@@ -20,34 +20,50 @@ interface AccordionTriggerProps
   extends React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> {
   openIcon?: React.ReactNode;
   closedIcon?: React.ReactNode;
+  iconPosition?: 'start' | 'end';
 }
 
 const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   AccordionTriggerProps
->(({ className, children, openIcon, closedIcon, ...props }, ref) => {
-  const [isOpen, setIsOpen] = React.useState(false);
+>(
+  (
+    {
+      className,
+      children,
+      openIcon,
+      closedIcon,
+      iconPosition = 'end',
+      ...props
+    },
+    ref,
+  ) => {
+    const [isOpen, setIsOpen] = React.useState(false);
+    const icon = isOpen
+      ? openIcon ?? <ChevronUp className="size-4 flex-shrink-0" />
+      : closedIcon ?? <ChevronDown className="size-4 flex-shrink-0" />;
 
-  return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        ref={ref}
-        className={cn(
-          'flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline',
-          className,
-        )}
-        {...props}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {children}
-
-        {isOpen
-          ? openIcon ?? <ChevronUp className="size-4" />
-          : closedIcon ?? <ChevronDown className="size-4" />}
-      </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
-  );
-});
+    return (
+      <AccordionPrimitive.Header className="flex">
+        <AccordionPrimitive.Trigger
+          ref={ref}
+          className={cn(
+            'flex flex-1 items-center justify-between py-4 font-medium transition-all',
+            className,
+          )}
+          {...props}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <div className={'flex flex-1 items-center gap-x-2.5 justify-between'}>
+            {iconPosition === 'start' && icon}
+            <span className="flex-1 text-left">{children}</span>
+            {iconPosition === 'end' && icon}
+          </div>
+        </AccordionPrimitive.Trigger>
+      </AccordionPrimitive.Header>
+    );
+  },
+);
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
 
 const AccordionContent = React.forwardRef<
@@ -59,7 +75,7 @@ const AccordionContent = React.forwardRef<
     className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
-    <div className={cn('pb-4 first:pt-2.5 last:pb-0', className)}>
+    <div className={cn('pb-2.5 first:pt-2.5 last:pb-0', className)}>
       {children}
     </div>
   </AccordionPrimitive.Content>
