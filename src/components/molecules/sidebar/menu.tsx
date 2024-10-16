@@ -139,7 +139,8 @@ const Menu = ({
             <AccordionContent key={menu.href}>
               <MenuLabel
                 {...menu}
-                {...{ isActive, active, activeBackground, isNavbar, subMenu }}
+                {...{ isActive, activeBackground, isNavbar, subMenu }}
+                active={pathname === menu.href}
                 subMenu
                 className={!collapsed || isNavbar ? 'ml-8' : 'ml-5'}
               />
