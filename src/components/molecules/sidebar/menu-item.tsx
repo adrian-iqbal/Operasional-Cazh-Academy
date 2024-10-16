@@ -38,16 +38,17 @@ export default function MenuItem({
             className={cn(
               'flex items-center px-3 py-2 text-sm transition-all',
               isNavbar
-                ? 'mx-[-0.65rem] gap-4 rounded-xl hover:text-foreground'
+                ? 'gap-4 rounded-xl hover:text-foreground'
                 : 'gap-3 rounded-md hover:text-primary',
               pathname.includes(href)
                 ? 'text-primary'
                 : 'text-muted-foreground',
             )}
+            title={label}
           >
-            <div className="flex gap-x-3">
-              <Icon className="h-5 w-5" weight="duotone" />
-              {label}
+            <div className="flex gap-x-2">
+              <Icon className="size-5 flex-shrink-0" weight="duotone" />
+              <span className="line-clamp-1">{label}</span>
             </div>
           </AccordionTrigger>
           {subMenus.map((sub) => (
@@ -69,10 +70,10 @@ export default function MenuItem({
             active={pathname.includes(href)}
           />
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-40" side="right" sideOffset={8}>
+        <DropdownMenuContent className="min-w-64" side="right" sideOffset={8}>
           {subMenus.map((sub) => (
-            <DropdownMenuItem asChild className="p-0 my-1" key={sub.label}>
-              <Menu {...sub} subMenu />
+            <DropdownMenuItem asChild className="p-0" key={sub.label}>
+              <Menu {...sub} subMenu activeBackground={false} />
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

@@ -6,6 +6,7 @@ export type MenuItemType = {
   href: string;
   onClick?: () => void;
   tabMenu?: boolean;
+  menus?: { label: string; href: string }[];
 };
 export type MenuItemProps = MenuItemType & {
   subMenus?: MenuItemType[];
