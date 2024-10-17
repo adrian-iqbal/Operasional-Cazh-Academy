@@ -1,5 +1,5 @@
 import { toast } from "@/hooks";
-import { vendorUpdate } from "@/services";
+import { vendorDelete, vendorUpdate } from "@/services";
 
 export default function useActions() {
   const editVendorAction = async (
@@ -35,5 +35,31 @@ export default function useActions() {
     }
   };
 
-  return { editVendorAction };
+  const deleteVendorAction = async (formData: FormData, vendorId: string) => {
+    try {
+      const data = {
+        name: formData.get("name"),
+        forceDelete: formData.get("forceDelete") == "on",
+      };
+
+      const response = await vendorDelete(vendorId, data);
+
+      if (!response) {
+        throw new Error("Failed to delete vendor");
+      }
+
+      toast({
+        title: "Vendor deleted",
+        description: "Vendor has been deleted successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "An error occurred",
+        description: (error as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  return { editVendorAction, deleteVendorAction };
 }

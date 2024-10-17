@@ -2,6 +2,7 @@ import { VendorType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import DetailVendorModal from "./detail-vendor-modal";
+import DeleteVendorModal from "./delete-vendor-modal";
 import CodeBlock from "@/components/ui/codeblock";
 
 export default function useColumns() {
@@ -42,7 +43,12 @@ export default function useColumns() {
     {
       header: "Action",
       accessorKey: "action",
-      cell: ({ row }) => <DetailVendorModal vendor={row.original} />,
+      cell: ({ row }) => (
+        <div className="flex gap-2 justify-center items-center">
+          <DetailVendorModal vendor={row.original} />
+          <DeleteVendorModal vendor={row.original} />
+        </div>
+      ),
     },
   ];
 

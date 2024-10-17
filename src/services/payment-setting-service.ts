@@ -57,3 +57,19 @@ export const vendorUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const vendorDelete = async (
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/vendors/${vendorId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
