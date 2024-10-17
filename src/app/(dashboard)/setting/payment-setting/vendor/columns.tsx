@@ -4,9 +4,22 @@ import { Badge } from "@/components/ui/badge";
 import DetailVendorModal from "./detail-vendor-modal";
 import DeleteVendorModal from "./delete-vendor-modal";
 import CodeBlock from "@/components/ui/codeblock";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function useColumns() {
   const columns: ColumnDef<VendorType>[] = [
+    {
+      header: "Logo",
+      accessorKey: "logo",
+      cell: ({ row }) => (
+        <div className="flex justify-center items-center w-full h-full">
+          <Avatar className="w-16 h-16">
+            <AvatarImage src={row.original.logo} />
+            <AvatarFallback>{row.original.name}</AvatarFallback>
+          </Avatar>
+        </div>
+      ),
+    },
     {
       header: "Name",
       accessorKey: "name",
