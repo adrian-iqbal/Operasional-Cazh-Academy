@@ -86,3 +86,60 @@ export const vendorDelete = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const paymentMethodList = async () => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/payment-setting/methods`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/methods`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodUpdate = async (
+  paymentMethodId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/methods/${paymentMethodId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodDelete = async (
+  paymentMethodId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/methods/${paymentMethodId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
