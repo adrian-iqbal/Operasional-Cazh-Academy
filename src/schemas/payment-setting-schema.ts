@@ -1,11 +1,19 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const paymentChannelSchema = z.object({
-  instructionLink: z.string({ required_error: 'Instruction link is required' }),
-  feeModel: z.string({ required_error: 'Fee model is required' }),
-  vendor: z.string({ required_error: 'Vendor is required' }),
-  status: z.string({ required_error: 'Status is required' }),
-  minimumAmount: z.number({ required_error: 'Minimum amount is required' }),
-  sequence: z.number({ required_error: 'Sequence is required' }),
-  fee: z.number({ required_error: 'Fee is required' }),
+  instructionLink: z.string({ required_error: "Instruction link is required" }),
+  feeModel: z.string({ required_error: "Fee model is required" }),
+  vendor: z.string({ required_error: "Vendor is required" }),
+  status: z.string({ required_error: "Status is required" }),
+  minimumAmount: z.number({ required_error: "Minimum amount is required" }),
+  sequence: z.number({ required_error: "Sequence is required" }),
+  fee: z.number({ required_error: "Fee is required" }),
+});
+
+export const vendorSchema = z.object({
+  name: z.string({ required_error: "Name is required" }),
+  type: z.string({ required_error: "Type is required" }),
+  status: z.string({ required_error: "Status is required" }),
+  settings: z.string({ required_error: "Setting is required" }),
+  logo: z.string().optional(),
 });
