@@ -5,19 +5,17 @@ export default function useActions() {
   const addVendorAction = async (
     formData: FormData,
     settings: string,
-    image: string
+    logo: string
   ) => {
     try {
       const data = {
         name: formData.get("name"),
         type: formData.get("type"),
         status: formData.get("status"),
-        settings: "",
-        logo: "",
+        settings,
+        logo,
       };
 
-      data.settings = settings;
-      data.logo = image;
       const response = await vendorCreate(data);
 
       if (!response) {
@@ -40,6 +38,7 @@ export default function useActions() {
   const editVendorAction = async (
     formData: FormData,
     settings: string,
+    logo: string,
     vendorId: string
   ) => {
     try {
@@ -47,10 +46,10 @@ export default function useActions() {
         name: formData.get("name"),
         type: formData.get("type"),
         status: formData.get("status"),
-        settings: "",
+        settings,
+        logo,
       };
 
-      data.settings = settings;
       const response = await vendorUpdate(vendorId, data);
 
       if (!response) {

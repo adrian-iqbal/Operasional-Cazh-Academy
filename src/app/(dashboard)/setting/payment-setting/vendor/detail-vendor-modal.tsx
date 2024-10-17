@@ -34,7 +34,7 @@ import {
 import CodeEditor from "@/components/ui/code-editor";
 import useActions from "./actions";
 import { useState } from "react";
-// import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
 
 interface DetailVendorModalProps {
   vendor: VendorType;
@@ -56,6 +56,7 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
     editVendorAction: (
       formData: FormData,
       settings: string,
+      logo: string,
       vendorId: string
     ) => void;
   } = useActions();
@@ -63,7 +64,7 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
   const [settings, setSettings] = useState<string>(
     JSON.stringify(vendor.settings, null, 2)
   );
-  // const [image, setImage] = useState<string>(vendor.logo);
+  const [logo, setLogo] = useState<string>(vendor.logo);
 
   const form = useForm<z.infer<typeof vendorSchema>>({
     resolver: zodResolver(vendorSchema),
@@ -72,7 +73,7 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
       type: vendor.type,
       status: vendor.status,
       settings,
-      logo: vendor.logo,
+      logo,
     },
   });
 
@@ -81,7 +82,7 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
       <form
         className="space-y-4"
         action={(formData: FormData) =>
-          editVendorAction(formData, settings, vendor.id)
+          editVendorAction(formData, settings, logo, vendor.id)
         }
       >
         <FormField
@@ -162,7 +163,7 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
           )}
         />
 
-        {/* <FormField
+        <FormField
           control={form.control}
           name="logo"
           render={() => (
@@ -171,13 +172,13 @@ const DetailVendorForm = ({ vendor }: DetailVendorModalProps) => {
               <FormControl>
                 <FileUploadDropzone
                   folder="partner"
-                  onUploadedFile={(urls: string[]) => setImage(urls[0])}
+                  onUploadedFile={(urls: string[]) => setLogo(urls[0])}
                 />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
-        /> */}
+        />
 
         <AlertDialogFooter>
           <CancelButton />

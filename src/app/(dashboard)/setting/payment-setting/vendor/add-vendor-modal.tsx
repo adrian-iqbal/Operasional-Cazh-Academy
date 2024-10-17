@@ -57,7 +57,7 @@ const CancelButton = () => {
 
 const AddVendorForm = () => {
   const [settings, setSettings] = useState<string>("");
-  const [image, setImage] = useState<string>();
+  const [logo, setLogo] = useState<string>();
   const { addVendorAction } = useActions();
 
   const form = useForm<z.infer<typeof vendorSchema>>({
@@ -67,7 +67,7 @@ const AddVendorForm = () => {
       type: "",
       status: "",
       settings,
-      logo: image,
+      logo,
     },
   });
 
@@ -76,7 +76,7 @@ const AddVendorForm = () => {
       <form
         className="space-y-4"
         action={(formData: FormData) =>
-          addVendorAction(formData, settings, image as string)
+          addVendorAction(formData, settings, logo as string)
         }
       >
         <FormField
@@ -166,7 +166,7 @@ const AddVendorForm = () => {
               <FormControl>
                 <FileUploadDropzone
                   folder="partner"
-                  onUploadedFile={(urls: string[]) => setImage(urls[0])}
+                  onUploadedFile={(urls: string[]) => setLogo(urls[0])}
                 />
               </FormControl>
               <FormMessage />
