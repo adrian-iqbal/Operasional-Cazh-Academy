@@ -29,3 +29,18 @@ export type VendorResponseType = {
   count: number;
   data: VendorType[];
 };
+
+export type PaymentMethodType = {
+  id: string;
+  name: string;
+  type: string;
+  code: string;
+  logo: string;
+  status: string;
+  vendors: VendorType[];
+};
+
+export type PaymentMethodResponseType = {
+  count: number;
+  data: PaymentMethodType[];
+};
