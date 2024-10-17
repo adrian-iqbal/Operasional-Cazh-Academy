@@ -1,7 +1,42 @@
 import { toast } from "@/hooks";
-import { vendorDelete, vendorUpdate } from "@/services";
+import { vendorCreate, vendorDelete, vendorUpdate } from "@/services";
 
 export default function useActions() {
+  const addVendorAction = async (
+    formData: FormData,
+    settings: string,
+    image: string
+  ) => {
+    try {
+      const data = {
+        name: formData.get("name"),
+        type: formData.get("type"),
+        status: formData.get("status"),
+        settings: "",
+        logo: "",
+      };
+
+      data.settings = settings;
+      data.logo = image;
+      const response = await vendorCreate(data);
+
+      if (!response) {
+        throw new Error("Failed to add vendor");
+      }
+
+      toast({
+        title: "Vendor added",
+        description: "Vendor has been added successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "An error occurred",
+        description: (error as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
   const editVendorAction = async (
     formData: FormData,
     settings: string,
@@ -61,5 +96,5 @@ export default function useActions() {
     }
   };
 
-  return { editVendorAction, deleteVendorAction };
+  return { editVendorAction, deleteVendorAction, addVendorAction };
 }

@@ -4,6 +4,7 @@ import { DataTable } from "@/components/templates";
 import { EmptyState } from "@/components/templates";
 import useColumns from "./columns";
 import { VendorResponseType, VendorType } from "@/types/payment-setting";
+import { useCurrentParams } from "@/hooks";
 
 const ListEmptyComponent = () => {
   return (
@@ -16,7 +17,7 @@ const ListEmptyComponent = () => {
 
 const VendorTable = ({ data }: { data: VendorResponseType | undefined }) => {
   const { columns } = useColumns();
-
+  const { currentParams, replace } = useCurrentParams();
   if (!data) return null;
 
   const vendorData = data.data;
@@ -30,6 +31,12 @@ const VendorTable = ({ data }: { data: VendorResponseType | undefined }) => {
         totalData: data.count,
       }}
       actions={["search", "pagination", "add"]}
+      actionsData={{
+        add: () => {
+          currentParams.set("isAddVendor", "true");
+          replace();
+        },
+      }}
     />
   );
 };

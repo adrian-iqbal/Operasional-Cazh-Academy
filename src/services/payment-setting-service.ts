@@ -30,6 +30,19 @@ export const updatePaymentSetting = async (
   }
 };
 
+export const vendorCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/vendors`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
 export const vendorList = async () => {
   try {
     const response = await fetchServer().get({
