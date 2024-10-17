@@ -50,6 +50,10 @@ import {
 import {
   paymentSettingList,
   updatePaymentSetting,
+  vendorList,
+  vendorUpdate,
+  vendorDelete,
+  vendorCreate,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
@@ -120,4 +124,8 @@ export {
   clientCreate,
   otpList,
   pinList,
+  vendorList,
+  vendorUpdate,
+  vendorDelete,
+  vendorCreate,
 };
