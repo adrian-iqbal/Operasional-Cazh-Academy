@@ -127,3 +127,19 @@ export const paymentMethodUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const paymentMethodDelete = async (
+  paymentMethodId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/methods/${paymentMethodId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

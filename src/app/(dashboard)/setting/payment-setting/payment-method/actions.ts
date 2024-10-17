@@ -1,5 +1,9 @@
 import { toast } from "@/hooks";
-import { paymentMethodCreate, paymentMethodUpdate } from "@/services";
+import {
+  paymentMethodCreate,
+  paymentMethodDelete,
+  paymentMethodUpdate,
+} from "@/services";
 
 export default function useActions() {
   const addPaymentMethodAction = async (
@@ -71,5 +75,38 @@ export default function useActions() {
     }
   };
 
-  return { editPaymentMethodAction, addPaymentMethodAction };
+  const deletePaymentMethodAction = async (
+    formData: FormData,
+    paymentMethodId: string
+  ) => {
+    try {
+      const data = {
+        name: formData.get("name") as string,
+        forceDelete: formData.get("forceDelete") == "on",
+      };
+
+      const response = await paymentMethodDelete(paymentMethodId, data);
+
+      if (!response) {
+        throw new Error("Failed to delete Payment Method");
+      }
+
+      toast({
+        title: "Payment Method deleted",
+        description: "Payment Method has been deleted successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "An error occured",
+        description: (error as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
+  return {
+    editPaymentMethodAction,
+    addPaymentMethodAction,
+    deletePaymentMethodAction,
+  };
 }

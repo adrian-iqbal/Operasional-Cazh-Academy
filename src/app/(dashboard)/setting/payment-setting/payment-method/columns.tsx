@@ -3,6 +3,7 @@ import { PaymentMethodType, VendorType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import DetailPaymentMethodModal from "./detail-payment-method-modal";
+import DeletePaymentMethodModal from "./delete-payment-method-modal";
 
 export default function useColumns(vendors: VendorType[]) {
   const columns: ColumnDef<PaymentMethodType>[] = [
@@ -69,6 +70,7 @@ export default function useColumns(vendors: VendorType[]) {
             paymentMethod={row.original}
             vendors={vendors}
           />
+          <DeletePaymentMethodModal paymentMethod={row.original} />
         </div>
       ),
     },
