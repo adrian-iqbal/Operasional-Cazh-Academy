@@ -6,6 +6,7 @@ import useColumns from "./columns";
 import {
   PaymentMethodResponseType,
   PaymentMethodType,
+  VendorResponseType,
 } from "@/types/payment-setting";
 import { useCurrentParams } from "@/hooks";
 
@@ -20,10 +21,12 @@ const ListEmptyComponent = () => {
 
 const PaymentMethodTable = ({
   data,
+  vendors,
 }: {
   data: PaymentMethodResponseType | undefined;
+  vendors: VendorResponseType;
 }) => {
-  const { columns } = useColumns();
+  const { columns } = useColumns(vendors.data);
   const { currentParams, replace } = useCurrentParams();
   if (!data) return null;
 

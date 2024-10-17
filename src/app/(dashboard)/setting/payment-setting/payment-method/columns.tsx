@@ -1,9 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import { PaymentMethodType } from "@/types/payment-setting";
+import { PaymentMethodType, VendorType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import DetailPaymentMethodModal from "./detail-payment-method-modal";
 
-export default function useColumns() {
+export default function useColumns(vendors: VendorType[]) {
   const columns: ColumnDef<PaymentMethodType>[] = [
     {
       header: "Logo",
@@ -62,6 +63,14 @@ export default function useColumns() {
     {
       header: "Action",
       accessorKey: "action",
+      cell: ({ row }) => (
+        <div className="flex justify-center items-center gap-2">
+          <DetailPaymentMethodModal
+            paymentMethod={row.original}
+            vendors={vendors}
+          />
+        </div>
+      ),
     },
   ];
 

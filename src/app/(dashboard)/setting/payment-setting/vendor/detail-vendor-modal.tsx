@@ -12,7 +12,7 @@ import { VendorType } from "@/types/payment-setting";
 import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { vendorSchema } from "@/schemas/payment-setting-schema";
+import { vendorSchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Form,

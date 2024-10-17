@@ -17,3 +17,12 @@ export const vendorSchema = z.object({
   settings: z.string({ required_error: "Setting is required" }),
   logo: z.string().optional(),
 });
+
+export const paymentMethodSchema = z.object({
+  code: z.string({ required_error: "Code is required" }),
+  name: z.string({ required_error: "Name is required" }),
+  type: z.string({ required_error: "Type is required" }),
+  logo: z.string().optional(),
+  status: z.string({ required_error: "Status is required" }),
+  vendorIds: z.array(z.string()).nonempty({ message: "Vendor is required" }),
+});

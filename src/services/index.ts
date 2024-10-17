@@ -55,6 +55,7 @@ import {
   vendorDelete,
   vendorCreate,
   paymentMethodList,
+  paymentMethodUpdate,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
@@ -130,4 +131,5 @@ export {
   vendorDelete,
   vendorCreate,
   paymentMethodList,
+  paymentMethodUpdate,
 };

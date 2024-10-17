@@ -1,4 +1,4 @@
-import { loginSchema } from './auth-schema';
+import { loginSchema } from "./auth-schema";
 
 import {
   addPartnerSchema,
@@ -8,20 +8,24 @@ import {
   addPartnerCashierSchema,
   addPartnerProductCategorySchema,
   partnerProductSchema,
-} from './partner-schema';
+} from "./partner-schema";
 import {
   partnerCampaignSchema,
   partnerCampaignWalletSchema,
   partnerCampaignMembershipQtySchema,
   partnerCampaignMembershipCustomNumberSchema,
-} from './partner-campaign-schema';
+} from "./partner-campaign-schema";
 import {
   walletSchema,
   rfidSchema,
   topupSchema,
   redeemSchema,
-} from './card-schema';
-import { paymentChannelSchema } from './payment-setting-schema';
+} from "./card-schema";
+import {
+  paymentChannelSchema,
+  vendorSchema,
+  paymentMethodSchema,
+} from "./payment-setting-schema";
 
 export {
   loginSchema,
@@ -41,4 +45,6 @@ export {
   topupSchema,
   redeemSchema,
   paymentChannelSchema,
+  vendorSchema,
+  paymentMethodSchema,
 };

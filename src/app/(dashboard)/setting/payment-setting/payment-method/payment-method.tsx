@@ -1,11 +1,20 @@
-import { PaymentMethodResponseType } from "@/types/payment-setting";
+import {
+  PaymentMethodResponseType,
+  VendorResponseType,
+} from "@/types/payment-setting";
 import PaymentMethodTable from "./data-table";
 // import AddVendorModal from "./add-vendor-modal";
 
-const PaymentMethod = ({ data }: { data: PaymentMethodResponseType }) => {
+const PaymentMethod = ({
+  data,
+  vendors,
+}: {
+  data: PaymentMethodResponseType;
+  vendors: VendorResponseType;
+}) => {
   return (
     <>
-      <PaymentMethodTable {...{ data }} />
+      <PaymentMethodTable {...{ data, vendors }} />
       {/* <AddVendorModal /> */}
     </>
   );
