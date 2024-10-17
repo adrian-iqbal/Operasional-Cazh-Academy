@@ -1,15 +1,18 @@
+import { SectionWrapper, Navbar } from "@/components/layouts";
+import PaymentMethod from "./payment-method";
+import { paymentMethodList } from "@/services";
 export const dynamic = "force-dynamic";
-import { SectionWrapper } from "@/components/layouts";
-import { Navbar } from "@/components/layouts";
-import PaymentSetting from "./payment-setting";
-import { SearchParamsType } from "@/types/general";
 
-const Page = ({ searchParams }: { searchParams: SearchParamsType }) => {
+const Page = async () => {
+  const paymentMethodData = await paymentMethodList();
+
+  const paymentMethod = paymentMethodData.data;
   return (
     <>
-      <Navbar title="Payment Setting" />
+      <Navbar title="Payment Methods" />
+
       <SectionWrapper>
-        <PaymentSetting {...{ searchParams }} />
+        <PaymentMethod {...{ data: paymentMethod }} />
       </SectionWrapper>
     </>
   );

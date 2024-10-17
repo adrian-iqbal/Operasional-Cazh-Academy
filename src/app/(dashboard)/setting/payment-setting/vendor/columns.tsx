@@ -13,7 +13,7 @@ export default function useColumns() {
       accessorKey: "logo",
       cell: ({ row }) => (
         <div className="flex justify-center items-center w-full h-full">
-          <Avatar className="w-16 h-16">
+          <Avatar className="w-14 h-14 ring ring-primary">
             <AvatarImage src={row.original.logo} />
             <AvatarFallback>{row.original.name}</AvatarFallback>
           </Avatar>

@@ -86,3 +86,15 @@ export const vendorDelete = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const paymentMethodList = async () => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/payment-setting/methods`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
