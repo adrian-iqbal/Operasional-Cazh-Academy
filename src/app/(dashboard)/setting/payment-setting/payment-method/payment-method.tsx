@@ -3,7 +3,7 @@ import {
   VendorResponseType,
 } from "@/types/payment-setting";
 import PaymentMethodTable from "./data-table";
-// import AddVendorModal from "./add-vendor-modal";
+import AddPaymentMethodModal from "./add-payment-method-modal";
 
 const PaymentMethod = ({
   data,
@@ -15,7 +15,7 @@ const PaymentMethod = ({
   return (
     <>
       <PaymentMethodTable {...{ data, vendors }} />
-      {/* <AddVendorModal /> */}
+      <AddPaymentMethodModal {...{ vendors: vendors.data }} />
     </>
   );
 };

@@ -99,6 +99,19 @@ export const paymentMethodList = async () => {
   }
 };
 
+export const paymentMethodCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/methods`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
 export const paymentMethodUpdate = async (
   paymentMethodId: string,
   data: Record<string, unknown>
