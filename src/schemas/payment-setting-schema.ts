@@ -36,4 +36,6 @@ export const transactionSchema = z.object({
   fee: z.number({ required_error: "Fee is required" }),
   feeModel: z.string({ required_error: "Fee model is required" }),
   status: z.string({ required_error: "Status is required" }),
+  instructionLink: z.string().optional(),
+  paymentLink: z.boolean().optional(),
 });

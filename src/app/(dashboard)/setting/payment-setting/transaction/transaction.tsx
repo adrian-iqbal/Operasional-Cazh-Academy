@@ -3,6 +3,7 @@ import {
   TransactionResponseType,
 } from "@/types/payment-setting";
 import TransactionTable from "./data-table";
+import AddTransactionModal from "./add-transaction-modal";
 
 interface TransactionPageProps {
   data: TransactionResponseType;
@@ -10,7 +11,12 @@ interface TransactionPageProps {
 }
 
 const TransactionPage = ({ data, paymentMethods }: TransactionPageProps) => {
-  return <TransactionTable {...{ data, paymentMethods }} />;
+  return (
+    <>
+      <TransactionTable {...{ data, paymentMethods }} />
+      <AddTransactionModal {...{ paymentMethods: paymentMethods.data }} />
+    </>
+  );
 };
 
 export default TransactionPage;

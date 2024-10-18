@@ -102,8 +102,6 @@ const EditTransactionForm = ({
     },
   ];
 
-  console.log(transaction.paymentVendor.id, paymentMethod.vendors);
-
   return (
     <Form {...form}>
       <form
