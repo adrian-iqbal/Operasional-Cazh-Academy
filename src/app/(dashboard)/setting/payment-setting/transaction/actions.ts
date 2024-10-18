@@ -54,6 +54,8 @@ export default function useActions() {
         minimumAmount: formData.get("minimumAmount"),
         fee: formData.get("fee"),
         feeModel: formData.get("feeModel"),
+        instructionLink: formData.get("instructionLink"),
+        paymentLink: formData.get("paymentLink") == "on",
         status: formData.get("status"),
       };
 

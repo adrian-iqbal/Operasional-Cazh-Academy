@@ -32,6 +32,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
+import { Switch } from "@/components/ui/switch";
 
 interface EditTransactionModalProps {
   transaction: TransactionType;
@@ -67,6 +68,8 @@ const EditTransactionForm = ({
       minimumAmount: transaction.minimumAmount,
       fee: transaction.fee,
       feeModel: transaction.feeModel,
+      instructionLink: transaction.instructionLink as string,
+      paymentLink: transaction.paymentLink,
       status: transaction.status,
     },
   });
@@ -253,6 +256,37 @@ const EditTransactionForm = ({
               <FormLabel>Fee</FormLabel>
               <FormControl>
                 <Input placeholder="Fee" type="number" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="instructionLink"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Instruction Link</FormLabel>
+              <FormControl>
+                <Input placeholder="Instruction Link" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="paymentLink"
+          render={({ field }) => (
+            <FormItem className="flex gap-2 items-center">
+              <FormLabel>Payment Link</FormLabel>
+              <FormControl>
+                <Switch
+                  onCheckedChange={field.onChange}
+                  checked={field.value as unknown as boolean}
+                  name="paymentLink"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
