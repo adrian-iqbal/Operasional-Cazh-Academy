@@ -130,10 +130,11 @@ const DeleteTransactionModal = ({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-red-500">
-            Delete Transaction {transaction.id}
+            Delete Transaction {transaction.id.toUpperCase()}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure want to delete transaction {transaction.id}?
+            Are you sure want to delete transaction{" "}
+            {transaction.id.toUpperCase()}?
           </AlertDialogDescription>
         </AlertDialogHeader>
 
