@@ -1,6 +1,6 @@
-'use server';
-import fetchServer from '@/lib/helpers/server/fetch-server';
-import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
+"use server";
+import fetchServer from "@/lib/helpers/server/fetch-server";
+import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
 
 export const paymentSettingList = async (data: Record<string, unknown>) => {
   try {
@@ -17,13 +17,127 @@ export const paymentSettingList = async (data: Record<string, unknown>) => {
 
 export const updatePaymentSetting = async (
   data: Record<string, unknown>,
-  paymentSettingId: string,
+  paymentSettingId: string
 ) => {
   try {
     const response = await fetchServer().post({
       url: `v1/setting/payment-channel/${paymentSettingId}`,
       body: data,
     });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const vendorCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/vendors`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const vendorList = async () => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/payment-setting/vendors`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const vendorUpdate = async (
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/vendors/${vendorId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const vendorDelete = async (
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/vendors/${vendorId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodList = async () => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/payment-setting/methods`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/methods`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodUpdate = async (
+  paymentMethodId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/methods/${paymentMethodId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const paymentMethodDelete = async (
+  paymentMethodId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/methods/${paymentMethodId}`,
+      body: data,
+    });
+
     return response;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });

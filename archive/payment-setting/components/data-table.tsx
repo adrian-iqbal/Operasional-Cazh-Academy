@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { DataTable } from '@/components/templates';
-import { PaymentChannelType } from '@/types/payment-setting';
-import { EmptyState } from '@/components/templates';
-import useColumns from './columns';
+import { DataTable } from "@/components/templates";
+import { PaymentChannelType } from "@/types/payment-setting";
+import { EmptyState } from "@/components/templates";
+import useColumns from "./columns";
 
 const ListEmptyComponent = () => {
   return (
@@ -33,7 +33,23 @@ const PaymentChannelTable = ({
         ListEmptyComponent,
         totalData,
       }}
-      actions={['export', 'search']}
+      actions={["export", "search", "filter"]}
+      filterData={[
+        {
+          key: "type",
+          label: "Transaction Type",
+          data: [
+            {
+              label: "Topup Cazhpoin",
+              value: "TOPUP_CAZHPOIN",
+            },
+            {
+              label: "Topup Card",
+              value: "TOPUP_CARD",
+            },
+          ],
+        },
+      ]}
     />
   );
 };
