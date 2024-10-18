@@ -1,0 +1,79 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { formatCurrency } from "@/lib/helpers";
+import { TransactionType } from "@/types/payment-setting";
+import { ColumnDef } from "@tanstack/react-table";
+import Link from "next/link";
+
+export default function useColumns() {
+  const columns: ColumnDef<TransactionType>[] = [
+    {
+      header: "Sequence",
+      accessorKey: "sequence",
+    },
+    {
+      header: "Payment Method",
+      accessorKey: "paymentMethod.name",
+    },
+    {
+      header: "Payment Vendor",
+      accessorKey: "paymentVendor.name",
+    },
+    {
+      header: "Type",
+      accessorKey: "type",
+      cell: ({ row }) => (
+        <Badge variant={"outline"} className="bg-primary/20 border-primary">
+          {row.original.type}
+        </Badge>
+      ),
+    },
+    {
+      header: "Fee Model",
+      accessorKey: "feeModel",
+      accessorFn: ({ feeModel }) =>
+        feeModel == "fix_price" ? "Fix Price" : "Percentage",
+    },
+    {
+      header: "Fee",
+      accessorKey: "fee",
+      accessorFn: ({ fee }) => formatCurrency(fee),
+    },
+    {
+      header: "Minimum Amount",
+      accessorKey: "minimumAmount",
+      accessorFn: ({ minimumAmount }) => formatCurrency(minimumAmount),
+    },
+    {
+      header: "Status",
+      accessorKey: "status",
+      cell: ({ row }) => (
+        <Badge
+          variant={row.original.status == "active" ? "default" : "destructive"}
+        >
+          {row.original.status}
+        </Badge>
+      ),
+    },
+    {
+      header: "Instruction Link",
+      accessorKey: "instructionLink",
+      cell: ({ row }) =>
+        row.original.instructionLink ? (
+          <Link href={row.original.instructionLink}>
+            <Button>Instruction Link</Button>
+          </Link>
+        ) : (
+          <Button disabled variant={"outline"}>
+            N/A
+          </Button>
+        ),
+    },
+    {
+      header: "Payment Link",
+      accessorKey: "paymentLink",
+    },
+  ];
+
+  return { columns };
+}

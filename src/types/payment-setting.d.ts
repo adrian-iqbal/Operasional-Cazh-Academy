@@ -44,3 +44,22 @@ export type PaymentMethodResponseType = {
   count: number;
   data: PaymentMethodType[];
 };
+
+export type TransactionType = {
+  id: string;
+  paymentMethod: PaymentMethodType;
+  paymentVendor: VendorType;
+  type: string;
+  feeModel: string;
+  fee: number;
+  minimumAmount: number;
+  status: string;
+  sequence: number;
+  instructionLink: string | null;
+  paymentLink: boolean;
+};
+
+export type TransactionResponseType = {
+  count: number;
+  data: TransactionType[];
+};
