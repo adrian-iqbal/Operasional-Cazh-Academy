@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/templates";
 import useColumns from "./columns";
 import { useCurrentParams } from "@/hooks";
 import {
+  PaymentMethodResponseType,
   TransactionResponseType,
   TransactionType,
 } from "@/types/payment-setting";
@@ -18,12 +19,13 @@ const ListEmptyComponent = () => {
   );
 };
 
-const TransactionTable = ({
-  data,
-}: {
+interface TransactionTableProps {
   data: TransactionResponseType | undefined;
-}) => {
-  const { columns } = useColumns();
+  paymentMethods: PaymentMethodResponseType;
+}
+
+const TransactionTable = ({ data, paymentMethods }: TransactionTableProps) => {
+  const { columns } = useColumns(paymentMethods.data);
   const { currentParams, replace } = useCurrentParams();
   if (!data) return null;
 

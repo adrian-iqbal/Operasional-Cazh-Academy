@@ -1,11 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/helpers";
-import { TransactionType } from "@/types/payment-setting";
+import { PaymentMethodType, TransactionType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
+import EditTransactionModal from "./edit-transaction-modal";
+EditTransactionModal;
 
-export default function useColumns() {
+export default function useColumns(paymentMethods: PaymentMethodType[]) {
   const columns: ColumnDef<TransactionType>[] = [
     {
       header: "Sequence",
@@ -60,7 +62,7 @@ export default function useColumns() {
       accessorKey: "instructionLink",
       cell: ({ row }) =>
         row.original.instructionLink ? (
-          <Link href={row.original.instructionLink}>
+          <Link target="__blank" href={row.original.instructionLink}>
             <Button>Instruction Link</Button>
           </Link>
         ) : (
@@ -72,6 +74,18 @@ export default function useColumns() {
     {
       header: "Payment Link",
       accessorKey: "paymentLink",
+    },
+    {
+      header: "Action",
+      accessorKey: "action",
+      cell: ({ row }) => (
+        <div className="flex gap-2 justify-center items-center">
+          <EditTransactionModal
+            transaction={row.original}
+            paymentMethods={paymentMethods}
+          />
+        </div>
+      ),
     },
   ];
 

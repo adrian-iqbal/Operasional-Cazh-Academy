@@ -59,6 +59,7 @@ import {
   paymentMethodCreate,
   paymentMethodDelete,
   transactionList,
+  transactionUpdate,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
@@ -138,4 +139,5 @@ export {
   paymentMethodCreate,
   paymentMethodDelete,
   transactionList,
+  transactionUpdate,
 };

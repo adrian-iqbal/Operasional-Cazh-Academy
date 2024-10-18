@@ -159,3 +159,19 @@ export const transactionList = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const transactionUpdate = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

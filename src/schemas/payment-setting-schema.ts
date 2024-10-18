@@ -26,3 +26,14 @@ export const paymentMethodSchema = z.object({
   status: z.string({ required_error: "Status is required" }),
   vendorIds: z.array(z.string()).nonempty({ message: "Vendor is required" }),
 });
+
+export const transactionSchema = z.object({
+  type: z.string({ required_error: "Type is required" }),
+  paymentMethodId: z.string({ required_error: "Payment method is required" }),
+  paymentVendorId: z.string({ required_error: "Payment vendor is required" }),
+  sequence: z.number({ required_error: "Sequence is required" }),
+  minimumAmount: z.number({ required_error: "Minimum amount is required" }),
+  fee: z.number({ required_error: "Fee is required" }),
+  feeModel: z.string({ required_error: "Fee model is required" }),
+  status: z.string({ required_error: "Status is required" }),
+});

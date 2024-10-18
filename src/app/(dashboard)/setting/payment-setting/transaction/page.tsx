@@ -1,6 +1,6 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import TransactionPage from "./transaction";
-import { transactionList } from "@/services";
+import { paymentMethodList, transactionList } from "@/services";
 import { SearchParamsType } from "@/types/general";
 const Page = async ({
   searchParams = {
@@ -14,14 +14,15 @@ const Page = async ({
   const page = Number(searchParams.page || "1");
   const keyword = searchParams.keyword || "";
   const transactionData = await transactionList(perPage, page, keyword);
-
-  const transaction = transactionData?.data;
+  const paymentMethodData = await paymentMethodList();
+  const paymentMethods = paymentMethodData?.data;
+  const transactions = transactionData?.data;
   return (
     <>
       <Navbar title="Transactions" />
 
       <SectionWrapper>
-        <TransactionPage {...{ data: transaction }} />
+        <TransactionPage {...{ data: transactions, paymentMethods }} />
       </SectionWrapper>
     </>
   );
