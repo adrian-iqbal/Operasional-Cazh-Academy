@@ -143,3 +143,64 @@ export const paymentMethodDelete = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const transactionList = async (
+  perPage: number = 10,
+  page: number = 1,
+  keyword: string = ""
+) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/payment-setting/transactions?keyword=${keyword}&page=${page}&perPage=${perPage}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const transactionCreate = async (data: Record<string, unknown>) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/transactions`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const transactionUpdate = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/payment-setting/transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const transactionDelete = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
