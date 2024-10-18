@@ -17,6 +17,12 @@ export default function useActions() {
         feeModel: formData.get("feeModel"),
         status: formData.get("status"),
       };
+
+      const fee = Number(data.fee);
+      if (data.feeModel == "percent" && !isNaN(fee) && fee > 100) {
+        throw new Error("Fee should be less than 100%");
+      }
+
       const response = await transactionUpdate(transactionId, data);
 
       if (!response) {

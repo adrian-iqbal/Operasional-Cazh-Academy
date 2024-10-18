@@ -39,7 +39,8 @@ export default function useColumns(paymentMethods: PaymentMethodType[]) {
     {
       header: "Fee",
       accessorKey: "fee",
-      accessorFn: ({ fee }) => formatCurrency(fee),
+      accessorFn: ({ fee, feeModel }) =>
+        feeModel == "percent" ? `${fee}%` : formatCurrency(fee),
     },
     {
       header: "Minimum Amount",
