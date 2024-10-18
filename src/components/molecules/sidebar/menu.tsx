@@ -50,7 +50,7 @@ const MenuLabel = ({
   isNavbar,
   subMenu,
   isActive,
-}: Partial<Props> & { className?: string; isActive: boolean }) => {
+}: Partial<Props> & { className?: string; isActive?: boolean }) => {
   const { collapsed } = useSidebar();
 
   return (
@@ -140,7 +140,7 @@ const Menu = ({
             <AccordionContent key={menu.href}>
               <MenuLabel
                 {...menu}
-                {...{ isActive, activeBackground, isNavbar, subMenu }}
+                {...{ activeBackground, isNavbar, subMenu }}
                 active={pathname === menu.href}
                 subMenu
                 className={!collapsed || isNavbar ? 'ml-8' : 'ml-5'}
