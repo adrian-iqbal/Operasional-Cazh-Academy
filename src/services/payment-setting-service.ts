@@ -188,3 +188,19 @@ export const transactionUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const transactionDelete = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/payment-setting/transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

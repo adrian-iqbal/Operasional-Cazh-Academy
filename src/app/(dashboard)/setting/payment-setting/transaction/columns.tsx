@@ -5,7 +5,7 @@ import { PaymentMethodType, TransactionType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import EditTransactionModal from "./edit-transaction-modal";
-EditTransactionModal;
+import DeleteTransactionModal from "./delete-transaction-modal";
 
 export default function useColumns(paymentMethods: PaymentMethodType[]) {
   const columns: ColumnDef<TransactionType>[] = [
@@ -85,6 +85,7 @@ export default function useColumns(paymentMethods: PaymentMethodType[]) {
             transaction={row.original}
             paymentMethods={paymentMethods}
           />
+          <DeleteTransactionModal transaction={row.original} />
         </div>
       ),
     },

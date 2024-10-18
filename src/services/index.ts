@@ -61,6 +61,7 @@ import {
   transactionList,
   transactionUpdate,
   transactionCreate,
+  transactionDelete,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
@@ -142,4 +143,5 @@ export {
   transactionList,
   transactionUpdate,
   transactionCreate,
+  transactionDelete,
 };
