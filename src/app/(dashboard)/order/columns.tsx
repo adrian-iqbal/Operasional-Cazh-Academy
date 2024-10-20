@@ -78,11 +78,7 @@ export default function useColumns() {
       header: 'Status',
       accessorKey: 'status',
       cell: ({ row }) => (
-        <Badge
-          variant={row.original.status == 'success' ? 'default' : 'destructive'}
-        >
-          {row.original.status}
-        </Badge>
+        <Badge variant={row.original.status}>{row.original.status}</Badge>
       ),
     },
   ];

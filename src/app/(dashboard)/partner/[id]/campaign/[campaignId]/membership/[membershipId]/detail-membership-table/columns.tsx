@@ -42,7 +42,7 @@ const columns: ColumnType<PartnerCampaignDetailMembershipType>[] = [
   {
     header: 'Status',
     cell: ({ card }) => (
-      <Badge variant={card?.status === 'active' ? 'default' : 'destructive'}>
+      <Badge variant={card?.status === 'active' ? 'success' : 'pending'}>
         {card?.status}
       </Badge>
     ),

@@ -19,7 +19,7 @@ const useTableColumns = () => {
       header: 'Type',
       accessorKey: 'type',
       cell: ({ row }) => (
-        <Badge variant={row.original.type == 'topup' ? 'default' : 'secondary'}>
+        <Badge variant={row.original.type === 'topup' ? 'success' : 'pending'}>
           {row.original.type}
         </Badge>
       ),

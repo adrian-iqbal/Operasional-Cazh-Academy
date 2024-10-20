@@ -48,9 +48,7 @@ const columns: ColumnDef<CardType>[] = [
     header: 'Status',
     accessorKey: 'status',
     cell: ({ row }) => (
-      <Badge
-        variant={row.original.status == 'active' ? 'default' : 'destructive'}
-      >
+      <Badge variant={row.original.status === 'active' ? 'success' : 'failed'}>
         {row.original.status}
       </Badge>
     ),

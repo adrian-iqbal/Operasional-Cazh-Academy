@@ -120,7 +120,7 @@ export default async function PartnerDetailInfo({
       key: 'status',
       label: 'Status',
       value: (
-        <Badge variant={info?.status === 'active' ? 'default' : 'destructive'}>
+        <Badge variant={info?.status === 'active' ? 'success' : 'failed'}>
           {info?.status}
         </Badge>
       ),
