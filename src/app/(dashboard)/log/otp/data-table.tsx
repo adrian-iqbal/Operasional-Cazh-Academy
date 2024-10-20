@@ -1,8 +1,8 @@
-"use client";
-import { DataTable, EmptyState } from "@/components/templates";
-import { OTPListResponseType, OTPType } from "@/types/otp";
-import useColumns from "./columns";
-import useActions from "./actions";
+'use client';
+import { DataTable, EmptyState } from '@/components/templates';
+import { OTPListResponseType, OTPType } from '@/types/otp';
+import useColumns from './columns';
+import useActions from './actions';
 
 const ListEmptyComponent = () => {
   return (
@@ -22,13 +22,12 @@ const OTPTable = ({
 }) => {
   const { columns } = useColumns();
   const { exportAction } = useActions();
-  if (!data) return null;
   const otpData = data.data;
   return (
     <DataTable<OTPType>
       data={otpData}
       actionsData={{ export: () => exportAction(otpData, keyword) }}
-      actions={["export", "search", "pagination"]}
+      actions={['export', 'search', 'pagination']}
       columns={columns}
       totalData={data.count}
       ListEmptyComponent={ListEmptyComponent}
