@@ -75,7 +75,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
           <p>{card.data.Campaign.name}</p>
           <Badge
             variant={
-              card.data.Campaign.status == 'active' ? 'default' : 'destructive'
+              card.data.Campaign.status === 'active' ? 'success' : 'failed'
             }
           >
             {card.data.Campaign.status}
@@ -87,7 +87,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
       key: 'status',
       label: 'Campaign Status',
       value: (
-        <Badge variant={card.status == 'active' ? 'default' : 'destructive'}>
+        <Badge variant={card.status === 'active' ? 'success' : 'failed'}>
           {card.status}
         </Badge>
       ),

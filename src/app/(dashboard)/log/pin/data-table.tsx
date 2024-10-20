@@ -1,7 +1,7 @@
-"use client";
-import { DataTable, EmptyState } from "@/components/templates";
-import useColumns from "./columns";
-import { PinResponseType, PinType } from "@/types/pin";
+'use client';
+import { DataTable, EmptyState } from '@/components/templates';
+import useColumns from './columns';
+import { PinResponseType, PinType } from '@/types/pin';
 
 const ListEmptyComponent = () => {
   return (
@@ -14,12 +14,11 @@ const ListEmptyComponent = () => {
 
 const PinTable = ({ data }: { data: PinResponseType }) => {
   const { columns } = useColumns();
-  if (!data) return null;
   const pinData = data.data;
   return (
     <DataTable<PinType>
       data={pinData}
-      actions={["search", "pagination"]}
+      actions={['search', 'pagination']}
       columns={columns}
       totalData={data.count}
       ListEmptyComponent={ListEmptyComponent}

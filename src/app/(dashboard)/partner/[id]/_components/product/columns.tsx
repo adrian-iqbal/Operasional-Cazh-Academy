@@ -25,9 +25,7 @@ const columns: ColumnDef<PartnerProductByIdType>[] = [
   {
     header: 'Status',
     cell: ({ row }) => (
-      <Badge
-        variant={row.original.status === 'active' ? 'default' : 'destructive'}
-      >
+      <Badge variant={row.original.status === 'active' ? 'success' : 'failed'}>
         {row.original.status}
       </Badge>
     ),

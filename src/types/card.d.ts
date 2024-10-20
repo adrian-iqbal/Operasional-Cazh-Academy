@@ -21,7 +21,7 @@ export type CardType = {
   identifyId: string;
   cardNo: string;
   cardPinDefault: string;
-  status: 'active';
+  status: 'active' | 'inactive';
   blockedBy: string | null;
   lastChangePin: string;
   dailyLimit: number;

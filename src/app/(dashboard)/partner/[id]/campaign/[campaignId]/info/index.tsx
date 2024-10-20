@@ -45,9 +45,7 @@ export default async function PartnerCampaignCampaign({
       key: 'status',
       label: 'Status',
       value: (
-        <Badge
-          variant={campaign?.status === 'active' ? 'default' : 'destructive'}
-        >
+        <Badge variant={campaign?.status === 'active' ? 'success' : 'failed'}>
           {campaign?.status}
         </Badge>
       ),

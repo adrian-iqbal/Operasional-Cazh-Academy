@@ -71,7 +71,7 @@ export type OrderType = {
   cardNo: string;
   walletId: string | null;
   notes: string;
-  status: string;
+  status: 'success' | 'pending' | 'failed';
   createdAt: string;
   cashierId: string | null;
   storeId: string;

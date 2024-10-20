@@ -21,7 +21,7 @@ export default function TableBody<T>({ table }: { table: Table<T> }) {
               const cellValue = renderedCell || '-';
               return (
                 <TableCell
-                  className="text-sm font-normal py-2.5 px-4 max-h-16 border border-border/50 first:border-l-0 last:border-r-0"
+                  className="text-sm font-normal py-2.5 px-4 max-h-16 border border-border/50 first:border-l-0 last:border-r-0 tabular-nums"
                   key={cell.id}
                 >
                   {cellValue}
