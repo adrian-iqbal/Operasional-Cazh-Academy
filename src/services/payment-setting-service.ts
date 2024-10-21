@@ -204,3 +204,32 @@ export const transactionDelete = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const partnerVendorList = async (partnerId: string) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/payment-vendor`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerVendorUpdate = async (
+  partnerId: string,
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/payment-vendor/${vendorId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

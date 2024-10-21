@@ -1,9 +1,9 @@
-'use client';
-import React from 'react';
+"use client";
+import React from "react";
 
-import PartnerCashierModal from '../../_modal/partner-cashier-modal';
-import PartnerCashierTable from './data-table';
-import { PartnerCashierByIdType, PartnerStoreType } from '@/types/partner';
+import PartnerCashierModal from "../../components/partner-cashier-modal";
+import PartnerCashierTable from "./data-table";
+import { PartnerCashierByIdType, PartnerStoreType } from "@/types/partner";
 
 type Props = {
   partnerId: string;

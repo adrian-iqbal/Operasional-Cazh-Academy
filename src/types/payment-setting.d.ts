@@ -18,6 +18,8 @@ export type PaymentChannelType = {
 
 export type VendorType = {
   id: string;
+  _id?: string;
+  partnerOverride?: string;
   name: string;
   type: string;
   settings: string;
