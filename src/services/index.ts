@@ -64,6 +64,8 @@ import {
   transactionUpdate,
   partnerVendorList,
   partnerVendorUpdate,
+  partnerTransactionList,
+  partnerTransactionUpdate,
 } from "./payment-setting-service";
 import { orderList, orderDetail } from "./order-service";
 import { packageList, packageCreate, packageUpdate } from "./package-service";
@@ -148,4 +150,6 @@ export {
   transactionUpdate,
   partnerVendorList,
   partnerVendorUpdate,
+  partnerTransactionList,
+  partnerTransactionUpdate,
 };
