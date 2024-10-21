@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { PartnerCampaignByIdType } from '@/types/partner';
-import PartnerCampaignModal from '../../_modal/partner-campaign-modal';
-import PartnerCampaignTable from './data-table';
-import { Button } from '@/components/ui/button';
-import { useCurrentParams } from '@/hooks';
+import { PartnerCampaignByIdType } from "@/types/partner";
+import PartnerCampaignModal from "../../components/partner-campaign-modal";
+import PartnerCampaignTable from "./data-table";
+import { Button } from "@/components/ui/button";
+import { useCurrentParams } from "@/hooks";
 
 const Campaign = ({
   data,
@@ -15,7 +15,7 @@ const Campaign = ({
 }) => {
   const { currentParams, replace } = useCurrentParams();
   const onAddCampaign = () => {
-    currentParams.set('isAddCampaign', 'true');
+    currentParams.set("isAddCampaign", "true");
     replace();
   };
   return (

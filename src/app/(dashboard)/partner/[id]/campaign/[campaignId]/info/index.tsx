@@ -1,17 +1,17 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import PartnerCampaignModal from '../../../_modal/partner-campaign-modal';
-import { CampaignDetailParams } from '../page';
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PartnerCampaignModal from "../../../components/partner-campaign-modal";
+import { CampaignDetailParams } from "../page";
 import {
   PartnerCampaignByIdType,
   PartnerCampaignDetailByIdResponseType,
   PartnerDataType,
-} from '@/types/partner';
-import { getPartnerCampaignDetailById, partnerListOnly } from '@/services';
-import { Separator } from '@/components/ui/separator';
-import { DropdownAction } from '../../../_components/info';
-import Link from 'next/link';
+} from "@/types/partner";
+import { getPartnerCampaignDetailById, partnerListOnly } from "@/services";
+import { Separator } from "@/components/ui/separator";
+import { DropdownAction } from "../../../tabs/info";
+import Link from "next/link";
 
 export default async function PartnerCampaignCampaign({
   id,
@@ -29,23 +29,23 @@ export default async function PartnerCampaignCampaign({
 
   const datas = [
     {
-      key: 'name',
-      label: 'Name',
+      key: "name",
+      label: "Name",
       value: campaign?.name,
     },
     {
-      key: 'defaultWallet',
-      label: 'Default Wallet',
+      key: "defaultWallet",
+      label: "Default Wallet",
       value:
         campaign?.CampaignWallets?.find(
-          (data) => data.id === campaign?.defaultWallet,
-        )?.name ?? '-',
+          (data) => data.id === campaign?.defaultWallet
+        )?.name ?? "-",
     },
     {
-      key: 'status',
-      label: 'Status',
+      key: "status",
+      label: "Status",
       value: (
-        <Badge variant={campaign?.status === 'active' ? 'success' : 'failed'}>
+        <Badge variant={campaign?.status === "active" ? "success" : "failed"}>
           {campaign?.status}
         </Badge>
       ),
@@ -53,18 +53,18 @@ export default async function PartnerCampaignCampaign({
   ];
 
   const applicationMenus = {
-    key: 'applicationMenu',
-    label: 'Application Menu',
+    key: "applicationMenu",
+    label: "Application Menu",
     value: (
       <div className="font-semibold flex flex-wrap items-center gap-2">
         {!campaign?.menu?.filter((m) => m.status).length
-          ? '-'
+          ? "-"
           : campaign?.menu?.map((menu) => {
               if (menu.status) {
                 return (
                   <Badge
                     key={menu.label}
-                    variant={'outline'}
+                    variant={"outline"}
                     className="laptop:w-1/4 mobileS:w-full"
                   >
                     {menu.label}
@@ -79,24 +79,24 @@ export default async function PartnerCampaignCampaign({
 
   const allowedPartners = [
     {
-      key: 'allowTopupPartner',
-      label: 'Allow Topup Partner',
+      key: "allowTopupPartner",
+      label: "Allow Topup Partner",
       value:
         campaign?.allowTopupPartners?.length === 0 ? (
-          'All Partner'
+          "All Partner"
         ) : (
           <div className="font-semibold flex flex-wrap gap-2 items-center">
             {campaign?.allowTopupPartners?.map((partner) => {
               const partnerData = partnerListData.find(
-                (data: { id: string; name: string }) => data.id === partner,
+                (data: { id: string; name: string }) => data.id === partner
               );
               return (
                 <Badge
                   key={partner}
                   className="laptop:w-1/3 mobileS:w-full flex flex-col gap-2"
-                  variant={'outline'}
+                  variant={"outline"}
                 >
-                  {partnerData?.name + ' - '}
+                  {partnerData?.name + " - "}
                   <p className="font-normal mb-4">{partnerData?.email}</p>
                 </Badge>
               );
@@ -105,24 +105,24 @@ export default async function PartnerCampaignCampaign({
         ),
     },
     {
-      key: 'allowRedeemPartner',
-      label: 'Allow Redeem Partner',
+      key: "allowRedeemPartner",
+      label: "Allow Redeem Partner",
       value:
         campaign?.allowRedeemPartners?.length === 0 ? (
-          'All Partner'
+          "All Partner"
         ) : (
           <div className="font-semibold flex flex-wrap gap-2 items-center">
             {campaign?.allowRedeemPartners?.map((partner) => {
               const partnerData = partnerListData.find(
-                (data: { id: string; name: string }) => data.id === partner,
+                (data: { id: string; name: string }) => data.id === partner
               );
               return (
                 <Badge
                   key={partner}
                   className="laptop:w-1/3 mobileS:w-full flex flex-col gap-2"
-                  variant={'outline'}
+                  variant={"outline"}
                 >
-                  {partnerData?.name + ' - '}
+                  {partnerData?.name + " - "}
                   <p className="font-normal mb-4">{partnerData?.email}</p>
                 </Badge>
               );
