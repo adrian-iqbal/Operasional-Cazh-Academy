@@ -14,6 +14,7 @@ import {
   editPartnerCampaignWallet,
   generatePartnerCampaignMembership,
   partnerVendorUpdate,
+  partnerTransactionUpdate,
 } from "@/services";
 import { PartnerDataType } from "@/types/partner";
 import { addDays, format } from "date-fns";
@@ -490,19 +491,13 @@ export default function useActions() {
   };
 
   const editPartnerVendorAction = async (
-    formData: FormData,
     settings: string,
-    logo: string,
     partnerId: string,
     settingId: string
   ) => {
     try {
       const data = {
-        name: formData.get("name"),
-        type: formData.get("type"),
-        status: formData.get("status"),
         settings,
-        logo,
       };
 
       const result = await partnerVendorUpdate(partnerId, settingId, data);
@@ -524,6 +519,54 @@ export default function useActions() {
     }
   };
 
+  const editPartnerTransactionAction = async (
+    formData: FormData,
+    partnerId: string,
+    transactionId: string
+  ) => {
+    try {
+      const data = {
+        sequence: formData.get("sequence"),
+        type: formData.get("type"),
+        paymentMethodId: formData.get("paymentMethodId"),
+        paymentVendorId: formData.get("paymentVendorId"),
+        minimumAmount: formData.get("minimumAmount"),
+        fee: formData.get("fee"),
+        feeModel: formData.get("feeModel"),
+        instructionLink: formData.get("instructionLink"),
+        paymentLink: formData.get("paymentLink") == "on",
+        status: formData.get("status"),
+        partnerOverride: true,
+      };
+
+      const fee = Number(data.fee);
+      if (data.feeModel == "percent" && !isNaN(fee) && fee > 100) {
+        throw new Error("Fee should be less than 100%");
+      }
+
+      const response = await partnerTransactionUpdate(
+        partnerId,
+        transactionId,
+        data
+      );
+
+      if (!response) {
+        throw new Error("Failed to update transaction");
+      }
+
+      toast({
+        title: "Transaction updated",
+        description: "Transaction has been updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "An error occured",
+        description: (error as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -539,5 +582,6 @@ export default function useActions() {
     editPartnerCampaignWalletAction,
     generatePartnerMembershipActions,
     editPartnerVendorAction,
+    editPartnerTransactionAction,
   };
 }

@@ -233,3 +233,33 @@ export const partnerVendorUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const partnerTransactionList = async (partnerId: string) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/payment-setting`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerTransactionUpdate = async (
+  partnerId: string,
+  settingId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/payment-setting/${settingId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    console.log(error);
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

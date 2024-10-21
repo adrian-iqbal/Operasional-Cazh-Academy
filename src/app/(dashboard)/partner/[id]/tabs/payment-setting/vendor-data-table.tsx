@@ -2,7 +2,7 @@
 
 import { DataTable } from "@/components/templates";
 import { EmptyState } from "@/components/templates";
-import useColumns from "./columns";
+import useColumns from "./vendor-columns";
 import { VendorResponseType, VendorType } from "@/types/payment-setting";
 
 const ListEmptyComponent = () => {
@@ -21,7 +21,7 @@ const VendorTable = ({
   data: VendorResponseType | undefined;
   partnerId: string;
 }) => {
-  const { vendorColumns } = useColumns(partnerId);
+  const { columns } = useColumns(partnerId);
   if (!data) return null;
 
   const vendorData = data.data;
@@ -30,7 +30,7 @@ const VendorTable = ({
     <DataTable<VendorType>
       {...{
         data: vendorData,
-        columns: vendorColumns,
+        columns,
         ListEmptyComponent,
         totalData: data.count,
       }}

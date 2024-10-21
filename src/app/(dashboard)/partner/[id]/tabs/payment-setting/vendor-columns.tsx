@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/codeblock";
 import DetailVendorModal from "../../components/detail-partner-vendor-modal";
 
 export default function useColumns(partnerId: string) {
-  const vendorColumns: ColumnDef<VendorType>[] = [
+  const columns: ColumnDef<VendorType>[] = [
     {
       header: "Logo",
       accessorKey: "logo",
@@ -76,5 +76,5 @@ export default function useColumns(partnerId: string) {
     },
   ];
 
-  return { vendorColumns };
+  return { columns };
 }
