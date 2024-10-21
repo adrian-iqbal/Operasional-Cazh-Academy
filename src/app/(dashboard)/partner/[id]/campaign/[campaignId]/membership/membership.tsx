@@ -1,9 +1,9 @@
-'use client';
-import React from 'react';
-import PartnerCampaignMembershipTable from './data-table';
+"use client";
+import React from "react";
+import PartnerCampaignMembershipTable from "./data-table";
 // import { useRouter } from 'next/navigation';
-import { PartnerCampaignMembershipBatch } from '@/types/partner';
-import PartnerCampaignMembershipModal from '../../../_modal/partner-campaign-membership-modal';
+import { PartnerCampaignMembershipBatch } from "@/types/partner";
+import PartnerCampaignMembershipModal from "../../../components/partner-campaign-membership-modal";
 
 type Props = {
   data: { MembershipBatches: PartnerCampaignMembershipBatch[] };

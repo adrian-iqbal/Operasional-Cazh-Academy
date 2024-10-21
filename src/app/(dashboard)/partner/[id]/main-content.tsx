@@ -1,18 +1,19 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Params } from './page';
-import PartnerDetailBanking from './_components/banking';
-import PartnerDetailCampaign from './_components/campaign';
-import PartnerDetailCashier from './_components/cashier';
-import PartnerDetailInfo from './_components/info';
-import PartnerDetailProduct from './_components/product';
-import PartnerDetailProductCategory from './_components/product-category';
-import PartnerDetailStore from './_components/store';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Phone, MapPin, Envelope } from '@phosphor-icons/react/dist/ssr';
-import { PartnerByIdResponseType, PartnerByIdType } from '@/types/partner';
-import { getPartnerById } from '@/services';
-import { Card, CardContent } from '@/components/ui/card';
-import Particles from '@/components/magicui/particles';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Params } from "./page";
+import PartnerDetailBanking from "./tabs/banking";
+import PartnerDetailCampaign from "./tabs/campaign";
+import PartnerDetailCashier from "./tabs/cashier";
+import PartnerDetailInfo from "./tabs/info";
+import PartnerDetailProduct from "./tabs/product";
+import PartnerDetailProductCategory from "./tabs/product-category";
+import PartnerDetailStore from "./tabs/store";
+import PartnerDetailPaymentSetting from "./tabs/payment-setting";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Phone, MapPin, Envelope } from "@phosphor-icons/react/dist/ssr";
+import { PartnerByIdResponseType, PartnerByIdType } from "@/types/partner";
+import { getPartnerById } from "@/services";
+import { Card, CardContent } from "@/components/ui/card";
+import Particles from "@/components/magicui/particles";
 
 const PartnerHeaderProfile = ({ partner }: { partner: PartnerByIdType }) => {
   return (
@@ -62,41 +63,50 @@ const PartnerDetailContent = async ({
 
   const tabs = [
     {
-      key: 'infoPartner',
-      label: 'Info Partner',
+      key: "infoPartner",
+      label: "Info Partner",
       tabContent: <PartnerDetailInfo {...{ id }} />,
     },
     {
-      key: 'banking',
-      label: 'Banking',
+      key: "banking",
+      label: "Banking",
       tabContent: <PartnerDetailBanking {...{ id }} />,
     },
     {
-      key: 'campaign',
-      label: 'Campaign',
+      key: "campaign",
+      label: "Campaign",
       tabContent: <PartnerDetailCampaign {...{ id }} />,
     },
     {
-      key: 'cashier',
-      label: 'Cashier',
+      key: "cashier",
+      label: "Cashier",
       tabContent: <PartnerDetailCashier {...{ id }} />,
     },
     {
-      key: 'store',
-      label: 'Store',
+      key: "store",
+      label: "Store",
       tabContent: <PartnerDetailStore {...{ id, searchParams }} />,
     },
     {
-      key: 'productCategory',
-      label: 'Product Category',
+      key: "productCategory",
+      label: "Product Category",
       tabContent: <PartnerDetailProductCategory {...{ id }} />,
     },
     {
-      key: 'product',
-      label: 'Product',
+      key: "product",
+      label: "Product",
       tabContent: <PartnerDetailProduct {...{ id }} />,
     },
-    // { key: 'setting', label: 'Setting', tabContent: <PartnerDetailSetting {...{ id }} /> },
+    // {
+    //   key: "setting",
+    //   label: "Setting",
+    //   tabContent: <PartnerDetailSetting {...{ id }} />,
+    // },
+    {
+      key: "Payment Setting",
+      label: "Payment Setting",
+      tabContent: <PartnerDetailPaymentSetting {...{ id }} />,
+    },
   ];
 
   return (

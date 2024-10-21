@@ -2,20 +2,20 @@ import {
   getPartnerProductListById,
   getPartnerProductCategoryListById,
   partnerStoreList,
-} from '@/services';
-import PartnerProductTable from './data-table';
+} from "@/services";
+import PartnerProductTable from "./data-table";
 import {
   PartnerProductByIdType,
   PartnerProductCategoryByIdType,
   PartnerStoreType,
-} from '@/types/partner';
-import PartnerProductModal from '../../_modal/partner-product-modal';
+} from "@/types/partner";
+import PartnerProductModal from "../../components/partner-product-modal";
 
 const PartnerDetailProduct = async ({ id }: { id: string }) => {
   const partnerStoreData = await partnerStoreList(id);
   const storeData: PartnerStoreType[] = partnerStoreData?.data;
   const partnerProductCategoryData = await getPartnerProductCategoryListById(
-    id,
+    id
   );
   const productCategoryData: PartnerProductCategoryByIdType[] =
     partnerProductCategoryData?.data;

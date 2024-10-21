@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useCurrentParams } from '@/hooks';
-import { useRouter } from 'next/navigation';
+import { useCurrentParams } from "@/hooks";
+import { useRouter } from "next/navigation";
 
-import PartnerStoreModal from '../../_modal/partner-store-modal';
-import PartnerStoreTable from './data-table';
-import { PartnerCategoryStoreType, PartnerStoreType } from '@/types/partner';
+import PartnerStoreModal from "../../components/partner-store-modal";
+import PartnerStoreTable from "./data-table";
+import { PartnerCategoryStoreType, PartnerStoreType } from "@/types/partner";
 
 export default function Store({
   partnerId,
@@ -24,16 +24,16 @@ export default function Store({
   const setIsVisible = (v: boolean, id?: string) => {
     if (v) {
       if (id) {
-        currentParams.set('selectedStore', id);
+        currentParams.set("selectedStore", id);
       } else {
-        currentParams.set('isAddStore', 'true');
+        currentParams.set("isAddStore", "true");
       }
     } else {
-      if (currentParams.has('selectedStore')) {
-        currentParams.delete('selectedStore');
+      if (currentParams.has("selectedStore")) {
+        currentParams.delete("selectedStore");
       }
-      if (currentParams.has('isAddStore')) {
-        currentParams.delete('isAddStore');
+      if (currentParams.has("isAddStore")) {
+        currentParams.delete("isAddStore");
       }
     }
     replace();

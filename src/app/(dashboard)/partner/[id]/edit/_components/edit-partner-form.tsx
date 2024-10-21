@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/select";
 import { useCurrentParams } from "@/hooks";
 import { CityType, PackageType, ProvinceType } from "@/types/type";
-import useActions from "../../_modal/actions";
+import useActions from "../../components/actions";
 import { Button } from "@/components/ui/button";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
