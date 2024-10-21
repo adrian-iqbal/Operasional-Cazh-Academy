@@ -26,6 +26,7 @@ import {
   vendorSchema,
   paymentMethodSchema,
   transactionSchema,
+  partnerTransactionSchema,
 } from "./payment-setting-schema";
 
 export {
@@ -49,4 +50,5 @@ export {
   vendorSchema,
   paymentMethodSchema,
   transactionSchema,
+  partnerTransactionSchema,
 };
