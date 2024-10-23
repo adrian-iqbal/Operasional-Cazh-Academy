@@ -259,7 +259,6 @@ export const partnerTransactionUpdate = async (
 
     return response;
   } catch (error) {
-    console.log(error);
     throw handleErrorResponse({ error: error as Error });
   }
 };
