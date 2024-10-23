@@ -15,6 +15,7 @@ import {
   generatePartnerCampaignMembership,
   partnerVendorUpdate,
   partnerTransactionUpdate,
+  partnerSettingUpdate,
 } from "@/services";
 import { PartnerDataType } from "@/types/partner";
 import { addDays, format } from "date-fns";
@@ -23,6 +24,81 @@ interface EditPartnerResponse {
   message: string;
   data: PartnerDataType;
 }
+
+const partnerSettingValidator = (data: Record<string, unknown>) => {
+  const errors = [];
+
+  if (data.collectionStore == null) {
+    errors.push("Store collection profit required");
+  }
+
+  if (
+    data.topupCardFeeModel == "PERCENT" &&
+    ((data.topupCardFeeAmount as number) < 0 ||
+      (data.topupCardFeeAmount as number) > 100)
+  ) {
+    errors.push("Topup card fee amount must be between 0% - 100%");
+  }
+
+  if (
+    data.redeemCardFeeModel == "PERCENT" &&
+    ((data.redeemCardFeeAmount as number) < 0 ||
+      (data.redeemCardFeeAmount as number) > 100)
+  ) {
+    errors.push("Redeem card fee amount must be between 0% - 100%");
+  }
+
+  if (
+    (data.sharingFeePpobPercent as number) < 0 ||
+    (data.sharingFeePpobPercent as number) > 100
+  ) {
+    errors.push("Sharing fee PPOB Percent must be between 0% - 100%");
+  }
+
+  if (
+    (data.sharingFeeBilling as number) < 0 ||
+    (data.sharingFeeBilling as number) > 100
+  ) {
+    errors.push("Sharing fee billing must be between 0% - 100%");
+  }
+
+  if (
+    (data.sharingFeePosTopupCard as number) < 0 ||
+    (data.sharingFeePosTopupCard as number) > 100
+  ) {
+    errors.push("Sharing fee pos topup card must be between 0% - 100%");
+  }
+
+  if (
+    (data.sharingFeePosRedeemCard as number) < 0 ||
+    (data.sharingFeePosRedeemCard as number) > 100
+  ) {
+    errors.push("Sharing fee pos redeem card must be between 0% - 100%");
+  }
+
+  if (
+    (data.commissionFee as number) < 0 ||
+    (data.commissionFee as number) > 100
+  ) {
+    errors.push("Comission fee must be between 0% - 100%");
+  }
+
+  if (
+    (data.feeTopupCardQRISPercent as number) < 0 ||
+    (data.feeTopupCardQRISPercent as number) > 100
+  ) {
+    errors.push("Fee topup card QRIS must be between 0% - 100%");
+  }
+
+  if (
+    (data.feeTopupBillingQRISPercent as number) < 0 ||
+    (data.feeTopupBillingQRISPercent as number) > 100
+  ) {
+    errors.push("Fee topup billing QRIS must be between 0% - 100%");
+  }
+
+  return errors;
+};
 
 export default function useActions() {
   const editPartnerAction = async (
@@ -567,6 +643,95 @@ export default function useActions() {
     }
   };
 
+  const editPartnerSettingAction = async (
+    formData: FormData,
+    partnerId: string
+  ) => {
+    try {
+      const data = {
+        collectionStore: formData.get("collectionStore"),
+        featureCard: formData.get("featureCard") == "on",
+        installmentInvoiceBilling:
+          formData.get("installmentInvoiceBilling") == "on",
+        topupCardFeeType: formData.get("topupCardFeeType"),
+        topupCardFeeModel: formData.get("topupCardFeeModel"),
+        topupCardFeeAmount: formData.get("topupCardFeeAmount"),
+        redeemCardFeeType: formData.get("redeemCardFeeType"),
+        redeemCardFeeModel: formData.get("redeemCardFeeModel"),
+        redeemCardFeeAmount: formData.get("redeemCardFeeAmount"),
+        sharingFeePpobPercent: formData.get("sharingFeePpobPercent"),
+        campaignCustomerType: formData.get("campaignCustomerType"),
+        campaignBillingType: formData.get("campaignBillingType"),
+        globalCustomer: formData.get("globalCustomer") == "on",
+        allowMinusStockOrder: formData.get("allowMinusStockOrder") == "on",
+        sharingFeeBilling: formData.get("sharingFeeBilling"),
+        feeTransferBilling: formData.get("feeTransferBilling"),
+        feeOnlineBilling: formData.get("feeOnlineBilling"),
+        feeDonationBilling: formData.get("feeDonationBilling"),
+        feeEwalletBilling: formData.get("feeEwalletBilling"),
+        feeTopupCardQRISPercent: formData.get("feeTopupCardQRISPercent"),
+        feeTopupBillingQRISPercent: formData.get("feeTopupBillingQRISPercent"),
+        posTopupCardFeeAmount: formData.get("posTopupCardFeeAmount"),
+        sharingFeePosTopupCard: formData.get("sharingFeePosTopupCard"),
+        posRedeemCardFeeAmount: formData.get("posRedeemCardFeeAmount"),
+        sharingFeePosRedeemCard: formData.get("sharingFeePosRedeemCard"),
+        commissionFee: formData.get("commissionFee"),
+        pinMembershipCard: formData.get("pinMembershipCard") == "on",
+        defaultPaymentType: formData.get("defaultPaymentType"),
+        feeSavingsExternal: formData.get("feeSavingsExternal"),
+        feeSavingsInternal: formData.get("feeSavingsInternal"),
+        isBniDirect: formData.get("isBniDirect") == "on",
+        isBsiDirect: formData.get("isBsiDirect") == "on",
+        cidBniDirect: formData.get("cidBniDirect"),
+        feeBniDirect: formData.get("feeBniDirect"),
+        feeBsiDirect: formData.get("feeBsiDirect"),
+        secretKeyBniDirect: formData.get("secretKeyBniDirect"),
+        prefixBniDirect: formData.get("prefixBniDirect"),
+        activateCashPaymentBilling:
+          formData.get("activateCashPaymentBilling") == "on",
+        enableWithdrawPosLite: formData.get("enableWithdrawPosLite") == "on",
+        campaignCustomer:
+          formData.get("campaignCustomer") == "not set"
+            ? null
+            : formData.get("campaignCustomer"),
+        campaignBilling:
+          formData.get("campaignBilling") == "not set"
+            ? null
+            : formData.get("campaignBilling"),
+        secretKeyBilling: formData.get("secretKeyBilling") ?? null,
+        invoiceTypeBilling: formData.get("invoiceTypeBilling") ?? null,
+        baseUrlBilling: formData.get("baseUrlBilling") ?? null,
+        tokenBilling: formData.get("tokenBilling") ?? null,
+        emailTemplateCustomer: formData.get("emailTemplateCustomer") ?? null,
+        emailTemplateBilling: formData.get("emailTemplateBilling") ?? null,
+        baseUrlCBS: formData.get("baseUrlCBS") ?? null,
+        tokenCBS: formData.get("tokenCBS") ?? null,
+        secretKeyCBS: formData.get("secretKeyCBS") ?? null,
+      };
+
+      const errors = partnerSettingValidator(data);
+
+      if (errors.length > 0) {
+        throw new Error(errors[0]);
+      }
+
+      const response = await partnerSettingUpdate(partnerId, data);
+
+      if (!response) throw new Error("Failed to update partner setting");
+
+      toast({
+        title: "Success",
+        description: "Partner setting updated successfully",
+      });
+    } catch (error) {
+      toast({
+        title: "An error occured",
+        description: (error as Error).message,
+        variant: "destructive",
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -583,5 +748,6 @@ export default function useActions() {
     generatePartnerMembershipActions,
     editPartnerVendorAction,
     editPartnerTransactionAction,
+    editPartnerSettingAction,
   };
 }

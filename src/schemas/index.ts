@@ -8,6 +8,7 @@ import {
   addPartnerCashierSchema,
   addPartnerProductCategorySchema,
   partnerProductSchema,
+  partnerSettingSchema,
 } from "./partner-schema";
 import {
   partnerCampaignSchema,
@@ -51,4 +52,5 @@ export {
   paymentMethodSchema,
   transactionSchema,
   partnerTransactionSchema,
+  partnerSettingSchema,
 };

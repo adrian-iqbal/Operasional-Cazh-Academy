@@ -1,4 +1,4 @@
-'use server';
+"use server";
 import {
   PartnerByIdResponseType,
   PartnerDataType,
@@ -9,14 +9,14 @@ import {
   PartnerBankingByIdResponseType,
   PartnerProductCategoryByIdResponseType,
   PartnerProductByIdResponseType,
-} from '@/types/partner';
-import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
-import fetchServer from '@/lib/helpers/server/fetch-server';
+} from "@/types/partner";
+import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
+import fetchServer from "@/lib/helpers/server/fetch-server";
 
 export const partnerList = async ({
   page = 1,
   perPage = 10,
-  keyword = '',
+  keyword = "",
 }): Promise<PartnerListResponseType> => {
   try {
     const partner = await fetchServer().get({
@@ -95,7 +95,7 @@ export const implementPartnerPackage = async (id: string) => {
 };
 
 export const getPartnerById = async (
-  id: string,
+  id: string
 ): Promise<PartnerByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -120,7 +120,7 @@ export const partnerPackageList = async () => {
 
 export const editPartner = async (
   id: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ): Promise<{ data: PartnerDataType; message: string } | null> => {
   try {
     if (id) {
@@ -161,7 +161,7 @@ export const addPartner = async ({
 };
 
 export const getPartnerCashierListById = async (
-  id: string,
+  id: string
 ): Promise<PartnerCashierByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -186,7 +186,7 @@ export const getPartnerCategoryStore =
 
 export const addPartnerStore = async (
   partnerId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
@@ -200,7 +200,7 @@ export const addPartnerStore = async (
 };
 
 export const getPartnerStoreListById = async ({
-  id = '',
+  id = "",
   page = 1,
   perPage = 10,
   keyword,
@@ -236,7 +236,7 @@ export const partnerStoreList = async (id: string) => {
 
 export const partnerStoreDetail = async (
   partnerId: string,
-  storeId: string,
+  storeId: string
 ) => {
   try {
     if (partnerId && storeId) {
@@ -253,7 +253,7 @@ export const partnerStoreDetail = async (
 
 export const addPartnerCashier = async (
   partnerId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
@@ -268,7 +268,7 @@ export const addPartnerCashier = async (
 
 export const deletePartnerCashier = async (
   partnerId: string,
-  cashierId: string,
+  cashierId: string
 ) => {
   try {
     const response = await fetchServer().delete({
@@ -283,7 +283,7 @@ export const deletePartnerCashier = async (
 export const editPartnerStore = async (
   partnerId: string,
   storeId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
@@ -297,7 +297,7 @@ export const editPartnerStore = async (
 };
 
 export const getPartnerBankingById = async (
-  id: string,
+  id: string
 ): Promise<PartnerBankingByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -310,7 +310,7 @@ export const getPartnerBankingById = async (
 };
 
 export const getPartnerProductCategoryListById = async (
-  partnerId: string,
+  partnerId: string
 ): Promise<PartnerProductCategoryByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -324,7 +324,7 @@ export const getPartnerProductCategoryListById = async (
 
 export const addPartnerProductCategory = async (
   partnerId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
@@ -340,7 +340,7 @@ export const addPartnerProductCategory = async (
 export const editPartnerProductCategory = async (
   partnerId: string,
   categoryId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
@@ -354,7 +354,7 @@ export const editPartnerProductCategory = async (
 };
 
 export const getPartnerProductListById = async (
-  partnerId: string,
+  partnerId: string
 ): Promise<PartnerProductByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -368,13 +368,41 @@ export const getPartnerProductListById = async (
 
 export const addPartnerProduct = async (
   partnerId: string,
-  data: Record<string, unknown>,
+  data: Record<string, unknown>
 ) => {
   try {
     const response = await fetchServer().post({
       url: `v1/partner/${partnerId}/product`,
       body: data,
     });
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerSettingDetail = async (partnerId: string) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/setting`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerSettingUpdate = async (
+  partnerId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/setting`,
+      body: data,
+    });
+
     return response;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });

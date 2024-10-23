@@ -7,6 +7,7 @@ import PartnerDetailInfo from "./tabs/info";
 import PartnerDetailProduct from "./tabs/product";
 import PartnerDetailProductCategory from "./tabs/product-category";
 import PartnerDetailStore from "./tabs/store";
+import PartnerDetailSetting from "./tabs/setting";
 import PartnerDetailPaymentSetting from "./tabs/payment-setting";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Phone, MapPin, Envelope } from "@phosphor-icons/react/dist/ssr";
@@ -97,11 +98,11 @@ const PartnerDetailContent = async ({
       label: "Product",
       tabContent: <PartnerDetailProduct {...{ id }} />,
     },
-    // {
-    //   key: "setting",
-    //   label: "Setting",
-    //   tabContent: <PartnerDetailSetting {...{ id }} />,
-    // },
+    {
+      key: "setting",
+      label: "Setting",
+      tabContent: <PartnerDetailSetting {...{ id }} />,
+    },
     {
       key: "Payment Setting",
       label: "Payment Setting",
