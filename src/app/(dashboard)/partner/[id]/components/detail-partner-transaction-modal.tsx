@@ -56,9 +56,7 @@ const EditTransactionForm = ({
   partnerId,
 }: EditTransactionModalProps) => {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>(
-    paymentMethods.find(
-      (method) => method.id === transaction.paymentMethod.id
-    ) as PaymentMethodType
+    transaction.paymentMethod
   );
 
   const { editPartnerTransactionAction } = useActions();
@@ -146,11 +144,12 @@ const EditTransactionForm = ({
                     <SelectValue placeholder="Select Vendor" />
                   </SelectTrigger>
                   <SelectContent>
-                    {paymentMethod.vendors.map((vendor) => (
-                      <SelectItem key={vendor.id} value={vendor.id}>
-                        {vendor.name}
-                      </SelectItem>
-                    ))}
+                    {paymentMethod.vendors &&
+                      paymentMethod.vendors.map((vendor) => (
+                        <SelectItem key={vendor.id} value={vendor.id}>
+                          {vendor.name}
+                        </SelectItem>
+                      ))}
                   </SelectContent>
                 </Select>
               </FormControl>
@@ -284,10 +283,9 @@ const EditTransactionModal = ({
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{transaction.id.toUpperCase()}</AlertDialogTitle>
+          <AlertDialogTitle>{transaction.id}</AlertDialogTitle>
           <AlertDialogDescription>
-            Please fill up this form to edit transaction{" "}
-            {transaction.id.toUpperCase()}
+            Please fill up this form to edit transaction {transaction.id}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
