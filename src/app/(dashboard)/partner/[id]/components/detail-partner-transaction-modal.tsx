@@ -56,17 +56,15 @@ const EditTransactionForm = ({
   partnerId,
 }: EditTransactionModalProps) => {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>(
-    paymentMethods.find(
-      (method) => method.id === transaction.paymentMethod.id
-    ) as PaymentMethodType
+    transaction.paymentMethod
   );
 
   const { editPartnerTransactionAction } = useActions();
 
   const form = useForm<z.infer<typeof partnerTransactionSchema>>({
     defaultValues: {
-      paymentMethodId: transaction.paymentMethod.id,
-      paymentVendorId: transaction.paymentVendor.id,
+      paymentMethodId: transaction.paymentMethod._id,
+      paymentVendorId: transaction.paymentVendor._id,
       sequence: transaction.sequence,
       minimumAmount: transaction.minimumAmount,
       fee: transaction.fee,
@@ -82,7 +80,11 @@ const EditTransactionForm = ({
       <form
         className="space-y-4"
         action={(formData: FormData) =>
-          editPartnerTransactionAction(formData, partnerId, transaction.id)
+          editPartnerTransactionAction(
+            formData,
+            partnerId,
+            transaction._id as string
+          )
         }
       >
         <FormField
@@ -146,11 +148,12 @@ const EditTransactionForm = ({
                     <SelectValue placeholder="Select Vendor" />
                   </SelectTrigger>
                   <SelectContent>
-                    {paymentMethod.vendors.map((vendor) => (
-                      <SelectItem key={vendor.id} value={vendor.id}>
-                        {vendor.name}
-                      </SelectItem>
-                    ))}
+                    {paymentMethod.vendors &&
+                      paymentMethod.vendors.map((vendor) => (
+                        <SelectItem key={vendor.id} value={vendor.id}>
+                          {vendor.name}
+                        </SelectItem>
+                      ))}
                   </SelectContent>
                 </Select>
               </FormControl>
@@ -284,10 +287,9 @@ const EditTransactionModal = ({
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{transaction.id.toUpperCase()}</AlertDialogTitle>
+          <AlertDialogTitle>{transaction.id}</AlertDialogTitle>
           <AlertDialogDescription>
-            Please fill up this form to edit transaction{" "}
-            {transaction.id.toUpperCase()}
+            Please fill up this form to edit transaction {transaction.id}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

@@ -33,6 +33,7 @@ export type VendorResponseType = {
 };
 
 export type PaymentMethodType = {
+  _id?: string;
   id: string;
   name: string;
   type: string;
@@ -48,6 +49,7 @@ export type PaymentMethodResponseType = {
 };
 
 export type TransactionType = {
+  _id?: string;
   id: string;
   paymentMethod: PaymentMethodType;
   paymentVendor: VendorType;
