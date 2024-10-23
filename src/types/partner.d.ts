@@ -28,7 +28,7 @@ export type PartnerDataType = {
     isPublic: boolean;
     isDefault: boolean;
     isDefaultOnboarding: boolean;
-    status: 'active' | 'inactive' | string;
+    status: "active" | "inactive" | string;
     type: string;
     menus: [{ name: string; label: string; status: boolean }];
     deletedBy?: string | null;
@@ -42,7 +42,7 @@ export type PartnerDataType = {
   expiredPackage: string;
   image: string;
   imageHeaderPrinter?: string | null;
-  status: 'active' | 'inactive' | string;
+  status: "active" | "inactive" | string;
   commission: number;
   referral?: Referral;
   percentTax: number;
@@ -60,7 +60,7 @@ export type PartnerDataType = {
       name: string;
       category: string;
       createdAt: string;
-    },
+    }
   ];
   currentStoreId?: string | null;
 };
@@ -81,7 +81,7 @@ type Referral = {
 export type PartnerCategoryStoreType = {
   id: string;
   name: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
 };
 
 export type PartnerCategoryStoreResponseType = {
@@ -155,14 +155,14 @@ export type PartnerByIdType = {
     isPublic: boolean;
     isDefault: boolean;
     isDefaultOnboarding: boolean;
-    status: 'active';
+    status: "active";
     type: string;
     menus: [
       {
         name: string;
         label: string;
         status: boolean;
-      },
+      }
     ];
     deletedBy: string;
     deletedAt: string;
@@ -176,7 +176,7 @@ export type PartnerByIdType = {
   expiredPackage: string;
   image: string;
   imageHeaderPrinter: string | null;
-  status: 'active';
+  status: "active";
   commission: number;
   referral: null;
   referralData: null;
@@ -186,7 +186,7 @@ export type PartnerByIdType = {
   lastAccess: string;
   createdAt: string;
   kycId: string | null;
-  kycVerifiedStatus: 'NEED_KYC' | 'WAITING_APPROVAL' | 'APPROVED';
+  kycVerifiedStatus: "NEED_KYC" | "WAITING_APPROVAL" | "APPROVED";
   currentStoreId: string | null;
   expiredDaysText: string;
   expiredDays: number;
@@ -236,7 +236,7 @@ export type PartnerCampaignByIdType = {
   defaultWallet: string | null;
   allowTopupPartners: [];
   allowRedeemPartners: [];
-  status: 'active';
+  status: "active";
   menu: {
     label: string;
     status: boolean;
@@ -278,16 +278,16 @@ export type PartnerCampaignDetailMembershipType = {
       email: string;
       phoneNumber: string;
     };
-    status: 'active' | 'inactive';
+    status: "active" | "inactive";
     blockedBy: string | null;
     lastChangePin: string | null;
     dailyLimit: number;
     activatedAt: string | null;
     qrcode: {
       code: string;
-      type: 'card';
+      type: "card";
       relation: string;
-      status: 'active' | 'inactive';
+      status: "active" | "inactive";
     };
   };
   totalBalance: string;
@@ -301,7 +301,7 @@ export type PartnerCampaignDetailMembershipResponseType = {
 export type PartnerCashierByIdType = {
   id: string;
   createdAt: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
   store: {
     name: string;
   };
@@ -321,7 +321,7 @@ export type PartnerProductCategoryByIdType = {
   id: string;
   name: string;
   createdAt: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
 };
 
 export type PartnerProductCategoryByIdResponseType = {
@@ -337,10 +337,64 @@ export type PartnerProductByIdType = {
     name: string;
   };
   createdAt: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
 };
 
 export type PartnerProductByIdResponseType = {
   message: string;
   data: PartnerProductByIdType[];
+};
+
+export type PartnerSettingType = {
+  collectionStore: PartnerStoreType[] | null;
+  featureCard: boolean;
+  topupCardFeeType: string;
+  topupCardFeeModel: string;
+  topupCardFeeAmount: number;
+  redeemCardFeeType: string;
+  redeemCardFeeModel: string;
+  redeemCardFeeAmount: number;
+  sharingFeePpobPercent: number;
+  campaignCustomer: PartnerCampaignByIdType[] | null;
+  campaignCustomerType: string;
+  globalCustomer: boolean;
+  allowMinusStockOrder: boolean;
+  secretKeyBilling: string | null;
+  campaignBilling: PartnerCampaignByIdType[] | null;
+  campaignBillingType: string;
+  invoiceTypeBilling: string | null;
+  baseUrlBilling: string | null;
+  tokenBilling: string | null;
+  sharingFeeBilling: number;
+  feeTransferBilling: number;
+  feeOnlineBilling: number;
+  feeDonationBilling: number;
+  feeDonationBillingExternal: number;
+  feeSavingsInternal: number;
+  feeSavingsExternal: number;
+  feeEwalletBilling: number;
+  feeTopupCardQRISPercent: number;
+  feeTopupBillingQRISPercent: number;
+  emailTemplateCustomer: string | null;
+  emailTemplateBilling: string | null;
+  posTopupCardFeeAmount: number;
+  sharingFeePosTopupCard: number;
+  posRedeemCardFeeAmount: number;
+  sharingFeePosRedeemCard: number;
+  secretKeyCBS: string | null;
+  baseUrlCBS: string | null;
+  tokenCBS: string | null;
+  commissionFee: number;
+  pinMembershipCard: boolean;
+  defaultPaymentType: string;
+  installmentInvoiceBilling: boolean;
+  isBniDirect: boolean;
+  isBsiDirect: boolean;
+  feeBniDirect: number;
+  cidBniDirect: string | null;
+  prefixBniDirect: string | null;
+  secretKeyBniDirect: string | null;
+  feeBsiDirect: number;
+  activateCashPaymentBilling: boolean;
+  enableWithdrawPosLite: boolean;
 };
