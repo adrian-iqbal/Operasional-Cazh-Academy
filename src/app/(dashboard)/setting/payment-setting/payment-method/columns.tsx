@@ -54,11 +54,13 @@ export default function useColumns(vendors: VendorType[]) {
       header: "Vendors",
       accessorKey: "vendors",
       cell: ({ row }) => (
-        <ul className="flex flex-col gap-1">
-          {row.original.vendors.map((vendor) => (
-            <li key={vendor.id}>{vendor.name}</li>
-          ))}
-        </ul>
+        <div className="prose text-foreground text-xs">
+          <ul>
+            {row.original.vendors.map((vendor) => (
+              <li key={vendor.id}>{vendor.name}</li>
+            ))}
+          </ul>
+        </div>
       ),
     },
     {
