@@ -25,6 +25,7 @@ import {
   addPartnerProduct,
   partnerListOnly,
   partnerSettingDetail,
+  partnerSettingUpdate,
 } from "./partner-service";
 import {
   getPartnerCampaignById,
@@ -154,4 +155,5 @@ export {
   partnerTransactionList,
   partnerTransactionUpdate,
   partnerSettingDetail,
+  partnerSettingUpdate,
 };

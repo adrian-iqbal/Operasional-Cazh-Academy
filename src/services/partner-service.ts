@@ -392,3 +392,19 @@ export const partnerSettingDetail = async (partnerId: string) => {
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const partnerSettingUpdate = async (
+  partnerId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/setting`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

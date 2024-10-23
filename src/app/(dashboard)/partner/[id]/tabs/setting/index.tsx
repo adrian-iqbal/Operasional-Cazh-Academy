@@ -17,7 +17,7 @@ const PartnerDetailSetting = async ({ id }: { id: string }) => {
   setting.campaignBilling = campaigns;
   return (
     <div className="p-4">
-      <SettingPage {...{ setting }} />
+      <SettingPage {...{ setting, partnerId: id }} />
     </div>
   );
 };

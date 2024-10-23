@@ -29,12 +29,23 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { PartnerSettingType } from "@/types/partner";
+import { useFormStatus } from "react-dom";
+import { Button } from "@/components/ui/button";
+import useActions from "../../components/actions";
 
 interface SettingPageProps {
   setting: PartnerSettingType;
+  partnerId: string;
 }
 
-const SettingForm = ({ setting }: SettingPageProps) => {
+const SubmitButton = () => {
+  const { pending } = useFormStatus();
+
+  return <Button isLoading={pending}>Save</Button>;
+};
+
+const SettingForm = ({ setting, partnerId }: SettingPageProps) => {
+  const { editPartnerSettingAction } = useActions();
   const form = useForm<z.infer<typeof partnerSettingSchema>>({
     resolver: zodResolver(partnerSettingSchema),
     defaultValues: {
@@ -59,7 +70,12 @@ const SettingForm = ({ setting }: SettingPageProps) => {
 
   return (
     <Form {...form}>
-      <form className="space-y-4">
+      <form
+        className="space-y-4"
+        action={(formData: FormData) =>
+          editPartnerSettingAction(formData, partnerId)
+        }
+      >
         <section className="card-section">
           <p className="text-muted-foreground text-sm">Cards</p>
           <Separator className="my-2" />
@@ -1045,12 +1061,16 @@ const SettingForm = ({ setting }: SettingPageProps) => {
             />
           </div>
         </section>
+
+        <div className="flex justify-end gap-2 mt-5">
+          <SubmitButton />
+        </div>
       </form>
     </Form>
   );
 };
 
-const SettingPage = ({ setting }: SettingPageProps) => {
+const SettingPage = ({ setting, partnerId }: SettingPageProps) => {
   return (
     <Card className="bg-transparent">
       <CardHeader>
@@ -1061,7 +1081,7 @@ const SettingPage = ({ setting }: SettingPageProps) => {
       </CardHeader>
 
       <CardContent>
-        <SettingForm {...{ setting }} />
+        <SettingForm {...{ setting, partnerId }} />
       </CardContent>
     </Card>
   );
