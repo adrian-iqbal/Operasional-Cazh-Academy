@@ -5,6 +5,7 @@ import PartnerDetailCampaign from "./tabs/campaign";
 import PartnerDetailCashier from "./tabs/cashier";
 import PartnerDetailInfo from "./tabs/info";
 import PartnerDetailProduct from "./tabs/product";
+import PartnerDetailBankingAccount from "./tabs/banking-account";
 import PartnerDetailProductCategory from "./tabs/product-category";
 import PartnerDetailStore from "./tabs/store";
 import PartnerDetailSetting from "./tabs/setting";
@@ -97,6 +98,11 @@ const PartnerDetailContent = async ({
       key: "product",
       label: "Product",
       tabContent: <PartnerDetailProduct {...{ id }} />,
+    },
+    {
+      key: "bankingAccount",
+      label: "Banking Account",
+      tabContent: <PartnerDetailBankingAccount {...{ id }} />,
     },
     {
       key: "setting",

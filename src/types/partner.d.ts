@@ -398,3 +398,26 @@ export type PartnerSettingType = {
   activateCashPaymentBilling: boolean;
   enableWithdrawPosLite: boolean;
 };
+
+export type PartnerBankingAccountType = {
+  id: string;
+  bank: string;
+  bankCode: string;
+  default: boolean;
+  accountHolderName: string;
+  accountNumber: string;
+  additionalAccount: boolean;
+};
+
+export type PartnerBankingAccountResponseType = {
+  count: number;
+  data: PartnerBankingAccountType[];
+};
+
+export type BankType = {
+  id: string;
+  name: string;
+  code: string;
+  canDisburse: boolean;
+  canNameValidate: boolean;
+};
