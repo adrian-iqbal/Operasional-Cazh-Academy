@@ -16,6 +16,7 @@ import {
   partnerVendorUpdate,
   partnerTransactionUpdate,
   partnerSettingUpdate,
+  partnerBankingAccountUpdate,
 } from "@/services";
 import { PartnerDataType } from "@/types/partner";
 import { addDays, format } from "date-fns";
@@ -732,6 +733,44 @@ export default function useActions() {
     }
   };
 
+  const editPartnerBankingAccountAction = async (
+    formData: FormData,
+    partnerId: string,
+    bankAccountId: string,
+    bank: Record<string, unknown>
+  ) => {
+    try {
+      const data = {
+        bankCode: bank.code,
+        bank: bank.name,
+        accountHolderName: formData.get("accountHolderName"),
+        accountNumber: formData.get("accountNumber"),
+        default: formData.get("default") == "on",
+      };
+
+      const result = await partnerBankingAccountUpdate(
+        partnerId,
+        bankAccountId,
+        data
+      );
+
+      if (!result) {
+        throw Error("Failed to update partner banking account");
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner banking account updated successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: "An error occured!",
+        description: (error as Error)?.message,
+        variant: "destructive",
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -749,5 +788,6 @@ export default function useActions() {
     editPartnerVendorAction,
     editPartnerTransactionAction,
     editPartnerSettingAction,
+    editPartnerBankingAccountAction,
   };
 }

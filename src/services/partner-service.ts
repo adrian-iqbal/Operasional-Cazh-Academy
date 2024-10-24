@@ -408,3 +408,44 @@ export const partnerSettingUpdate = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const partnerBankingAccountList = async (partnerId: string) => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/${partnerId}/bank-account`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerBankingAccountUpdate = async (
+  partnerId: string,
+  bankAccountId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/bank-account/${bankAccountId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const disburseBankList = async () => {
+  try {
+    const response = await fetchServer().get({
+      url: `v1/partner/disburse/bank`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};

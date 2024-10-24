@@ -196,3 +196,13 @@ export const partnerSettingSchema = z.object({
     required_error: "Aktifkan penarikan POS Lite wajib diisi",
   }),
 });
+
+export const partnerBankingAccountSchema = z.object({
+  default: z.boolean().optional(),
+  accountHolderName: z.string({
+    required_error: "Nama pemilik rekening wajib diisi",
+  }),
+  accountNumber: z.string({ required_error: "Nomor rekening wajib diisi" }),
+  bankCode: z.string({ required_error: "Bank wajib diisi" }),
+  bank: z.string({ required_error: "Bank wajib diisi" }),
+});
