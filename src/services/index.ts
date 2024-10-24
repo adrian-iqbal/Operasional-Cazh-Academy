@@ -26,6 +26,9 @@ import {
   partnerListOnly,
   partnerSettingDetail,
   partnerSettingUpdate,
+  partnerBankingAccountList,
+  partnerBankingAccountUpdate,
+  disburseBankList,
 } from "./partner-service";
 import {
   getPartnerCampaignById,
@@ -156,4 +159,7 @@ export {
   partnerTransactionUpdate,
   partnerSettingDetail,
   partnerSettingUpdate,
+  partnerBankingAccountList,
+  partnerBankingAccountUpdate,
+  disburseBankList,
 };
