@@ -421,6 +421,22 @@ export const partnerBankingAccountList = async (partnerId: string) => {
   }
 };
 
+export const partnerBankingAccountCreate = async (
+  partnerId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchServer().post({
+      url: `v1/partner/${partnerId}/bank-account`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
 export const partnerBankingAccountUpdate = async (
   partnerId: string,
   bankAccountId: string,
@@ -430,6 +446,21 @@ export const partnerBankingAccountUpdate = async (
     const response = await fetchServer().post({
       url: `v1/partner/${partnerId}/bank-account/${bankAccountId}`,
       body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerBankingAccountDelete = async (
+  partnerId: string,
+  bankAccountId: string
+) => {
+  try {
+    const response = await fetchServer().delete({
+      url: `v1/partner/${partnerId}/bank-account/${bankAccountId}`,
     });
 
     return response;

@@ -28,6 +28,8 @@ import {
   partnerSettingUpdate,
   partnerBankingAccountList,
   partnerBankingAccountUpdate,
+  partnerBankingAccountCreate,
+  partnerBankingAccountDelete,
   disburseBankList,
 } from "./partner-service";
 import {
@@ -161,5 +163,7 @@ export {
   partnerSettingUpdate,
   partnerBankingAccountList,
   partnerBankingAccountUpdate,
+  partnerBankingAccountCreate,
+  partnerBankingAccountDelete,
   disburseBankList,
 };

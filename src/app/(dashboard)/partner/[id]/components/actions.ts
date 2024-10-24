@@ -17,6 +17,8 @@ import {
   partnerTransactionUpdate,
   partnerSettingUpdate,
   partnerBankingAccountUpdate,
+  partnerBankingAccountCreate,
+  partnerBankingAccountDelete,
 } from "@/services";
 import { PartnerDataType } from "@/types/partner";
 import { addDays, format } from "date-fns";
@@ -733,6 +735,39 @@ export default function useActions() {
     }
   };
 
+  const addPartnerBankingAccountAction = async (
+    formData: FormData,
+    partnerId: string,
+    bank: Record<string, unknown>
+  ) => {
+    try {
+      const data = {
+        bankCode: bank.code,
+        bank: bank.name,
+        accountHolderName: formData.get("accountHolderName"),
+        accountNumber: formData.get("accountNumber"),
+        default: formData.get("default") == "on",
+      };
+
+      const result = await partnerBankingAccountCreate(partnerId, data);
+
+      if (!result) {
+        throw Error("Failed to add partner banking account");
+      }
+
+      toast({
+        title: result.message,
+        description: `Partner banking account added successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: "An error occured!",
+        description: (error as Error)?.message,
+        variant: "destructive",
+      });
+    }
+  };
+
   const editPartnerBankingAccountAction = async (
     formData: FormData,
     partnerId: string,
@@ -771,6 +806,33 @@ export default function useActions() {
     }
   };
 
+  const deletePartnerBankingAccountAction = async (
+    partnerId: string,
+    bankAccountId: string
+  ) => {
+    try {
+      const result = await partnerBankingAccountDelete(
+        partnerId,
+        bankAccountId
+      );
+
+      if (!result) {
+        throw Error("Failed to delete partner banking account");
+      }
+
+      toast({
+        title: "Success",
+        description: `Partner banking account deleted successfully`,
+      });
+    } catch (error: unknown) {
+      toast({
+        title: "An error occured!",
+        description: (error as Error)?.message,
+        variant: "destructive",
+      });
+    }
+  };
+
   return {
     editPartnerAction,
     addPartnerStoreAction,
@@ -789,5 +851,7 @@ export default function useActions() {
     editPartnerTransactionAction,
     editPartnerSettingAction,
     editPartnerBankingAccountAction,
+    addPartnerBankingAccountAction,
+    deletePartnerBankingAccountAction,
   };
 }
