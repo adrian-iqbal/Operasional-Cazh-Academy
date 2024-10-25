@@ -3,10 +3,10 @@
 // ==== JIKA TIDAK BUTUH FEEDBACK. FUNGSI NYA DI-THROW
 // ===============================================================================
 
-import { getErrorMessage } from '@/lib/helpers/get-error-message';
-import { redirect } from 'next/navigation';
+import { getErrorMessage } from "@/lib/helpers/get-error-message";
+import { redirect } from "next/navigation";
 
-import { ResponseErrorCustom } from './response-error-custom';
+import { ResponseErrorCustom } from "./response-error-custom";
 
 export const handleErrorResponse = ({
   error,
@@ -19,9 +19,9 @@ export const handleErrorResponse = ({
     if (
       redirectIfUnauthorized &&
       error.response.status === 401 &&
-      error.message === 'Unauthorized'
+      error.message === "Unauthorized"
     ) {
-      throw redirect('/logout?message=Unauthorized&type=error');
+      throw redirect("/logout?message=Unauthorized&type=error");
     } else {
       throw new ResponseErrorCustom(error.message, error.response, error.data);
     }

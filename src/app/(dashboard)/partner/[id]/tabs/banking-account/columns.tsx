@@ -2,6 +2,7 @@ import { BankType, PartnerBankingAccountType } from "@/types/partner";
 import { ColumnDef } from "@tanstack/react-table";
 import DetailPartnerBankingAccountModal from "../../components/detail-partner-banking-account-modal";
 import DeletePartnerBankingAccountModal from "../../components/delete-partner-banking-account-modal";
+import { Badge } from "@/components/ui/badge";
 
 export default function useColumns(
   disburseBank: BankType[],
@@ -11,6 +12,12 @@ export default function useColumns(
     {
       header: "Nama Rekening",
       accessorKey: "accountHolderName",
+      cell: ({ row }) => (
+        <div className="flex gap-2">
+          {row.original.accountHolderName}
+          {row.original.default && <Badge>Default</Badge>}
+        </div>
+      ),
     },
     {
       header: "Nomor Rekening",
