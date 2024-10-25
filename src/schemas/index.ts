@@ -30,6 +30,7 @@ import {
   transactionSchema,
   partnerTransactionSchema,
 } from "./payment-setting-schema";
+import { userSchema } from "./user-schema";
 
 export {
   loginSchema,
@@ -55,4 +56,5 @@ export {
   partnerTransactionSchema,
   partnerSettingSchema,
   partnerBankingAccountSchema,
+  userSchema,
 };
