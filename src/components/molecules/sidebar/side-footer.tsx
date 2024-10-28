@@ -1,10 +1,10 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { useSidebar, useUser } from '@/hooks';
-import { cn } from '@/lib';
-import { getInitialName } from '@/lib/helpers';
-import { PaperPlaneRight, SignOut } from '@phosphor-icons/react/dist/ssr';
-import ProfileDropdownMenu from './profile-dropdown-menu';
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { useSidebar, useUser } from "@/hooks";
+import { cn } from "@/lib";
+import { getInitialName } from "@/lib/helpers";
+import { PaperPlaneRight, SignOut } from "@phosphor-icons/react/dist/ssr";
+import ProfileDropdownMenu from "./profile-dropdown-menu";
 
 export default function SideFooter() {
   const { user, logOut } = useUser();
@@ -24,10 +24,10 @@ export default function SideFooter() {
       )}
       <div
         className={cn([
-          'flex gap-3',
+          "flex gap-3",
           collapsed
-            ? 'tablet:flex-col'
-            : 'flex-row justify-between items-center',
+            ? "tablet:flex-col"
+            : "flex-row justify-between items-center",
         ])}
       >
         <ProfileDropdownMenu>
