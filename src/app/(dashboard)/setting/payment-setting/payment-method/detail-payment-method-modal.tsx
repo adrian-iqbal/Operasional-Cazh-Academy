@@ -63,9 +63,7 @@ const DetailPaymentMethodForm = ({
   vendors,
 }: DetailPaymentMethodModalProps) => {
   const [logo, setLogo] = useState<string>(paymentMethod.logo);
-  const [vendorIds, setVendorIds] = useState<string[]>(
-    paymentMethod.vendors.map((vendor) => vendor.id)
-  );
+  const [vendor, setVendor] = useState<VendorType[]>(paymentMethod.vendors);
 
   const { editPaymentMethodAction } = useActions();
   const form = useForm<z.infer<typeof paymentMethodSchema>>({
@@ -85,7 +83,12 @@ const DetailPaymentMethodForm = ({
       <form
         className="space-y-4"
         action={(formData: FormData) =>
-          editPaymentMethodAction(formData, vendorIds, logo, paymentMethod.id)
+          editPaymentMethodAction(
+            formData,
+            vendor.map((item) => item.id),
+            logo,
+            paymentMethod.id
+          )
         }
       >
         <FormField
@@ -184,8 +187,12 @@ const DetailPaymentMethodForm = ({
               <FormLabel>Vendors</FormLabel>
               <FormControl>
                 <MultiSelector
-                  values={vendorIds}
-                  onValuesChange={setVendorIds}
+                  values={vendor.map((vendor) => vendor.name)}
+                  onValuesChange={(values) => {
+                    setVendor(
+                      vendors.filter((vendor) => values.includes(vendor.name))
+                    );
+                  }}
                   loop
                   className="w-full"
                 >
@@ -195,7 +202,7 @@ const DetailPaymentMethodForm = ({
                   <MultiSelectorContent>
                     <MultiSelectorList>
                       {vendors.map((vendor) => (
-                        <MultiSelectorItem key={vendor.id} value={vendor.id}>
+                        <MultiSelectorItem key={vendor.id} value={vendor.name}>
                           {vendor.name}
                         </MultiSelectorItem>
                       ))}
