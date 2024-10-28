@@ -179,10 +179,7 @@ const EditUserForm = ({
                     );
                     field.onChange(value);
 
-                    if (value == "not set") {
-                      form.setValue("allowedStores", "not set");
-                    }
-
+                    form.setValue("allowedStores", "not set");
                     replace();
                   }}
                   value={field.value ?? "not set"}
@@ -217,7 +214,7 @@ const EditUserForm = ({
                 <Select
                   onValueChange={field.onChange}
                   value={field.value ?? "not set"}
-                  disabled={!stores || stores.length === 0 || !field.value}
+                  disabled={!stores || stores.length === 0}
                   name={field.name}
                 >
                   <SelectTrigger className="bg-inherit">
