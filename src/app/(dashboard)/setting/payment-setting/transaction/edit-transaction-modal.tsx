@@ -337,7 +337,7 @@ const EditTransactionModal = ({
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{transaction.id.toUpperCase()}</AlertDialogTitle>
+          <AlertDialogTitle>Update Transaction Setting</AlertDialogTitle>
           <AlertDialogDescription>
             Please fill up this form to edit transaction{" "}
             {transaction.id.toUpperCase()}

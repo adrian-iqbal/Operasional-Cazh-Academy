@@ -338,7 +338,7 @@ const AddTransactionModal = ({ paymentMethods }: AddTransactionModalProps) => {
     <AlertDialog open={currentParams.has("isAddTransaction")}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Add Transaction</AlertDialogTitle>
+          <AlertDialogTitle>Add Transaction Setting</AlertDialogTitle>
           <AlertDialogDescription>
             Please fill up this form to add an transaction
           </AlertDialogDescription>
