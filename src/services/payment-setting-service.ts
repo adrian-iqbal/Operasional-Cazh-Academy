@@ -147,11 +147,12 @@ export const paymentMethodDelete = async (
 export const transactionList = async (
   perPage: number = 10,
   page: number = 1,
-  keyword: string = ""
+  keyword: string = "",
+  type: string = ""
 ) => {
   try {
     const response = await fetchServer().get({
-      url: `v1/payment-setting/transactions?keyword=${keyword}&page=${page}&perPage=${perPage}`,
+      url: `v1/payment-setting/transactions?keyword=${keyword}&page=${page}&perPage=${perPage}&type=${type}`,
     });
 
     return response;

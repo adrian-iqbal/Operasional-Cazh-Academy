@@ -9,6 +9,7 @@ import {
   TransactionResponseType,
   TransactionType,
 } from "@/types/payment-setting";
+import { transactionTypes } from "@/constants/transaction-types";
 
 const ListEmptyComponent = () => {
   return (
@@ -39,7 +40,14 @@ const TransactionTable = ({ data, paymentMethods }: TransactionTableProps) => {
         ListEmptyComponent,
         totalData: data.count,
       }}
-      actions={["search", "pagination", "add"]}
+      filterData={[
+        {
+          label: "Type",
+          key: "type",
+          data: transactionTypes,
+        },
+      ]}
+      actions={["search", "pagination", "add", "filter"]}
       actionsData={{
         add: () => {
           currentParams.set("isAddTransaction", "true");

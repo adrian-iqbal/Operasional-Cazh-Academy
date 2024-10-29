@@ -34,6 +34,7 @@ import { Input } from "@/components/ui/input";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
 import { Switch } from "@/components/ui/switch";
+import { transactionTypes } from "@/constants/transaction-types";
 
 interface EditTransactionModalProps {
   transaction: TransactionType;
@@ -75,37 +76,6 @@ const EditTransactionForm = ({
     },
   });
 
-  const transactionType = [
-    {
-      label: "Package Payment",
-      value: "package_payment",
-    },
-    {
-      label: "Extend Package",
-      value: "extend_package",
-    },
-    {
-      label: "Topup Cazhpoin",
-      value: "topup_cazhpoin",
-    },
-    {
-      label: "Topup Card",
-      value: "topup_card",
-    },
-    {
-      label: "Deposit Saving",
-      value: "deposit_saving",
-    },
-    {
-      label: "Donation",
-      value: "donation",
-    },
-    {
-      label: "Invoice",
-      value: "invoice",
-    },
-  ];
-
   return (
     <Form {...form}>
       <form
@@ -140,7 +110,7 @@ const EditTransactionForm = ({
                     <SelectValue placeholder="Select type" />
                   </SelectTrigger>
                   <SelectContent>
-                    {transactionType.map((type) => (
+                    {transactionTypes.map((type) => (
                       <SelectItem key={type.value} value={type.value}>
                         {type.label}
                       </SelectItem>
