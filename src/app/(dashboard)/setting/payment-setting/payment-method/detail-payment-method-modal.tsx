@@ -43,6 +43,7 @@ import {
 } from "@/components/ui/extension/multi-select";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
+import { paymentMethodTypes } from "@/constants/payment-method-types";
 
 interface DetailPaymentMethodModalProps {
   paymentMethod: PaymentMethodType;
@@ -131,10 +132,11 @@ const DetailPaymentMethodForm = ({
                   </SelectTrigger>
 
                   <SelectContent>
-                    <SelectItem value="virtual_account">
-                      Virtual Account
-                    </SelectItem>
-                    <SelectItem value="e_money">E-Money</SelectItem>
+                    {paymentMethodTypes.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        {type.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </FormControl>
