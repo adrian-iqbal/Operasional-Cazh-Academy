@@ -1,6 +1,7 @@
 "use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -8,7 +9,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { useFormStatus } from "react-dom";
 import {
   Form,
@@ -37,8 +37,19 @@ import { useCurrentParams } from "@/hooks";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddPackage");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {

@@ -1,15 +1,16 @@
-'use client';
-import { useState, useEffect } from 'react';
+"use client";
+import { useState, useEffect } from "react";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -17,7 +18,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -26,20 +27,20 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
-import { partnerCampaignSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { Input } from '@/components/ui/input';
-import { useFormStatus } from 'react-dom';
-import useActions from './actions';
-import { useCurrentParams } from '@/hooks';
-import { PartnerCampaignByIdType, PartnerDataType } from '@/types/partner';
-import DropdownPartnerList from '../campaign/[campaignId]/info/dropdown-partner-list';
-import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
+} from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { partnerCampaignSchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { Input } from "@/components/ui/input";
+import { useFormStatus } from "react-dom";
+import useActions from "./actions";
+import { useCurrentParams } from "@/hooks";
+import { PartnerCampaignByIdType, PartnerDataType } from "@/types/partner";
+import DropdownPartnerList from "../campaign/[campaignId]/info/dropdown-partner-list";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
 
 type PartnerCampaignModalProps = {
   partnerId: string;
@@ -49,19 +50,37 @@ type PartnerCampaignModalProps = {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        if (currentParams.has("isEditCampaign")) {
+          currentParams.delete("isEditCampaign");
+        }
+
+        if (currentParams.has("isAddCampaign")) {
+          currentParams.delete("isAddCampaign");
+        }
+
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
   const onCancel = () => {
-    if (currentParams.has('isEditCampaign')) {
-      currentParams.delete('isEditCampaign');
+    if (currentParams.has("isEditCampaign")) {
+      currentParams.delete("isEditCampaign");
     }
 
-    if (currentParams.has('isAddCampaign')) {
-      currentParams.delete('isAddCampaign');
+    if (currentParams.has("isAddCampaign")) {
+      currentParams.delete("isAddCampaign");
     }
 
     replace();
@@ -76,16 +95,16 @@ const PartnerCampaignForm = ({
 }: PartnerCampaignModalProps) => {
   const { addPartnerCampaignAction, editPartnerCampaignAction } = useActions();
   const { currentParams } = useCurrentParams();
-  const isEditCampaign = currentParams.get('isEditCampaign') == 'true';
+  const isEditCampaign = currentParams.get("isEditCampaign") == "true";
   const [image, setImage] = useState<string>(
     campaignData?.image ??
-      'https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg',
+      "https://cazh-cdn.sgp1.digitaloceanspaces.com/partner/PT-Cash-Card_F367EEQUE.jpg.jpg"
   );
 
   const [topupPartnerIds, setTopupPartnerIds] = useState<string[]>([]);
   const [redeemPartnerIds, setRedeemPartnerIds] = useState<string[]>([]);
   const [menus, setMenus] = useState<{ label: string; status: boolean }[]>(
-    campaignData?.menu ?? [],
+    campaignData?.menu ?? []
   );
 
   useEffect(() => {
@@ -113,7 +132,7 @@ const PartnerCampaignForm = ({
   };
 
   const handleAddTopupPartnerId = () => {
-    setTopupPartnerIds([...topupPartnerIds, '']);
+    setTopupPartnerIds([...topupPartnerIds, ""]);
   };
 
   const handleDeleteRedeemPartnerId = () => {
@@ -123,7 +142,7 @@ const PartnerCampaignForm = ({
   };
 
   const handleAddRedeemPartnerId = () => {
-    setRedeemPartnerIds([...redeemPartnerIds, '']);
+    setRedeemPartnerIds([...redeemPartnerIds, ""]);
   };
 
   const handleSelectRedeemPartnerId = (id: string, index: number) => {
@@ -135,10 +154,10 @@ const PartnerCampaignForm = ({
   const form = useForm<z.infer<typeof partnerCampaignSchema>>({
     resolver: zodResolver(partnerCampaignSchema),
     defaultValues: {
-      name: campaignData?.name ?? '',
+      name: campaignData?.name ?? "",
       image,
-      defaultWallet: campaignData?.defaultWallet ?? '',
-      status: campaignData?.status ?? 'active',
+      defaultWallet: campaignData?.defaultWallet ?? "",
+      status: campaignData?.status ?? "active",
     },
   });
   return (
@@ -147,19 +166,19 @@ const PartnerCampaignForm = ({
         action={(formData: FormData) => {
           if (campaignData) {
             const data = {
-              name: formData.get('name') as string,
+              name: formData.get("name") as string,
               image,
-              defaultWallet: formData.get('defaultWallet') as string,
+              defaultWallet: formData.get("defaultWallet") as string,
               allowTopupPartners: topupPartnerIds,
               allowRedeemPartners: redeemPartnerIds,
               menu: menus,
-              status: formData.get('status') as string,
+              status: formData.get("status") as string,
             };
 
             editPartnerCampaignAction(
               partnerId,
               campaignData.id as unknown as string,
-              data,
+              data
             );
           } else {
             addPartnerCampaignAction(formData, partnerId, image);
@@ -223,7 +242,7 @@ const PartnerCampaignForm = ({
                               <SelectItem key={wallet.id} value={wallet.id}>
                                 {wallet.name}
                               </SelectItem>
-                            ),
+                            )
                           )}
                         </SelectGroup>
                       </SelectContent>
@@ -251,7 +270,7 @@ const PartnerCampaignForm = ({
                   {!!topupPartnerIds.length && (
                     <Button
                       type="button"
-                      variant={'destructive'}
+                      variant={"destructive"}
                       onClick={handleDeleteTopupPartnerId}
                     >
                       Delete
@@ -281,7 +300,7 @@ const PartnerCampaignForm = ({
                   {!!redeemPartnerIds.length && (
                     <Button
                       type="button"
-                      variant={'destructive'}
+                      variant={"destructive"}
                       onClick={handleDeleteRedeemPartnerId}
                     >
                       Delete
@@ -307,7 +326,7 @@ const PartnerCampaignForm = ({
                         const updatedMenus = menus.map((m) =>
                           m.label === menu.label
                             ? { label: m.label, status: checked }
-                            : m,
+                            : m
                         );
                         setMenus(updatedMenus);
                       }}
@@ -362,7 +381,7 @@ const PartnerCampaignForm = ({
 const AddPartnerCampaignModal = ({ partnerId }: PartnerCampaignModalProps) => {
   const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog open={currentParams.get('isAddCampaign') == 'true'}>
+    <AlertDialog open={currentParams.get("isAddCampaign") == "true"}>
       {/* <AlertDialogTrigger asChild>
         <Button>Add Campaign</Button>
       </AlertDialogTrigger> */}
@@ -385,7 +404,7 @@ const DetailPartnerCampaignModal = ({
 }: PartnerCampaignModalProps) => {
   const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog open={currentParams.has('isEditCampaign')}>
+    <AlertDialog open={currentParams.has("isEditCampaign")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Edit Campaign</AlertDialogTitle>

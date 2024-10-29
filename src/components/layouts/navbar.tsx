@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { List, SignOut } from '@phosphor-icons/react/dist/ssr';
-import menu from '@/constants/menu';
-import Link from 'next/link';
-import Header from '../molecules/header';
-import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
-import { MenuItem, ProfileDropdownMenu } from '../molecules';
-import { Button } from '../ui/button';
-import { useUser } from '@/hooks';
+import { List, SignOut } from "@phosphor-icons/react/dist/ssr";
+import menu from "@/constants/menu";
+import Link from "next/link";
+import Header from "../molecules/header";
+import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
+import { MenuItem, ProfileDropdownMenu } from "../molecules";
+import { Button } from "../ui/button";
+import { useUser } from "@/hooks";
 
 const CommandTrigger = () => {
   const isMac =
-    typeof window !== 'undefined' && navigator?.userAgent?.includes?.('Mac');
+    typeof window !== "undefined" && navigator?.userAgent?.includes?.("Mac");
 
   return (
     <div className="hidden laptop:flex">
@@ -21,7 +21,7 @@ const CommandTrigger = () => {
         ) : (
           <span className="text-xs">Ctrl</span>
         )}
-        {' + '}K
+        {" + "}K
       </kbd>
     </div>
   );

@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -33,9 +34,9 @@ interface DeletePaymentMethodModalProps {
 const SubmitButton = () => {
   const { pending } = useFormStatus();
   return (
-    <Button variant={"destructive"} isLoading={pending}>
+    <AlertDialogAction isLoading={pending} variant="destructive">
       Delete
-    </Button>
+    </AlertDialogAction>
   );
 };
 

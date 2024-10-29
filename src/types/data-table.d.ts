@@ -1,13 +1,13 @@
 export type TableActions =
-  | 'export'
-  | 'import'
-  | 'filter'
-  | 'search'
-  | 'add'
-  | 'pagination'
-  | 'detail'
-  | 'edit'
-  | 'delete';
+  | "export"
+  | "import"
+  | "filter"
+  | "search"
+  | "add"
+  | "pagination"
+  | "detail"
+  | "edit"
+  | "delete";
 
 export type FilterDataType = {
   key: string;
@@ -28,4 +28,5 @@ export type DataTableProps<T> = {
   isExportLoading?: boolean;
   isLoadingFilterData?: boolean;
   searchPlaceholder?: string;
+  title?: string;
 };

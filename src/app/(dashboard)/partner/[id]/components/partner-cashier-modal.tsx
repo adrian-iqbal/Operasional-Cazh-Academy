@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -7,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -16,7 +17,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -25,29 +26,42 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { addPartnerCashierSchema } from '@/schemas';
-import { Input } from '@/components/ui/input';
-import { useFormStatus } from 'react-dom';
-import { PartnerStoreType } from '@/types/partner';
-import useActions from './actions';
-import { useCurrentParams } from '@/hooks';
+} from "@/components/ui/select";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { addPartnerCashierSchema } from "@/schemas";
+import { Input } from "@/components/ui/input";
+import { useFormStatus } from "react-dom";
+import { PartnerStoreType } from "@/types/partner";
+import useActions from "./actions";
+import { useCurrentParams } from "@/hooks";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        if (currentParams.has("selectedCashier")) {
+          currentParams.delete("selectedCashier");
+        }
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onCancel = () => {
-    if (currentParams.has('selectedCashier')) {
-      currentParams.delete('selectedCashier');
+    if (currentParams.has("selectedCashier")) {
+      currentParams.delete("selectedCashier");
     }
     replace();
   };
@@ -65,8 +79,8 @@ const PartnerCashierForm = ({
   const form = useForm<z.infer<typeof addPartnerCashierSchema>>({
     resolver: zodResolver(addPartnerCashierSchema),
     defaultValues: {
-      name: '',
-      email: '',
+      name: "",
+      email: "",
     },
   });
 
@@ -170,13 +184,13 @@ const DeletePartnerCashierModal = ({ partnerId }: { partnerId: string }) => {
   const form = useForm<z.infer<typeof addPartnerCashierSchema>>({
     resolver: zodResolver(addPartnerCashierSchema),
     defaultValues: {
-      name: '',
-      email: '',
+      name: "",
+      email: "",
     },
   });
 
   return (
-    <AlertDialog open={currentParams.has('selectedCashier')}>
+    <AlertDialog open={currentParams.has("selectedCashier")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-destructive">
@@ -192,7 +206,7 @@ const DeletePartnerCashierModal = ({ partnerId }: { partnerId: string }) => {
             action={() => {
               deletePartnerCashierAction(
                 partnerId,
-                currentParams.get('selectedCashier') as string,
+                currentParams.get("selectedCashier") as string
               );
             }}
             className="space-y-6"

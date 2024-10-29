@@ -1,7 +1,8 @@
-'use client';
-import { CardType } from '@/types/card';
+"use client";
+import { CardType } from "@/types/card";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -9,7 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 import {
   Form,
   FormControl,
@@ -17,20 +18,20 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { rfidSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import useActions from './actions';
-import { useFormStatus } from 'react-dom';
+} from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { rfidSchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import useActions from "./actions";
+import { useFormStatus } from "react-dom";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -48,7 +49,7 @@ const EditCardRfidModal = ({ card }: { card: CardType }) => {
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={'sm'}>Edit</Button>
+        <Button size={"sm"}>Edit</Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

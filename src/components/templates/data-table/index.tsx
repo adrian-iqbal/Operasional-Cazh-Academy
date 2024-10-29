@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import TableBody from './table-body';
+import TableBody from "./table-body";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
-} from '@/components/ui/card';
-import TableHeader from './table-header';
-import { Table as TableComponent } from '@/components/ui/table';
-import useDataTable from './use-data-table';
-import { DataTableProps } from '@/types/data-table';
-import FooterActions from './footer-actions';
-import HeaderActions from './header-actions';
+} from "@/components/ui/card";
+import TableHeader from "./table-header";
+import { Table as TableComponent } from "@/components/ui/table";
+import useDataTable from "./use-data-table";
+import { DataTableProps } from "@/types/data-table";
+import FooterActions from "./footer-actions";
+import HeaderActions from "./header-actions";
 
 export default function Table<T>({
   data,
@@ -26,6 +26,7 @@ export default function Table<T>({
   isExportLoading,
   isLoadingFilterData,
   searchPlaceholder,
+  title,
 }: DataTableProps<T>) {
   const table = useDataTable({
     actionsData,
@@ -51,6 +52,7 @@ export default function Table<T>({
             searchPlaceholder,
             totalData,
             ListEmptyComponent,
+            title,
           }}
         />
       </CardHeader>
@@ -60,7 +62,7 @@ export default function Table<T>({
           <TableBody {...{ table }} />
         </TableComponent>
       </CardContent>
-      {actions?.includes?.('pagination') && (
+      {actions?.includes?.("pagination") && (
         <CardFooter className="px-4 py-3 rounded-b-lg border-b border-x border-border/50">
           <FooterActions {...{ table, totalData }} dataCount={data?.length} />
         </CardFooter>

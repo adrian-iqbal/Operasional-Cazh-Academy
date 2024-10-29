@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -8,8 +8,9 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -17,7 +18,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -26,18 +27,18 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Input } from '@/components/ui/input';
-import { partnerProductSchema } from '@/schemas';
+} from "@/components/ui/select";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Input } from "@/components/ui/input";
+import { partnerProductSchema } from "@/schemas";
 import {
   PartnerProductCategoryByIdType,
   PartnerStoreType,
-} from '@/types/partner';
-import useActions from './actions';
-import { useFormStatus } from 'react-dom';
+} from "@/types/partner";
+import useActions from "./actions";
+import { useFormStatus } from "react-dom";
 
 type PartnerProductModalProps = {
   partnerId: string;
@@ -48,7 +49,7 @@ type PartnerProductModalProps = {
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -64,10 +65,10 @@ const PartnerProductForm = ({
   const form = useForm<z.infer<typeof partnerProductSchema>>({
     resolver: zodResolver(partnerProductSchema),
     defaultValues: {
-      category: '',
-      name: '',
-      store: '',
-      image: '',
+      category: "",
+      name: "",
+      store: "",
+      image: "",
     },
   });
 

@@ -1,6 +1,7 @@
 "use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -40,7 +41,6 @@ import { UserType } from "@/types/auth";
 import { PartnerDataType, PartnerStoreType } from "@/types/partner";
 import { useCurrentParams } from "@/hooks";
 import { useFormStatus } from "react-dom";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import useActions from "./actions";
 
@@ -53,8 +53,20 @@ interface EditUserModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("selectedUser");
+        currentParams.delete("allowedPartner");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {

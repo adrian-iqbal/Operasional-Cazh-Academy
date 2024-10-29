@@ -1,6 +1,7 @@
 "use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -9,7 +10,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { BankType } from "@/types/partner";
-import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -42,8 +42,19 @@ interface PartnerBankingAccountModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddBankingAccount");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {

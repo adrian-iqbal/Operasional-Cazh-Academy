@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import { cn } from '@/lib/utils';
-import { Eye, EyeOff } from 'lucide-react';
+import { cn } from "@/lib/utils";
+import { Eye, EyeOff } from "lucide-react";
 
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {}
@@ -19,17 +19,17 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="relative w-full">
         <input
-          type={showPassword ? 'text' : type}
+          type={showPassword ? "text" : type}
           className={cn(
-            'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/75 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50',
-            type === 'password' && 'pr-12',
-            className,
+            "flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/75 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+            type === "password" && "pr-12",
+            className
           )}
           ref={ref}
           {...props}
         />
 
-        {type === 'password' && (
+        {type === "password" && (
           <button
             type="button"
             onClick={togglePasswordVisibility}
@@ -40,8 +40,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  },
+  }
 );
-Input.displayName = 'Input';
+Input.displayName = "Input";
 
 export { Input };

@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -34,7 +35,7 @@ interface DetailVendorModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -60,7 +61,7 @@ const DetailVendorForm = ({ vendor, partnerId }: DetailVendorModalProps) => {
       <form
         className="space-y-4"
         action={() =>
-          editPartnerVendorAction(settings, partnerId, vendor._id as string)
+          editPartnerVendorAction(settings, partnerId, vendor.id as string)
         }
       >
         <FormField

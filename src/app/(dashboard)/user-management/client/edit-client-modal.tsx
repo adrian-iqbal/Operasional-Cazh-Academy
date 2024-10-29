@@ -1,6 +1,7 @@
 import { ClientType } from "@/types/client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -29,7 +30,7 @@ import useActions from "./actions";
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {

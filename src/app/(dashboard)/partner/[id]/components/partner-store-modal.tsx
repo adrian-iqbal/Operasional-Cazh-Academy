@@ -5,13 +5,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { addPartnerStoreSchema } from '@/schemas';
+} from "@/components/ui/form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { addPartnerStoreSchema } from "@/schemas";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -19,12 +20,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
-import { Label } from '@/components/ui/label';
-import { useFormStatus } from 'react-dom';
+} from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { useFormStatus } from "react-dom";
 import {
   Select,
   SelectContent,
@@ -33,12 +34,12 @@ import {
   SelectTrigger,
   SelectValue,
   SelectGroup,
-} from '@/components/ui/select';
-import { PartnerCategoryStoreType, PartnerStoreType } from '@/types/partner';
-import useActions from './actions';
-import { useCurrentParams } from '@/hooks';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+} from "@/components/ui/select";
+import { PartnerCategoryStoreType, PartnerStoreType } from "@/types/partner";
+import useActions from "./actions";
+import { useCurrentParams } from "@/hooks";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 interface PartnerStoreModalProps {
   partnerId: string;
@@ -54,11 +55,20 @@ interface PartnerStoreFormProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
   return (
-    <Button type="submit" disabled={pending}>
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        if (currentParams.has("selectedStore")) {
+          currentParams.delete("selectedStore");
+        }
+        replace;
+      }}
+    >
       Save
-    </Button>
+    </AlertDialogAction>
   );
 };
 
@@ -67,11 +77,11 @@ const CancelButton = () => {
   const router = useRouter();
 
   const handleClose = () => {
-    if (currentParams.has('selectedStore')) {
-      currentParams.delete('selectedStore');
+    if (currentParams.has("selectedStore")) {
+      currentParams.delete("selectedStore");
     }
-    if (currentParams.has('isAddStore')) {
-      currentParams.delete('isAddStore');
+    if (currentParams.has("isAddStore")) {
+      currentParams.delete("isAddStore");
     }
     replace();
     router.refresh();
@@ -87,32 +97,32 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
 }) => {
   const { addPartnerStoreAction, editPartnerStoreAction } = useActions();
   const [footerPrinters, setFooterPrinters] = useState<string[]>(
-    detailStore?.footerPrinter ?? [''],
+    detailStore?.footerPrinter ?? [""]
   );
 
   useEffect(() => {
-    setFooterPrinters(detailStore?.footerPrinter ?? ['']);
+    setFooterPrinters(detailStore?.footerPrinter ?? [""]);
   }, [detailStore]);
 
   const form = useForm<z.infer<typeof addPartnerStoreSchema>>({
     resolver: zodResolver(addPartnerStoreSchema),
     defaultValues: {
-      name: detailStore?.name ?? '',
-      address: detailStore?.address ?? '',
-      phone: detailStore?.phone ?? '',
-      pic: detailStore?.pic ?? '',
-      picPhone: detailStore?.picPhone ?? '',
-      category: detailStore?.category ?? '',
+      name: detailStore?.name ?? "",
+      address: detailStore?.address ?? "",
+      phone: detailStore?.phone ?? "",
+      pic: detailStore?.pic ?? "",
+      picPhone: detailStore?.picPhone ?? "",
+      category: detailStore?.category ?? "",
       isRetailStore: detailStore?.isRetailStore ?? false,
       enablePpob: detailStore?.enablePpob ?? false,
-      roundType: detailStore?.roundType ?? '',
+      roundType: detailStore?.roundType ?? "",
       round: Number(detailStore?.round) ?? 0,
       enableTaxStore: detailStore?.enableTaxStore ?? false,
       enableDailyLimit: detailStore?.enableDailyLimit ?? false,
-      taxStoreName: detailStore?.taxStoreName ?? '',
+      taxStoreName: detailStore?.taxStoreName ?? "",
       taxStorePercent: Number(detailStore?.taxStorePercent) ?? 0,
-      footerPrinter: footerPrinters.join(','),
-      status: detailStore?.status ?? 'active',
+      footerPrinter: footerPrinters.join(","),
+      status: detailStore?.status ?? "active",
     },
   });
 
@@ -399,7 +409,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                     />
 
                     <Button
-                      variant={'destructive'}
+                      variant={"destructive"}
                       type="button"
                       onClick={() => {
                         const newFooterPrinters = [...footerPrinters];
@@ -425,7 +435,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                         placeholder="Footer Printer"
                         name="footerPrinter"
                         onChange={field.onChange}
-                        value={footerPrinters.join(',')}
+                        value={footerPrinters.join(",")}
                       />
                     </FormControl>
                     <FormMessage />
@@ -436,7 +446,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
               <Button
                 type="button"
                 onClick={() => {
-                  setFooterPrinters([...footerPrinters, '']);
+                  setFooterPrinters([...footerPrinters, ""]);
                 }}
               >
                 Add Footer Printer

@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { DataTable } from '@/components/templates';
+import { DataTable } from "@/components/templates";
 
-import columns from './columns';
-import { EmptyState } from '@/components/templates';
-import { PartnerProductByIdType } from '@/types/partner';
+import columns from "./columns";
+import { EmptyState } from "@/components/templates";
+import { PartnerProductByIdType } from "@/types/partner";
 
 const ListEmptyComponent = () => {
   return (
     <EmptyState
       {...{
         title: "This partner doesn't have any product data",
-        description: 'Please add product first',
+        description: "Please add product first",
       }}
     />
   );
@@ -22,7 +22,8 @@ const PartnerProductTable = ({ data }: { data: PartnerProductByIdType[] }) => {
 
   return (
     <DataTable
-      actions={['export', 'pagination']}
+      actions={["export", "pagination"]}
+      title="Product List"
       {...{ data, columns, ListEmptyComponent }}
     />
   );

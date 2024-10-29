@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -7,11 +8,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { PaymentChannelType } from '@/types/payment-setting';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import Link from 'next/link';
+} from "@/components/ui/alert-dialog";
+import { PaymentChannelType } from "@/types/payment-setting";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Link from "next/link";
 import {
   Select,
   SelectContent,
@@ -19,7 +20,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
   Form,
   FormControl,
@@ -27,18 +28,18 @@ import {
   FormField,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { useFormStatus } from 'react-dom';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { paymentChannelSchema } from '@/schemas';
-import { useForm } from 'react-hook-form';
-import useActions from './action';
+} from "@/components/ui/form";
+import { useFormStatus } from "react-dom";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { paymentChannelSchema } from "@/schemas";
+import { useForm } from "react-hook-form";
+import useActions from "./action";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -54,7 +55,7 @@ const EditPaymentChannelModal = ({
   const form = useForm<z.infer<typeof paymentChannelSchema>>({
     resolver: zodResolver(paymentChannelSchema),
     defaultValues: {
-      instructionLink: payment.instructionLink ?? '',
+      instructionLink: payment.instructionLink ?? "",
       feeModel: payment.feeModel,
       vendor: payment.vendor,
       status: payment.status,
@@ -93,13 +94,13 @@ const EditPaymentChannelModal = ({
                     {payment.instructionLink ? (
                       <Link
                         href={payment.instructionLink}
-                        target={'__blank'}
+                        target={"__blank"}
                         className="text-text-link"
                       >
                         Instruction Link
                       </Link>
                     ) : (
-                      'Instruction Link'
+                      "Instruction Link"
                     )}
                   </FormLabel>
                   <FormControl>
@@ -191,7 +192,7 @@ const EditPaymentChannelModal = ({
 
                       <SelectContent>
                         <SelectGroup title="Status">
-                          {['active', 'inactive'].map((status) => (
+                          {["active", "inactive"].map((status) => (
                             <SelectItem key={status} value={status}>
                               {status}
                             </SelectItem>

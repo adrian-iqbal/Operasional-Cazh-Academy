@@ -1,13 +1,13 @@
 // tabs.tsx
-'use client';
+"use client";
 
-import * as React from 'react';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
-import { ChevronDown } from 'lucide-react';
-import { ScrollArea, ScrollBar } from './scroll-area';
+import * as React from "react";
+import * as TabsPrimitive from "@radix-ui/react-tabs";
+import { ChevronDown } from "lucide-react";
+import { ScrollArea, ScrollBar } from "./scroll-area";
 
-import { cn } from '@/lib/utils';
-import Link from 'next/link';
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const Tabs = TabsPrimitive.Root;
 
@@ -19,8 +19,8 @@ const TabsList = React.forwardRef<
     <TabsPrimitive.List
       ref={ref}
       className={cn(
-        'inline-flex h-9 items-center justify-center rounded-lg p-1 text-muted-foreground',
-        className,
+        "inline-flex h-10 items-center justify-center rounded-lg p-1 text-muted-foreground",
+        className
       )}
       {...props}
     />
@@ -57,8 +57,8 @@ const TabsTrigger = React.forwardRef<
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center whitespace-nowrap px-3 py-1 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-primary hover:text-primary data-[state=active]:shadow group border-b-2 border-transparent data-[state=active]:border-primary relative',
-        className,
+        "inline-flex items-center justify-center whitespace-nowrap px-3 py-2 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-primary hover:text-primary group border-b-2 border-transparent data-[state=active]:border-primary relative",
+        className
       )}
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
@@ -94,8 +94,8 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-      className,
+      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      className
     )}
     {...props}
   />

@@ -1,29 +1,29 @@
-import Image from 'next/image';
+import Image from "next/image";
 // import { cityList, provinceList } from '@/services/data-service';
-import { getPartnerById } from '@/services/partner-service';
-import { Badge } from '@/components/ui/badge';
+import { getPartnerById } from "@/services/partner-service";
+import { Badge } from "@/components/ui/badge";
 import {
   TooltipProvider,
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { PartnerByIdResponseType } from '@/types/partner';
+} from "@/components/ui/tooltip";
+import { PartnerByIdResponseType } from "@/types/partner";
 // import PartnerModal from '../../_modal/partner-modal';
-import { Params } from '../../page';
-import ButtonExtendPackage from './button-extend-package';
-import ButtonImplementPackage from './button-implement-package';
+import { Params } from "../../page";
+import ButtonExtendPackage from "./button-extend-package";
+import ButtonImplementPackage from "./button-implement-package";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { DotsThreeVertical } from '@phosphor-icons/react/dist/ssr';
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { DotsThreeVertical } from "@phosphor-icons/react/dist/ssr";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,8 +32,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import Link from 'next/link';
+} from "@/components/ui/dropdown-menu";
+import Link from "next/link";
 
 export function DropdownAction({ action }: { action: React.ReactNode[] }) {
   return (
@@ -62,84 +62,84 @@ export default async function PartnerDetailInfo({
   id,
 }: Params & { id: string }) {
   const infoData: PartnerByIdResponseType | undefined = await getPartnerById(
-    id,
+    id
   );
   const info = infoData?.data;
   const datas = [
     {
-      key: 'client',
-      label: 'Client',
+      key: "client",
+      label: "Client",
       value: info?.client?.name,
     },
     {
-      key: 'name',
-      label: 'Name',
+      key: "name",
+      label: "Name",
       value: info?.name,
     },
     {
-      key: 'company',
-      label: 'Company',
+      key: "company",
+      label: "Company",
       value: info?.company,
     },
     {
-      key: 'address',
-      label: 'Address',
+      key: "address",
+      label: "Address",
       value: info?.address,
     },
     {
-      key: 'province',
-      label: 'Province',
+      key: "province",
+      label: "Province",
       value: info?.province,
     },
     {
-      key: 'city',
-      label: 'City',
+      key: "city",
+      label: "City",
       value: info?.city,
     },
     {
-      key: 'phone',
-      label: 'Phone',
+      key: "phone",
+      label: "Phone",
       value: info?.phone,
     },
     {
-      key: 'email',
-      label: 'Email',
+      key: "email",
+      label: "Email",
       value: info?.email,
     },
     {
-      key: 'pic',
-      label: 'PIC',
+      key: "pic",
+      label: "PIC",
       value: info?.pic,
     },
     {
-      key: 'picPhone',
-      label: 'PIC Phone',
+      key: "picPhone",
+      label: "PIC Phone",
       value: info?.picPhone,
     },
     {
-      key: 'status',
-      label: 'Status',
+      key: "status",
+      label: "Status",
       value: (
-        <Badge variant={info?.status === 'active' ? 'success' : 'failed'}>
+        <Badge variant={info?.status === "active" ? "success" : "failed"}>
           {info?.status}
         </Badge>
       ),
     },
     {
-      key: 'package',
-      label: 'Package',
+      key: "package",
+      label: "Package",
       value: (
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger>
               <div className="flex flex-row items-center">
-                <p>{info?.packageData?.name + ' ⓘ'}</p>
+                <p>{info?.packageData?.name + " ⓘ"}</p>
               </div>
             </TooltipTrigger>
             <TooltipContent>
               <p>{`Price: ${
                 info?.packageData?.price == 0
-                  ? 'Free'
+                  ? "Free"
                   : info?.packageData?.price
               }`}</p>
             </TooltipContent>
@@ -148,28 +148,28 @@ export default async function PartnerDetailInfo({
       ),
     },
     {
-      key: 'expiredPackage',
-      label: 'Expired Package',
+      key: "expiredPackage",
+      label: "Expired Package",
       value: (
         <p
           className={`${
-            info?.expiredDaysText?.includes('EXPIRED') ? 'text-text-danger' : ''
+            info?.expiredDaysText?.includes("EXPIRED") ? "text-text-danger" : ""
           }`}
         >
-          {info?.expiredDaysText?.includes('EXPIRED')
-            ? info?.expiredDaysText?.match(/.{1,1}/g)?.join(' ')
+          {info?.expiredDaysText?.includes("EXPIRED")
+            ? info?.expiredDaysText?.match(/.{1,1}/g)?.join(" ")
             : info?.expiredDaysText}
         </p>
       ),
     },
     {
-      key: 'referral',
-      label: 'Referral',
+      key: "referral",
+      label: "Referral",
       value: info?.referral,
     },
     {
-      key: 'imageHeaderPrinter',
-      label: 'Image Header Printer',
+      key: "imageHeaderPrinter",
+      label: "Image Header Printer",
       value: info?.imageHeaderPrinter ? (
         <Image
           src={info?.imageHeaderPrinter}
@@ -179,7 +179,7 @@ export default async function PartnerDetailInfo({
           layout="responsive"
         />
       ) : (
-        'not yet setup'
+        "not yet setup"
       ),
     },
   ];
@@ -212,7 +212,7 @@ export default async function PartnerDetailInfo({
                 }}
               />
             </CardHeader>
-            <Separator className="mb-1" />
+            <Separator className="mb-5" />
             <CardContent className="flex flex-col gap-3 justify-start">
               {datas.map((data) => (
                 <div key={data.key} className="flex flex-row w-full">

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -6,11 +6,11 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '../ui/command';
-import menu from '@/constants/menu';
-import { MenuItemProps } from '@/types/menu';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+} from "../ui/command";
+import menu from "@/constants/menu";
+import { MenuItemProps } from "@/types/menu";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export function CommandMenu() {
   const router = useRouter();
@@ -19,13 +19,14 @@ export function CommandMenu() {
   const menuList = useMemo(() => {
     const flatMenu = menu.reduce((acc: MenuItemProps[], item) => {
       if (item.subMenus) {
-        if (item.label === 'User Management') {
+        if (item.label === "User Management") {
           const flattenedSubMenus = item.subMenus.map((subMenu) => ({
             ...subMenu,
             label: `${subMenu.label} Management`,
           }));
           return [...acc, ...flattenedSubMenus];
         }
+
         const flattenedSubMenus = item.subMenus.map((subMenu) => ({
           ...subMenu,
           label: `${subMenu.label} ${item.label}`,
@@ -41,13 +42,13 @@ export function CommandMenu() {
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((open) => !open);
       }
     };
-    document.addEventListener('keydown', down);
-    return () => document.removeEventListener('keydown', down);
+    document.addEventListener("keydown", down);
+    return () => document.removeEventListener("keydown", down);
   }, []);
 
   const runCommand = React.useCallback((command: () => unknown) => {

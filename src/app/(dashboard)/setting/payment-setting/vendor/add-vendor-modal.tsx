@@ -1,6 +1,7 @@
 "use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -8,7 +9,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { vendorSchema } from "@/schemas/payment-setting-schema";
@@ -38,7 +38,18 @@ import { useCurrentParams } from "@/hooks";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
-  return <Button isLoading={pending}>Save</Button>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddVendor");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {

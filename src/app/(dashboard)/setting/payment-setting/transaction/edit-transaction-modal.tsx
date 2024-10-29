@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -42,7 +43,7 @@ interface EditTransactionModalProps {
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -84,7 +85,7 @@ const EditTransactionForm = ({
       value: "extend_package",
     },
     {
-      label: "Topup Cazh Poin",
+      label: "Topup Cazhpoin",
       value: "topup_cazhpoin",
     },
     {

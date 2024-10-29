@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenuContent,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { DropdownMenu } from '@radix-ui/react-dropdown-menu';
-import { FileDown, FileUp, ListFilter, Plus } from 'lucide-react';
-import { DataTableProps } from '@/types/data-table';
-import Search from '@/components/ui/search';
+} from "@/components/ui/dropdown-menu";
+import { DropdownMenu } from "@radix-ui/react-dropdown-menu";
+import { FileDown, FileUp, ListFilter, Plus } from "lucide-react";
+import { DataTableProps } from "@/types/data-table";
+import Search from "@/components/ui/search";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Label } from '@/components/ui/label';
-import { useMemo, useState } from 'react';
+} from "@/components/ui/select";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Label } from "@/components/ui/label";
+import { useMemo, useState } from "react";
 
 export default function HeaderActions<T>({
   addLabel,
@@ -31,6 +31,7 @@ export default function HeaderActions<T>({
   isLoadingFilterData = false,
   searchPlaceholder,
   data,
+  title,
 }: Partial<DataTableProps<T>>) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -39,7 +40,7 @@ export default function HeaderActions<T>({
 
   const currentParams = useMemo(
     () => new URLSearchParams(Array.from(searchParams.entries())),
-    [searchParams],
+    [searchParams]
   );
 
   if (actions?.length === 0) {
@@ -48,11 +49,12 @@ export default function HeaderActions<T>({
 
   return (
     <div className="flex items-center justify-between gap-x-4">
-      {actions?.includes('search') && (
+      {title && <h2 className="text-lg font-semibold">{title}</h2>}
+      {actions?.includes("search") && (
         <Search placeholder={searchPlaceholder} />
       )}
       <div className="ml-auto flex items-center gap-2">
-        {actions?.includes('filter') && (
+        {actions?.includes("filter") && (
           <DropdownMenu
             open={isDropdownOpen}
             onOpenChange={(v) => setIsDropdownOpen(v)}
@@ -85,7 +87,7 @@ export default function HeaderActions<T>({
                         onValueChange={(v) => currentParams.set(filter.key, v)}
                       >
                         <SelectTrigger className="mt-1 w-[180px]">
-                          <SelectValue placeholder={'Pilih ' + filter.label} />
+                          <SelectValue placeholder={"Pilih " + filter.label} />
                         </SelectTrigger>
                         <SelectContent>
                           {filter.data?.map((dataFilter) => (
@@ -119,8 +121,8 @@ export default function HeaderActions<T>({
                   className="w-full"
                   size="sm"
                   onClick={() => {
-                    currentParams.has('page') && currentParams.delete('page');
-                    router.push('?' + currentParams);
+                    currentParams.has("page") && currentParams.delete("page");
+                    router.push("?" + currentParams);
 
                     setIsDropdownOpen(false);
                   }}
@@ -131,7 +133,7 @@ export default function HeaderActions<T>({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
-        {actions?.includes('import') && (
+        {actions?.includes("import") && (
           <Button
             size="sm"
             variant="outline"
@@ -144,7 +146,7 @@ export default function HeaderActions<T>({
             </span>
           </Button>
         )}
-        {data && data?.length > 0 && actions?.includes('export') && (
+        {data && data?.length > 0 && actions?.includes("export") && (
           <Button
             isLoading={isExportLoading}
             size="sm"
@@ -158,7 +160,7 @@ export default function HeaderActions<T>({
             </span>
           </Button>
         )}
-        {actions?.includes('add') && (
+        {actions?.includes("add") && (
           <Button
             size="sm"
             className="h-10 gap-1.5"
@@ -166,7 +168,7 @@ export default function HeaderActions<T>({
           >
             <Plus className="h-3.5 w-3.5" />
             <span className="sr-only xl:not-sr-only xl:whitespace-nowrap">
-              {addLabel || 'Add'}
+              {addLabel || "Add"}
             </span>
           </Button>
         )}

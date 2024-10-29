@@ -1,6 +1,7 @@
-'use client';
+"use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -8,8 +9,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -17,20 +18,20 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { walletSchema } from '@/schemas';
-import { useForm } from 'react-hook-form';
-import { Input } from '@/components/ui/input';
-import { CardDataWalletsType } from '@/types/card';
-import useActions from './actions';
-import { useFormStatus } from 'react-dom';
+} from "@/components/ui/form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { walletSchema } from "@/schemas";
+import { useForm } from "react-hook-form";
+import { Input } from "@/components/ui/input";
+import { CardDataWalletsType } from "@/types/card";
+import useActions from "./actions";
+import { useFormStatus } from "react-dom";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -52,7 +53,7 @@ const EditMaximumBalanceWalletModal = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={'sm'}>Edit</Button>
+        <Button size={"sm"}>Edit</Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

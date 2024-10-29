@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/helpers";
 import { PaymentMethodType, TransactionType } from "@/types/payment-setting";
 import { ColumnDef } from "@tanstack/react-table";
@@ -63,18 +62,16 @@ export default function useColumns(paymentMethods: PaymentMethodType[]) {
       accessorKey: "instructionLink",
       cell: ({ row }) =>
         row.original.instructionLink ? (
-          <Link target="__blank" href={row.original.instructionLink}>
-            <Button>Instruction Link</Button>
+          <Link
+            target="__blank"
+            href={row.original.instructionLink}
+            className="text-text-link hover:underline"
+          >
+            {row.original.instructionLink}
           </Link>
         ) : (
-          <Button disabled variant={"outline"}>
-            N/A
-          </Button>
+          <p>N/A</p>
         ),
-    },
-    {
-      header: "Payment Link",
-      accessorKey: "paymentLink",
     },
     {
       header: "Action",

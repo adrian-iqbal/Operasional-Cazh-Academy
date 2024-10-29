@@ -121,7 +121,7 @@ const PartnerDetailContent = async ({
       {/* <SectionHeader title="Partners" withSearch={false} /> */}
 
       <PartnerHeaderProfile {...{ partner: partnerById.data }} />
-      <div className="bg-background rounded-xl shadow">
+      <div>
         <Tabs defaultValue="infoPartner">
           <TabsList>
             {tabs.map((tab) => (

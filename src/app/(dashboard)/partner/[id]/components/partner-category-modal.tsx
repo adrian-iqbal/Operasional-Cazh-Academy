@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -7,12 +8,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { addPartnerProductCategorySchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { addPartnerProductCategorySchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import {
   Form,
   FormControl,
@@ -20,7 +21,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -29,12 +30,12 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { useFormStatus } from 'react-dom';
-import { useCurrentParams } from '@/hooks';
-import { PartnerProductCategoryByIdType } from '@/types/partner';
-import useActions from './actions';
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { useFormStatus } from "react-dom";
+import { useCurrentParams } from "@/hooks";
+import { PartnerProductCategoryByIdType } from "@/types/partner";
+import useActions from "./actions";
 
 type PartnerProductCategoryProps = {
   detailProductCategory?: PartnerProductCategoryByIdType;
@@ -46,16 +47,16 @@ const SubmitButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onSubmit = () => {
-    if (currentParams.has('selectedProductCategory')) {
-      currentParams.delete('selectedProductCategory');
+    if (currentParams.has("selectedProductCategory")) {
+      currentParams.delete("selectedProductCategory");
     }
     replace();
   };
 
   return (
-    <Button isLoading={pending} onClick={onSubmit}>
+    <AlertDialogAction isLoading={pending} onClick={onSubmit}>
       Save
-    </Button>
+    </AlertDialogAction>
   );
 };
 
@@ -63,8 +64,8 @@ const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onCancel = () => {
-    if (currentParams.has('selectedProductCategory')) {
-      currentParams.delete('selectedProductCategory');
+    if (currentParams.has("selectedProductCategory")) {
+      currentParams.delete("selectedProductCategory");
     }
 
     replace();
@@ -81,8 +82,8 @@ const PartnerProductCategoryForm = ({
   const form = useForm<z.infer<typeof addPartnerProductCategorySchema>>({
     resolver: zodResolver(addPartnerProductCategorySchema),
     defaultValues: {
-      name: detailProductCategory?.name ?? '',
-      status: detailProductCategory?.status ?? 'active',
+      name: detailProductCategory?.name ?? "",
+      status: detailProductCategory?.status ?? "active",
     },
   });
 
@@ -94,7 +95,7 @@ const PartnerProductCategoryForm = ({
             editPartnerProductCategoryAction(
               partnerId,
               detailProductCategory.id,
-              formData,
+              formData
             );
           } else {
             addPartnerProductCategoryAction(formData, partnerId);
@@ -183,7 +184,7 @@ const DetailPartnerCategoryModal = ({
 }: PartnerProductCategoryProps) => {
   const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog open={currentParams.has('selectedProductCategory')}>
+    <AlertDialog open={currentParams.has("selectedProductCategory")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Detail Product Category</AlertDialogTitle>

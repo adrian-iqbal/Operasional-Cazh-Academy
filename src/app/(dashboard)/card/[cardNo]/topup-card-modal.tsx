@@ -1,6 +1,7 @@
-'use client';
+"use client";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -8,8 +9,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -17,7 +18,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -25,20 +26,20 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { topupSchema } from '@/schemas';
-import { CardType } from '@/types/card';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { useFormStatus } from 'react-dom';
-import useActions from './actions';
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { topupSchema } from "@/schemas";
+import { CardType } from "@/types/card";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { useFormStatus } from "react-dom";
+import useActions from "./actions";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
 };
 
 const CancelButton = () => {
@@ -50,14 +51,14 @@ const TopupCardModal = ({ card }: { card: CardType }) => {
   const form = useForm<z.infer<typeof topupSchema>>({
     resolver: zodResolver(topupSchema),
     defaultValues: {
-      walletTopup: '',
-      amountTopup: '',
+      walletTopup: "",
+      amountTopup: "",
     },
   });
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant={'outline'}>Topup</Button>
+        <Button variant={"outline"}>Topup</Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>
@@ -73,7 +74,7 @@ const TopupCardModal = ({ card }: { card: CardType }) => {
               <FormControl>
                 <Input
                   placeholder="Source of funds"
-                  value={'Cazhbox Rp250.000.000'}
+                  value={"Cazhbox Rp250.000.000"}
                   disabled
                 />
               </FormControl>

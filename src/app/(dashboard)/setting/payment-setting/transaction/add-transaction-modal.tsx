@@ -7,8 +7,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  AlertDialogAction,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { PaymentMethodType } from "@/types/payment-setting";
 import {
   Form,
@@ -41,8 +41,19 @@ interface AddTransactionModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
+  const { currentParams, replace } = useCurrentParams();
 
-  return <Button isLoading={pending}>Save</Button>;
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddTransaction");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
@@ -86,7 +97,7 @@ const AddTransactionForm = ({ paymentMethods }: AddTransactionModalProps) => {
       value: "extend_package",
     },
     {
-      label: "Topup Cazh Poin",
+      label: "Topup Cazhpoin",
       value: "topup_cazhpoin",
     },
     {

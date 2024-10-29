@@ -1,5 +1,6 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -22,10 +23,15 @@ const SubmitButton: React.FC<{ onClick: () => Promise<void> }> = ({
   onClick,
 }) => {
   const { pending } = useFormStatus();
+
   return (
-    <Button onClick={onClick} variant={"destructive"} isLoading={pending}>
+    <AlertDialogAction
+      isLoading={pending}
+      variant="destructive"
+      onClick={onClick}
+    >
       Delete
-    </Button>
+    </AlertDialogAction>
   );
 };
 
