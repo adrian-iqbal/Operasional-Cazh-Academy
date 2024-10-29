@@ -9,7 +9,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
 import { useFormStatus } from 'react-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -53,7 +52,7 @@ const SubmitButton = () => {
     <AlertDialogAction
       isLoading={pending}
       onClick={() => {
-        currentParams.delete("isAddSales");
+        currentParams.delete('isAddSales');
         replace();
       }}
     >
