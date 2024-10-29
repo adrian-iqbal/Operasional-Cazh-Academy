@@ -7,24 +7,23 @@ export default function useActions() {
   const { replace } = useRouter();
 
   const loginAction = async (formData: FormData) => {
-    try {
-      const response = await userLogin({
-        email: formData.get('email') as string,
-        password: formData.get('password') as string,
-      });
+    const response = await userLogin({
+      email: formData.get('email') as string,
+      password: formData.get('password') as string,
+    });
 
-      if (response.status) {
-        logIn(response.data.user);
-        replace('/');
-        toast({
-          title: 'Success!',
-          description: response.message,
-        });
-      }
-    } catch (error: unknown) {
+    if (response?.user) {
+      logIn(response.user);
+      replace('/');
+      toast({
+        title: 'Success!',
+        description: "You're now logged in",
+      });
+    }
+    if (response?.code === 401 && response?.message) {
       toast({
         title: 'An error occured!',
-        description: (error as Error)?.message,
+        description: response?.message,
         variant: 'destructive',
       });
     }

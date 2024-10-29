@@ -8,7 +8,7 @@ import {
   FormItem,
   FormMessage,
 } from '@/components/ui/form';
-import { useForm } from 'react-hook-form';
+import { useForm, UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
@@ -16,11 +16,20 @@ import { loginSchema } from '@/schemas';
 import { useFormStatus } from 'react-dom';
 import useActions from './actions';
 
-const SubmitButton = () => {
+const SubmitButton = ({
+  form,
+}: {
+  form: UseFormReturn<z.infer<typeof loginSchema>>;
+}) => {
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" className="w-full mt-4" isLoading={pending}>
+    <Button
+      type="submit"
+      className="w-full mt-4"
+      isLoading={pending}
+      disabled={!form.formState.isValid || pending}
+    >
       Login
     </Button>
   );
@@ -34,6 +43,7 @@ function LoginForm() {
       email: '',
       password: '',
     },
+    mode: 'all',
   });
 
   return (
@@ -65,7 +75,7 @@ function LoginForm() {
             </FormItem>
           )}
         />
-        <SubmitButton />
+        <SubmitButton {...{ form }} />
       </form>
     </Form>
   );

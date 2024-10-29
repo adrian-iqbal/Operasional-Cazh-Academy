@@ -64,10 +64,6 @@ const fetchFn = () => {
       redirect('/logout');
     }
 
-    if (!response.ok) {
-      throw data?.message || 'An error occurred.';
-    }
-
     return data as T & { status: boolean; message: string };
   };
 

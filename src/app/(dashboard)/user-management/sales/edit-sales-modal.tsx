@@ -1,5 +1,5 @@
-"use client";
-import { UserType } from "@/types/auth";
+'use client';
+import { UserType } from '@/types/auth';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,13 +10,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
-import { useFormStatus } from "react-dom";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { salesSchema } from "@/schemas/sales-schema";
-import { zodResolver } from "@hookform/resolvers/zod";
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { useFormStatus } from 'react-dom';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { salesSchema } from '@/schemas/sales-schema';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Form,
   FormControl,
@@ -24,8 +24,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -33,7 +33,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 import {
   MultiSelector,
   MultiSelectorContent,
@@ -41,10 +41,10 @@ import {
   MultiSelectorItem,
   MultiSelectorList,
   MultiSelectorTrigger,
-} from "@/components/ui/extension/multi-select";
-import { useEffect, useState } from "react";
-import { userDetail } from "@/services";
-import useActions from "./actions";
+} from '@/components/ui/extension/multi-select';
+import { useEffect, useState } from 'react';
+import { userDetail } from '@/services';
+import useActions from './actions';
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -194,7 +194,7 @@ const EditSalesForm = ({
   );
 };
 
-const EditSalesModal = async ({
+const EditSalesModal = ({
   sales,
   permissions,
 }: {
@@ -206,7 +206,7 @@ const EditSalesModal = async ({
     <AlertDialog>
       <AlertDialogTrigger>
         <Button
-          size={"sm"}
+          size={'sm'}
           onClick={async () => {
             const response = await userDetail(sales.id);
             setSalesDetail(response.data);

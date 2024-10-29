@@ -34,7 +34,7 @@ export default function FooterActions<T>({
       dataCount && dataCount > 0
         ? Number(page) * Number(perPage) - (Number(perPage) - 1)
         : 0,
-    [page, perPage],
+    [dataCount, page, perPage],
   );
 
   const numberShowEnd = useMemo(

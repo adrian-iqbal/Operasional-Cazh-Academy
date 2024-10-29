@@ -1,7 +1,7 @@
-"use client";
-import { PartnerDataType } from "@/types/partner";
-import CardTable from "./data-table";
-import { CardDataType } from "@/types/card";
+'use client';
+import { PartnerDataType } from '@/types/partner';
+import CardTable from './data-table';
+import { CardDataType } from '@/types/card';
 
 interface CardPageProps {
   data: CardDataType;
@@ -14,7 +14,7 @@ interface CardPageProps {
   endDate: string;
 }
 
-const CardPage = async ({
+const CardPage = ({
   data,
   partnerList,
   status,

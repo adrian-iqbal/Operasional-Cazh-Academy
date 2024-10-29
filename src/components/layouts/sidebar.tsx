@@ -10,7 +10,7 @@ export default function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed left-0 z-20 hidden h-screen border-r border-r-border/25 bg-nav-surface tablet:block transition-all duration-300 group',
+        'fixed left-0 z-20 hidden h-screen border-r border-r-border/25 bg-nav-surface laptop:block transition-all duration-300 group',
         collapsed ? 'w-20' : 'w-64',
       )}
     >

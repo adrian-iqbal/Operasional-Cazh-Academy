@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -8,12 +8,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { useFormStatus } from "react-dom";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { salesSchema } from "@/schemas/sales-schema";
-import { zodResolver } from "@hookform/resolvers/zod";
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import { useFormStatus } from 'react-dom';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { salesSchema } from '@/schemas/sales-schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import {
   Form,
   FormControl,
@@ -21,8 +23,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -30,7 +32,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 import {
   MultiSelector,
   MultiSelectorContent,
@@ -38,10 +40,10 @@ import {
   MultiSelectorItem,
   MultiSelectorList,
   MultiSelectorTrigger,
-} from "@/components/ui/extension/multi-select";
-import { useState } from "react";
-import useActions from "./actions";
-import { useCurrentParams } from "@/hooks";
+} from '@/components/ui/extension/multi-select';
+import { useState } from 'react';
+import useActions from './actions';
+import { useCurrentParams } from '@/hooks';
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -65,7 +67,7 @@ const CancelButton = () => {
   return (
     <AlertDialogCancel
       onClick={() => {
-        currentParams.delete("isAddSales");
+        currentParams.delete('isAddSales');
         replace();
       }}
     >
@@ -81,10 +83,10 @@ const AddSalesForm = ({ permissions }: { permissions: string[] }) => {
   const form = useForm<z.infer<typeof salesSchema>>({
     resolver: zodResolver(salesSchema),
     defaultValues: {
-      name: "",
-      email: "",
-      phoneNumber: "",
-      status: "active",
+      name: '',
+      email: '',
+      phoneNumber: '',
+      status: 'active',
       permissions: [],
     },
   });
@@ -206,10 +208,10 @@ const AddSalesForm = ({ permissions }: { permissions: string[] }) => {
   );
 };
 
-const AddSalesModal = async ({ permissions }: { permissions: string[] }) => {
+const AddSalesModal = ({ permissions }: { permissions: string[] }) => {
   const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog open={currentParams.has("isAddSales")}>
+    <AlertDialog open={currentParams.has('isAddSales')}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Sales</AlertDialogTitle>
