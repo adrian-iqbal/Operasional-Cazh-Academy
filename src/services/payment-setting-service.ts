@@ -1,6 +1,7 @@
 "use server";
 import fetchServer from "@/lib/helpers/server/fetch-server";
 import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
+import { fetchFn } from "@/lib";
 
 export const paymentSettingList = async (data: Record<string, unknown>) => {
   try {
@@ -255,6 +256,50 @@ export const partnerTransactionUpdate = async (
   try {
     const response = await fetchServer().post({
       url: `v1/partner/${partnerId}/payment-setting/${settingId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerListVendorList = async () => {
+  try {
+    const response = await fetchFn().get({
+      url: `v1/payment-setting/partner-vendors`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerListVendorUpdate = async (
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/payment-setting/partner-vendors/${vendorId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerListVendorDelete = async (
+  vendorId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().delete({
+      url: `v1/payment-setting/partner-vendors/${vendorId}`,
       body: data,
     });
 

@@ -56,6 +56,21 @@ const menu: MenuItemProps[] = [
         ],
       },
       {
+        label: "Partner Setting",
+        href: "/setting/partner-setting",
+        Icon: UserCircleGear,
+        menus: [
+          {
+            label: "Vendor",
+            href: "/setting/partner-setting/vendor",
+          },
+          {
+            label: "Transaction",
+            href: "/setting/partner-setting/transaction",
+          },
+        ],
+      },
+      {
         label: "Services",
         href: "/setting/services",
         Icon: BellRinging,
