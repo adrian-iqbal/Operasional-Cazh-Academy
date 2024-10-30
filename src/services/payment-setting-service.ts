@@ -308,3 +308,52 @@ export const partnerListVendorDelete = async (
     throw handleErrorResponse({ error: error as Error });
   }
 };
+
+export const partnerListTransactionList = async (
+  perPage: number = 10,
+  page: number = 10,
+  keyword: string = "",
+  type: string = ""
+) => {
+  try {
+    const response = await fetchFn().get({
+      url: `v1/payment-setting/partner-transactions?keyword=${keyword}&page=${page}&perPage=${perPage}&type=${type}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerListTransactionUpdate = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/payment-setting/partner-transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerListTransactionDelete = async (
+  transactionId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().delete({
+      url: `v1/payment-setting/partner-transactions/${transactionId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
