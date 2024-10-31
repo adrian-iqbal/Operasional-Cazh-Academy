@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { usePathname } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion';
-import { MenuItemProps } from '@/types/menu';
+} from "@/components/ui/accordion";
+import { MenuItemProps } from "@/types/menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useSidebar } from '@/hooks';
-import Menu from './menu';
+} from "@/components/ui/dropdown-menu";
+import { useSidebar } from "@/hooks";
+import Menu from "./menu";
 
 export default function MenuItem({
   Icon,
@@ -30,19 +30,29 @@ export default function MenuItem({
   const pathname = usePathname();
   const { collapsed } = useSidebar();
 
+  const isActiveRoute = (menuPath: string) => {
+    if (pathname === menuPath) return true;
+
+    if (menuPath !== "/" && pathname.startsWith(`${menuPath}/`)) {
+      const remainingPath = pathname.slice(menuPath.length + 1);
+      const nextSegment = remainingPath.split("/")[0];
+      return subMenus?.some((sub) => sub.href.includes(nextSegment)) ?? false;
+    }
+
+    return false;
+  };
+
   if ((subMenus && !collapsed) || (subMenus && isNavbar)) {
     return (
       <Accordion type="single" collapsible>
         <AccordionItem value={href} key={href}>
           <AccordionTrigger
             className={cn(
-              'flex items-center px-3 py-2 text-sm transition-all',
+              "flex items-center px-3 py-2 text-sm transition-all",
               isNavbar
-                ? 'gap-4 rounded-xl hover:text-foreground'
-                : 'gap-3 rounded-md hover:text-primary',
-              pathname.includes(href)
-                ? 'text-primary'
-                : 'text-muted-foreground',
+                ? "gap-4 rounded-xl hover:text-foreground"
+                : "gap-3 rounded-md hover:text-primary",
+              isActiveRoute(href) ? "text-primary" : "text-muted-foreground"
             )}
             title={label}
           >
@@ -67,7 +77,7 @@ export default function MenuItem({
         <DropdownMenuTrigger className="focus:outline-none">
           <Menu
             {...{ href, Icon, label, isNavbar, collapsed }}
-            active={pathname.includes(href)}
+            active={isActiveRoute(href)}
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-64" side="right" sideOffset={8}>
@@ -81,5 +91,10 @@ export default function MenuItem({
     );
   }
 
-  return <Menu {...{ href, Icon, label, isNavbar, collapsed }} />;
+  return (
+    <Menu
+      {...{ href, Icon, label, isNavbar, collapsed }}
+      active={isActiveRoute(href)}
+    />
+  );
 }

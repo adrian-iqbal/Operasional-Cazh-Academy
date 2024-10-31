@@ -2,7 +2,6 @@
 import { OrderResponseType, OrderType } from "@/types/order";
 import { DataTable, EmptyState } from "@/components/templates";
 import useColumns from "./columns";
-import { useRouter } from "next/navigation";
 import { orderTypes } from "@/constants/order";
 import useActions from "./actions";
 
@@ -27,7 +26,6 @@ interface OrderTableProps {
 
 const OrderTable = ({ data, keyword, payload }: OrderTableProps) => {
   const { columns } = useColumns();
-  const router = useRouter();
   const { exportAction } = useActions();
 
   const orderData = data?.data;
@@ -45,9 +43,8 @@ const OrderTable = ({ data, keyword, payload }: OrderTableProps) => {
         },
       ]}
       data={orderData}
-      actions={["export", "search", "pagination", "detail", "filter"]}
+      actions={["export", "search", "pagination", "filter"]}
       actionsData={{
-        detail: (id) => router.push("/order/" + id),
         export: () =>
           exportAction(keyword, {
             orderType: payload.orderType,

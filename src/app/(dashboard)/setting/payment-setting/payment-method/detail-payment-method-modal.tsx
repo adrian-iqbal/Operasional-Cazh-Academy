@@ -44,6 +44,7 @@ import {
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
 import { paymentMethodTypes } from "@/constants/payment-method-types";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 interface DetailPaymentMethodModalProps {
   paymentMethod: PaymentMethodType;
@@ -234,7 +235,9 @@ const DetailPaymentMethodModal = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={"sm"}>Detail</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

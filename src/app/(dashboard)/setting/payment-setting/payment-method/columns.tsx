@@ -27,10 +27,7 @@ export default function useColumns(vendors: VendorType[]) {
       header: "type",
       accessorKey: "type",
       cell: ({ row }) => (
-        <Badge
-          variant={"outline"}
-          className="bg-primary/20 text-white border-primary"
-        >
+        <Badge variant={"outline"} className="bg-primary/20 border-primary">
           {row.original.type}
         </Badge>
       ),

@@ -19,7 +19,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -38,7 +37,6 @@ import {
 import { PartnerCategoryStoreType, PartnerStoreType } from "@/types/partner";
 import useActions from "./actions";
 import { useCurrentParams } from "@/hooks";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface PartnerStoreModalProps {
@@ -61,10 +59,9 @@ const SubmitButton = () => {
     <AlertDialogAction
       isLoading={pending}
       onClick={() => {
-        if (currentParams.has("selectedStore")) {
-          currentParams.delete("selectedStore");
-        }
-        replace;
+        currentParams.delete("isAddStore");
+        currentParams.delete("selectedStore");
+        replace();
       }}
     >
       Save
@@ -74,7 +71,6 @@ const SubmitButton = () => {
 
 const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
-  const router = useRouter();
 
   const handleClose = () => {
     if (currentParams.has("selectedStore")) {
@@ -84,7 +80,6 @@ const CancelButton = () => {
       currentParams.delete("isAddStore");
     }
     replace();
-    router.refresh();
   };
 
   return <AlertDialogCancel onClick={handleClose}>Cancel</AlertDialogCancel>;
@@ -218,7 +213,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                   defaultValue={field.value}
                   name="category"
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full bg-background">
                     <SelectValue placeholder="Select a category store" />
                   </SelectTrigger>
                   <SelectContent>
@@ -465,7 +460,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                       defaultValue={field.value}
                       name="status"
                     >
-                      <SelectTrigger className="w-full">
+                      <SelectTrigger className="w-full bg-background">
                         <SelectValue placeholder="Select a status" />
                       </SelectTrigger>
                       <SelectContent>
@@ -497,11 +492,9 @@ const AddPartnerStoreModal = ({
   categoryStore,
   partnerId,
 }: PartnerStoreFormProps) => {
+  const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog>
-      <AlertDialogTrigger>
-        <Button>Add Store</Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={currentParams.has("isAddStore")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Store</AlertDialogTitle>

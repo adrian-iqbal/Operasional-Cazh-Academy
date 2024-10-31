@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 import {
   FileUploader,
   FileUploaderContent,
   FileUploaderItem,
   FileInput,
-} from '@/components/ui/extension/file-upload';
-import { Paperclip } from 'lucide-react';
-import { DropzoneOptions } from 'react-dropzone';
-import { toast } from '@/hooks';
+} from "@/components/ui/extension/file-upload";
+import { Paperclip } from "lucide-react";
+import { DropzoneOptions } from "react-dropzone";
+import { toast } from "@/hooks";
 
 const uploadFile = async (file: File, folder: string) => {
   try {
     const formData = new FormData();
-    formData.append('file', file);
-    formData.append('folder', folder);
+    formData.append("file", file);
+    formData.append("folder", folder);
 
     const response = await fetch(`/api/upload`, {
-      method: 'POST',
+      method: "POST",
       body: formData,
     });
 
@@ -28,7 +28,7 @@ const uploadFile = async (file: File, folder: string) => {
   } catch (error: unknown) {
     toast({
       description: (error as Error).message,
-      variant: 'destructive',
+      variant: "destructive",
     });
   }
 };
@@ -84,13 +84,13 @@ const FileUploadDropzone = ({
     setFiles(newFiles);
     if (newFiles) {
       const files = await Promise.all(
-        newFiles.map((file) => uploadFile(file, 'partner')),
+        newFiles.map((file) => uploadFile(file, "partner"))
       );
 
       onUploadedFile(files.map((file) => file.url));
 
       toast({
-        description: 'File uploaded successfully',
+        description: "File uploaded successfully",
       });
     }
   };
@@ -102,7 +102,7 @@ const FileUploadDropzone = ({
       dropzoneOptions={dropZoneConfig}
       className="relative bg-background rounded-lg p-2"
     >
-      <FileInput className="outline-dashed outline-1 outline-white">
+      <FileInput className="outline-dashed outline-1 dark:outline-white">
         <div className="flex items-center justify-center flex-col pt-3 pb-4 w-full ">
           <FileSvgDraw />
         </div>

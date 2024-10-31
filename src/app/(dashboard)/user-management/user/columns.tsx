@@ -2,8 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { formatDateSeparator } from "@/lib/helpers";
 import { ColumnDef } from "@tanstack/react-table";
 import { UserType } from "@/types/auth";
+import { useCurrentParams } from "@/hooks";
+import { Button } from "@/components/ui/button";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 export default function useColumns() {
+  const { currentParams, replace } = useCurrentParams();
   const columns: ColumnDef<UserType>[] = [
     {
       header: "Name",
@@ -33,6 +37,20 @@ export default function useColumns() {
       accessorKey: "lastAccess",
       accessorFn: ({ lastAccess }) =>
         formatDateSeparator({ param: new Date(lastAccess) }) ?? "-",
+    },
+    {
+      header: "Action",
+      cell: ({ row }) => (
+        <Button
+          size={"sm"}
+          onClick={() => {
+            currentParams.set("selectedUser", row.original.id);
+            replace();
+          }}
+        >
+          <Pencil />
+        </Button>
+      ),
     },
   ];
   return { columns };

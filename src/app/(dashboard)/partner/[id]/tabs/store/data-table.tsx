@@ -2,8 +2,9 @@
 
 import { DataTable } from "@/components/templates";
 import { PartnerStoreType } from "@/types/partner";
-import columns from "./columns";
 import { EmptyState } from "@/components/templates";
+import { useCurrentParams } from "@/hooks";
+import useColumns from "./columns";
 
 const ListEmptyComponent = () => {
   return (
@@ -16,20 +17,22 @@ const ListEmptyComponent = () => {
   );
 };
 
-const PartnerStoreTable = ({
-  data,
-  onItemClick,
-}: {
-  data: PartnerStoreType[];
-  onItemClick: (item: PartnerStoreType) => void;
-}) => {
+const PartnerStoreTable = ({ data }: { data: PartnerStoreType[] }) => {
+  const { currentParams, replace } = useCurrentParams();
+  const { columns } = useColumns();
   if (!data) return null;
 
   return (
     <DataTable
-      actions={["export", "pagination"]}
+      actions={["export", "pagination", "add"]}
+      actionsData={{
+        add: () => {
+          currentParams.set("isAddStore", "true");
+          replace();
+        },
+      }}
       title="Store List"
-      {...{ data, columns, ListEmptyComponent, onItemClick }}
+      {...{ data, columns, ListEmptyComponent }}
     />
   );
 };

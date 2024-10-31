@@ -7,9 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -48,6 +46,10 @@ const SubmitButton = () => {
         if (currentParams.has("selectedCashier")) {
           currentParams.delete("selectedCashier");
         }
+
+        if (currentParams.has("isAddCashier")) {
+          currentParams.delete("isAddCashier");
+        }
         replace();
       }}
     >
@@ -62,6 +64,10 @@ const CancelButton = () => {
   const onCancel = () => {
     if (currentParams.has("selectedCashier")) {
       currentParams.delete("selectedCashier");
+    }
+
+    if (currentParams.has("isAddCashier")) {
+      currentParams.delete("isAddCashier");
     }
     replace();
   };
@@ -126,7 +132,7 @@ const PartnerCashierForm = ({
               <FormLabel>Store</FormLabel>
               <FormControl>
                 <Select {...field}>
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-background">
                     <SelectValue placeholder="Select a store" />
                   </SelectTrigger>
                   <SelectContent>
@@ -161,11 +167,9 @@ const AddPartnerCashierModal = ({
   storeListData: PartnerStoreType[];
   partnerId: string;
 }) => {
+  const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Add Cashier</Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={currentParams.has("isAddCashier")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Cashier</AlertDialogTitle>

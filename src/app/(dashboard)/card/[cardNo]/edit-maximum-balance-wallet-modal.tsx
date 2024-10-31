@@ -27,6 +27,7 @@ import { Input } from "@/components/ui/input";
 import { CardDataWalletsType } from "@/types/card";
 import useActions from "./actions";
 import { useFormStatus } from "react-dom";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -53,7 +54,9 @@ const EditMaximumBalanceWalletModal = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={"sm"}>Edit</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

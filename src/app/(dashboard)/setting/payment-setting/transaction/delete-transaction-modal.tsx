@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
 import { Switch } from "@/components/ui/switch";
+import { Trash } from "@phosphor-icons/react/dist/ssr";
 
 interface DeleteTransactionModalProps {
   transaction: TransactionType;
@@ -124,7 +125,7 @@ const DeleteTransactionModal = ({
     <AlertDialog>
       <AlertDialogTrigger>
         <Button size={"sm"} variant={"destructive"}>
-          Delete
+          <Trash />
         </Button>
       </AlertDialogTrigger>
 

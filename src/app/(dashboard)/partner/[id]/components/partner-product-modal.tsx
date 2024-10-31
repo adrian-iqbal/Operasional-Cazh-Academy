@@ -7,10 +7,8 @@ import {
   AlertDialogHeader,
   AlertDialogDescription,
   AlertDialogTitle,
-  AlertDialogTrigger,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -39,6 +37,7 @@ import {
 } from "@/types/partner";
 import useActions from "./actions";
 import { useFormStatus } from "react-dom";
+import { useCurrentParams } from "@/hooks";
 
 type PartnerProductModalProps = {
   partnerId: string;
@@ -48,12 +47,34 @@ type PartnerProductModalProps = {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
-
-  return <AlertDialogAction isLoading={pending}>Save</AlertDialogAction>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogAction
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddProduct");
+        currentParams.delete("selectedProduct");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
-  return <AlertDialogCancel>Cancel</AlertDialogCancel>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogCancel
+      onClick={() => {
+        currentParams.delete("isAddProduct");
+        currentParams.delete("selectedProduct");
+        replace();
+      }}
+    >
+      Cancel
+    </AlertDialogCancel>
+  );
 };
 
 const PartnerProductForm = ({
@@ -91,7 +112,7 @@ const PartnerProductForm = ({
                   defaultValue={field.value}
                   name="category"
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-background">
                     <SelectValue placeholder="select a category" />
                   </SelectTrigger>
                   <SelectContent>
@@ -137,7 +158,7 @@ const PartnerProductForm = ({
                   defaultValue={field.value}
                   name="store"
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-background">
                     <SelectValue placeholder="select a store" />
                   </SelectTrigger>
                   <SelectContent>
@@ -185,12 +206,9 @@ const AddPartnerProductModal = ({
   productCategoryData,
   storeData,
 }: PartnerProductModalProps) => {
+  const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Add Product</Button>
-      </AlertDialogTrigger>
-
+    <AlertDialog open={currentParams.has("isAddProduct")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Product</AlertDialogTitle>

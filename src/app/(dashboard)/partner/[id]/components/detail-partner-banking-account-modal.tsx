@@ -35,6 +35,7 @@ import { useFormStatus } from "react-dom";
 import useActions from "./actions";
 import { Switch } from "@/components/ui/switch";
 import { useState } from "react";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 interface DetailPartnerBankingAccountModalProps {
   bankingAccount: PartnerBankingAccountType;
@@ -175,7 +176,9 @@ const DetailPartnerBankingAccountModal = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button size={"sm"}>Detail</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

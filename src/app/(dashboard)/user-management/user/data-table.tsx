@@ -24,15 +24,10 @@ const UserTable = ({ data }: { data: UserResponseType | undefined }) => {
   return (
     <DataTable<UserType>
       data={userData}
-      actions={["search", "pagination", "add", "detail"]}
+      actions={["search", "pagination", "add"]}
       actionsData={{
         add: () => {
           currentParams.set("isAddUser", "true");
-          replace();
-        },
-
-        detail: (id?: string) => {
-          currentParams.set("selectedUser", id as string);
           replace();
         },
       }}

@@ -2,9 +2,10 @@
 
 import { DataTable } from "@/components/templates";
 
-import columns from "./columns";
 import { EmptyState } from "@/components/templates";
 import { PartnerProductCategoryByIdType } from "@/types/partner";
+import { useCurrentParams } from "@/hooks";
+import useColumns from "./columns";
 
 const ListEmptyComponent = () => {
   return (
@@ -19,18 +20,26 @@ const ListEmptyComponent = () => {
 
 const PartnerProductCategoryTable = ({
   data,
-  onItemClick,
+  onClick,
 }: {
   data: PartnerProductCategoryByIdType[];
-  onItemClick: (item: PartnerProductCategoryByIdType) => void;
+  onClick: (i: PartnerProductCategoryByIdType) => void;
 }) => {
+  const { currentParams, replace } = useCurrentParams();
+  const { columns } = useColumns(onClick);
   if (!data) return null;
 
   return (
     <DataTable
-      actions={["export", "pagination"]}
+      actions={["export", "pagination", "add"]}
+      actionsData={{
+        add: () => {
+          currentParams.set("isAddProductCategory", "true");
+          replace();
+        },
+      }}
       title="Product Category List"
-      {...{ data, columns, ListEmptyComponent, onItemClick }}
+      {...{ data, columns, ListEmptyComponent }}
     />
   );
 };

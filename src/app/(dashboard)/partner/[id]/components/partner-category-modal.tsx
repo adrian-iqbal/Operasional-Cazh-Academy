@@ -7,9 +7,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { addPartnerProductCategorySchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -47,9 +45,8 @@ const SubmitButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onSubmit = () => {
-    if (currentParams.has("selectedProductCategory")) {
-      currentParams.delete("selectedProductCategory");
-    }
+    currentParams.delete("selectedProductCategory");
+    currentParams.delete("isAddProductCategory");
     replace();
   };
 
@@ -64,10 +61,8 @@ const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onCancel = () => {
-    if (currentParams.has("selectedProductCategory")) {
-      currentParams.delete("selectedProductCategory");
-    }
-
+    currentParams.delete("selectedProductCategory");
+    currentParams.delete("isAddProductCategory");
     replace();
   };
   return <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>;
@@ -132,7 +127,7 @@ const PartnerProductCategoryForm = ({
                     defaultValue={field.value}
                     name="status"
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="bg-background">
                       <SelectValue placeholder="select a status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -160,12 +155,9 @@ const PartnerProductCategoryForm = ({
 };
 
 const AddPartnerCategoryModal = ({ partnerId }: { partnerId: string }) => {
+  const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Add Product Category</Button>
-      </AlertDialogTrigger>
-
+    <AlertDialog open={currentParams.has("isAddProductCategory")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Product Category</AlertDialogTitle>

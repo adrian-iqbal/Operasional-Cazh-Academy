@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { PartnerBankingAccountType } from "@/types/partner";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
+import { Trash } from "@phosphor-icons/react/dist/ssr";
 
 interface DeletePartnerBankingAccountModalProps {
   bankingAccount: PartnerBankingAccountType;
@@ -48,7 +49,7 @@ const DeletePartnerBankingAccountModal = ({
     <AlertDialog>
       <AlertDialogTrigger>
         <Button size={"sm"} variant={"destructive"}>
-          Delete
+          <Trash />
         </Button>
       </AlertDialogTrigger>
 

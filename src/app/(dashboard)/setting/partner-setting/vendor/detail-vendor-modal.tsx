@@ -36,6 +36,7 @@ import CodeEditor from "@/components/ui/code-editor";
 import useActions from "./actions";
 import { useState } from "react";
 import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 interface DetailVendorModalProps {
   vendor: VendorType;
@@ -185,7 +186,9 @@ const DetailVendorModal = ({ vendor }: DetailVendorModalProps) => {
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={"sm"}>Detail</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

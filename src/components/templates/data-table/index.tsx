@@ -59,9 +59,16 @@ export default function Table<T>({
       <CardContent className="p-0 border-x border-border/50">
         <TableComponent>
           <TableHeader {...{ table }} />
-          <TableBody {...{ table }} />
+          {data.length > 0 && <TableBody {...{ table }} />}
         </TableComponent>
+
+        {data.length === 0 && ListEmptyComponent && (
+          <div className="flex w-full items-center justify-center">
+            <ListEmptyComponent />
+          </div>
+        )}
       </CardContent>
+
       {actions?.includes?.("pagination") && (
         <CardFooter className="px-4 py-3 rounded-b-lg border-b border-x border-border/50">
           <FooterActions {...{ table, totalData }} dataCount={data?.length} />

@@ -36,6 +36,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import useActions from "./actions";
 import { Switch } from "@/components/ui/switch";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -312,7 +313,9 @@ const EditPackageModal = ({ data }: { data: PackageType }) => {
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={"sm"}>Edit</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

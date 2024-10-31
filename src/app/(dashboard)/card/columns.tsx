@@ -1,63 +1,66 @@
-'use client';
+"use client";
 
-import { ColumnDef } from '@tanstack/react-table';
-import { CardType } from '@/types/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { formatDateSeparator } from '@/lib/helpers';
+import { ColumnDef } from "@tanstack/react-table";
+import { CardType } from "@/types/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { formatDateSeparator } from "@/lib/helpers";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 const columns: ColumnDef<CardType>[] = [
   {
-    header: 'Partner',
-    accessorKey: 'partner.name',
+    header: "Partner",
+    accessorKey: "partner.name",
   },
   {
-    header: 'User Email',
-    accessorKey: 'user.email',
+    header: "User Email",
+    accessorKey: "user.email",
   },
   {
-    header: 'User Name',
-    accessorKey: 'user.name',
+    header: "User Name",
+    accessorKey: "user.name",
   },
   {
-    header: 'User HP',
-    accessorKey: 'user.phoneNumber',
+    header: "User HP",
+    accessorKey: "user.phoneNumber",
   },
   {
-    header: 'Card No',
-    accessorKey: 'cardNo',
+    header: "Card No",
+    accessorKey: "cardNo",
   },
   {
-    header: 'No RFID',
-    accessorKey: 'rfid',
+    header: "No RFID",
+    accessorKey: "rfid",
   },
   {
-    header: 'Wallet Ballance',
-    accessorKey: 'dataRelation.walletBalances',
+    header: "Wallet Ballance",
+    accessorKey: "dataRelation.walletBalances",
   },
   {
-    header: 'Last Transaction',
-    accessorKey: 'lastTransaction.createdAt',
+    header: "Last Transaction",
+    accessorKey: "lastTransaction.createdAt",
     accessorFn: ({ lastTransaction }) =>
       lastTransaction?.createdAt
         ? formatDateSeparator({ param: new Date(lastTransaction.createdAt) })
-        : '-',
+        : "-",
   },
   {
-    header: 'Status',
-    accessorKey: 'status',
+    header: "Status",
+    accessorKey: "status",
     cell: ({ row }) => (
-      <Badge variant={row.original.status === 'active' ? 'success' : 'failed'}>
+      <Badge variant={row.original.status === "active" ? "success" : "failed"}>
         {row.original.status}
       </Badge>
     ),
   },
   {
-    header: 'Action',
+    header: "Action",
     cell: ({ row }) => (
       <Link href={`/card/${row.original.cardNo}`}>
-        <Button size="sm">Detail</Button>
+        <Button size="sm">
+          <Pencil />
+        </Button>
       </Link>
     ),
   },

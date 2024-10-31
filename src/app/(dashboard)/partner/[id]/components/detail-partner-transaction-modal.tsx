@@ -34,6 +34,7 @@ import { Input } from "@/components/ui/input";
 import { useFormStatus } from "react-dom";
 import useActions from "./actions";
 import { Switch } from "@/components/ui/switch";
+import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 interface EditTransactionModalProps {
   transaction: TransactionType;
@@ -283,7 +284,9 @@ const EditTransactionModal = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger>
-        <Button size={"sm"}>Edit</Button>
+        <Button size={"sm"}>
+          <Pencil />
+        </Button>
       </AlertDialogTrigger>
 
       <AlertDialogContent>

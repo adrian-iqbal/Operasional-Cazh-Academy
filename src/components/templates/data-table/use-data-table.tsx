@@ -1,21 +1,21 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { setCurrentParams } from '@/lib/helpers';
-import { TableActions } from '@/types/data-table';
+} from "@/components/ui/dropdown-menu";
+import { setCurrentParams } from "@/lib/helpers";
+import { TableActions } from "@/types/data-table";
 import {
   ColumnDef,
   getCoreRowModel,
   PaginationState,
   useReactTable,
-} from '@tanstack/react-table';
-import { MoreHorizontal, Pencil, Trash } from 'lucide-react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+} from "@tanstack/react-table";
+import { MoreHorizontal, Pencil, Trash } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 export default function useDataTable<T>({
   data,
@@ -34,8 +34,8 @@ export default function useDataTable<T>({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const page = searchParams?.get('page') ?? '1';
-  const perPage = searchParams?.get('perPage') ?? '10';
+  const page = searchParams?.get("page") ?? "1";
+  const perPage = searchParams?.get("perPage") ?? "10";
 
   const createQueryString = useCallback(
     (params: Record<string, string | number | null>) => {
@@ -51,7 +51,7 @@ export default function useDataTable<T>({
 
       return newSearchParams.toString();
     },
-    [searchParams],
+    [searchParams]
   );
 
   const [{ pageIndex, pageSize }, setPagination] = useState<PaginationState>({
@@ -64,19 +64,19 @@ export default function useDataTable<T>({
       pageIndex,
       pageSize,
     }),
-    [pageIndex, pageSize],
+    [pageIndex, pageSize]
   );
 
   const modifiedColumns = useMemo(() => {
     const copiedColumns = [...columns];
     if (
-      actions?.includes('edit') ||
-      actions?.includes('delete') ||
-      actions?.includes('detail')
+      actions?.includes("edit") ||
+      actions?.includes("delete") ||
+      actions?.includes("detail")
     ) {
       copiedColumns.push({
-        header: '',
-        accessorKey: 'id',
+        header: "",
+        accessorKey: "id",
         cell: ({ row }) => (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -85,13 +85,13 @@ export default function useDataTable<T>({
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {actions?.includes('detail') && (
+            <DropdownMenuContent align="end" className="text-foreground">
+              {actions?.includes("detail") && (
                 <DropdownMenuItem
                   onClick={() =>
                     actionsData?.detail
                       ? actionsData?.detail?.(
-                          (row.original as { id: string })?.id as string,
+                          (row.original as { id: string })?.id as string
                         )
                       : setCurrentParams({
                           detail: (row.original as { id: string })?.id,
@@ -102,12 +102,12 @@ export default function useDataTable<T>({
                   Detail
                 </DropdownMenuItem>
               )}
-              {actions?.includes('edit') && (
+              {actions?.includes("edit") && (
                 <DropdownMenuItem
                   onClick={() =>
                     actionsData?.edit
                       ? actionsData?.edit?.(
-                          (row.original as { id: string })?.id as string,
+                          (row.original as { id: string })?.id as string
                         )
                       : setCurrentParams({
                           edit: (row.original as { id: string })?.id,
@@ -118,14 +118,14 @@ export default function useDataTable<T>({
                   Edit
                 </DropdownMenuItem>
               )}
-              {actions?.includes('delete') && (
+              {actions?.includes("delete") && (
                 <DropdownMenuItem
                   className="text-destructive focus:bg-destructive/5 focus:text-destructive"
                   onClick={() =>
                     window.history.pushState(
                       null,
-                      '',
-                      `?delete=${(row.original as { id: string })?.id}`,
+                      "",
+                      `?delete=${(row.original as { id: string })?.id}`
                     )
                   }
                 >
@@ -154,7 +154,7 @@ export default function useDataTable<T>({
       `${pathname}?${createQueryString({
         page: pageIndex + 1,
         perPage: pageSize,
-      })}`,
+      })}`
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageIndex, pageSize]);

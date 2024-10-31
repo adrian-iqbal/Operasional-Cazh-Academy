@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { useFormStatus } from "react-dom";
 import { Switch } from "@/components/ui/switch";
 import useActions from "./actions";
+import { Trash } from "@phosphor-icons/react/dist/ssr";
 
 interface DeleteVendorModalProps {
   vendor: VendorType;
@@ -120,7 +121,7 @@ const DeleteVendorModal = ({ vendor }: DeleteVendorModalProps) => {
     <AlertDialog>
       <AlertDialogTrigger>
         <Button size={"sm"} variant={"destructive"}>
-          Delete
+          <Trash />
         </Button>
       </AlertDialogTrigger>
 
