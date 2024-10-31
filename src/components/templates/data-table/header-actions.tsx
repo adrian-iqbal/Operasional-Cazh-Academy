@@ -21,6 +21,7 @@ import {
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Label } from "@/components/ui/label";
 import { useMemo, useState } from "react";
+import RangeDate from "@/components/ui/date-picker";
 
 export default function HeaderActions<T>({
   addLabel,
@@ -50,9 +51,14 @@ export default function HeaderActions<T>({
   return (
     <div className="flex items-center justify-between gap-x-4">
       {title && <h2 className="text-lg font-semibold">{title}</h2>}
-      {actions?.includes("search") && (
-        <Search placeholder={searchPlaceholder} />
-      )}
+
+      <div className="flex flex-col gap-2">
+        {actions?.includes("search") && (
+          <Search placeholder={searchPlaceholder} />
+        )}
+        {actions?.includes("range-date") && <RangeDate />}
+      </div>
+
       <div className="ml-auto flex items-center gap-2">
         {actions?.includes("filter") && (
           <DropdownMenu

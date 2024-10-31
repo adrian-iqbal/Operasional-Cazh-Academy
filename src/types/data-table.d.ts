@@ -7,7 +7,8 @@ export type TableActions =
   | "pagination"
   | "detail"
   | "edit"
-  | "delete";
+  | "delete"
+  | "range-date";
 
 export type FilterDataType = {
   key: string;
