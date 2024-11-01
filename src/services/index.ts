@@ -31,6 +31,13 @@ import {
   partnerBankingAccountCreate,
   partnerBankingAccountDelete,
   disburseBankList,
+  partnerDetailProduct,
+  partnerCategoryList,
+  updatePartnerProduct,
+  partnerProductVariantList,
+  updatePartnerProductVariant,
+  deletePartnerProductVariant,
+  importPartnerProductVariant,
 } from "./partner-service";
 import {
   getPartnerCampaignById,
@@ -178,4 +185,11 @@ export {
   partnerListTransactionList,
   partnerListTransactionUpdate,
   partnerListTransactionDelete,
+  partnerDetailProduct,
+  partnerCategoryList,
+  updatePartnerProduct,
+  partnerProductVariantList,
+  updatePartnerProductVariant,
+  deletePartnerProductVariant,
+  importPartnerProductVariant,
 };

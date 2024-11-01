@@ -335,9 +335,34 @@ export type PartnerProductByIdType = {
   category: string;
   store: {
     name: string;
+    id: string;
   };
   createdAt: string;
+  image?: string;
   status: "active" | "inactive";
+};
+
+export type PartnerProductVariant = {
+  id: string;
+  storeId: string;
+  type: string;
+  productId: string;
+  name: string;
+  sku: string;
+  barcode: string;
+  price: number;
+  hpp: number;
+  status: string;
+  isOnlineVariant: boolean;
+  withStock: boolean;
+  stock: number;
+  minStock: number;
+  qty_order: number;
+  unit: string;
+  unitWeight: string;
+  weight: number;
+  precision: number;
+  updatedAt: string;
 };
 
 export type PartnerProductByIdResponseType = {

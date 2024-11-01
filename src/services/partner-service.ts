@@ -12,6 +12,7 @@ import {
 } from "@/types/partner";
 import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
 import fetchServer from "@/lib/helpers/server/fetch-server";
+import { fetchFn } from "@/lib";
 
 export const partnerList = async ({
   page = 1,
@@ -473,6 +474,132 @@ export const disburseBankList = async () => {
   try {
     const response = await fetchServer().get({
       url: `v1/partner/disburse/bank`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerDetailProduct = async (
+  partnerId: string,
+  productId: string
+) => {
+  try {
+    const response = await fetchFn().get({
+      url: `v1/partner/${partnerId}/product/${productId}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerCategoryList = async (partnerId: string) => {
+  try {
+    const response = await fetchFn().get({
+      url: `v1/partner/${partnerId}/category`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const updatePartnerProduct = async (
+  partnerId: string,
+  productId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/partner/${partnerId}/product/${productId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const partnerProductVariantList = async (
+  partnerId: string,
+  productId: string
+) => {
+  try {
+    const response = await fetchFn().get({
+      url: `v1/partner/${partnerId}/variant-product/${productId}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const createPartnerProductVariant = async (
+  partnerId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/partner/${partnerId}/variant-product`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const updatePartnerProductVariant = async (
+  partnerId: string,
+  productId: string,
+  variantId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/partner/${partnerId}/variant-product/${productId}/id/${variantId}`,
+      body: data,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const deletePartnerProductVariant = async (
+  partnerId: string,
+  productId: string,
+  variantId: string
+) => {
+  try {
+    const response = await fetchFn().delete({
+      url: `v1/partner/${partnerId}/variant-product/${productId}/id/${variantId}`,
+    });
+
+    return response;
+  } catch (error) {
+    throw handleErrorResponse({ error: error as Error });
+  }
+};
+
+export const importPartnerProductVariant = async (
+  partnerId: string,
+  productId: string,
+  data: Record<string, unknown>
+) => {
+  try {
+    const response = await fetchFn().post({
+      url: `v1/partner/${partnerId}/variant-product/${productId}/import`,
+      body: data,
     });
 
     return response;

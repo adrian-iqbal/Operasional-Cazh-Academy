@@ -104,18 +104,24 @@ const AlertDialogAction = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action> & {
     isLoading?: boolean;
     variant?: "default" | "destructive";
+    disabled?: boolean;
   }
->(({ className, isLoading, variant = "default", ...props }, ref) => (
-  <AlertDialogPrimitive.Action
-    ref={ref}
-    className={cn(buttonVariants({ variant }), className)}
-    {...props}
-    type="submit"
-    disabled={isLoading}
-  >
-    {isLoading ? <Spinner /> : props.children}
-  </AlertDialogPrimitive.Action>
-));
+>(
+  (
+    { className, isLoading, disabled = false, variant = "default", ...props },
+    ref
+  ) => (
+    <AlertDialogPrimitive.Action
+      ref={ref}
+      className={cn(buttonVariants({ variant }), className)}
+      {...props}
+      type="submit"
+      disabled={isLoading ?? disabled}
+    >
+      {isLoading ? <Spinner /> : props.children}
+    </AlertDialogPrimitive.Action>
+  )
+);
 AlertDialogAction.displayName = AlertDialogPrimitive.Action.displayName;
 
 const AlertDialogCancel = React.forwardRef<

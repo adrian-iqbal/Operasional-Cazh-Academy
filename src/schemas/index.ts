@@ -10,6 +10,7 @@ import {
   partnerProductSchema,
   partnerSettingSchema,
   partnerBankingAccountSchema,
+  partnerProductVariantSchema,
 } from "./partner-schema";
 import {
   partnerCampaignSchema,
@@ -57,4 +58,5 @@ export {
   partnerSettingSchema,
   partnerBankingAccountSchema,
   userSchema,
+  partnerProductVariantSchema,
 };

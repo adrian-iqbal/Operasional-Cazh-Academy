@@ -83,6 +83,17 @@ export const partnerProductSchema = z.object({
   name: z.string({ required_error: "Nama wajib diisi" }),
   store: z.string({ required_error: "Toko wajib diisi" }),
   image: z.string({ required_error: "Gambar wajib diisi" }),
+  status: z.string().optional(),
+});
+
+export const partnerProductVariantSchema = z.object({
+  name: z.string({ required_error: "Nama wajib diisi" }),
+  hpp: z.number({ required_error: "HPP wajib diisi" }),
+  price: z.number({ required_error: "Harga wajib diisi" }),
+  stock: z.number({ required_error: "Stok wajib diisi" }),
+  unit: z.string({ required_error: "Unit wajib diisi" }),
+  precision: z.number({ required_error: "Presisi wajib diisi" }),
+  status: z.string().optional(),
 });
 
 export const partnerSettingSchema = z.object({
