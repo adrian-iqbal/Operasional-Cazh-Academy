@@ -13,6 +13,7 @@ import useDataTable from "./use-data-table";
 import { DataTableProps } from "@/types/data-table";
 import FooterActions from "./footer-actions";
 import HeaderActions from "./header-actions";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function Table<T>({
   data,
@@ -28,7 +29,7 @@ export default function Table<T>({
   searchPlaceholder,
   title,
 }: DataTableProps<T>) {
-  const table = useDataTable({
+  const { table, isLoading } = useDataTable({
     actionsData,
     data,
     actions,
@@ -59,8 +60,14 @@ export default function Table<T>({
       <CardContent className="p-0 border-x border-border/50">
         <TableComponent>
           <TableHeader {...{ table }} />
-          {data.length > 0 && <TableBody {...{ table }} />}
+          {data.length > 0 && !isLoading && <TableBody {...{ table }} />}
         </TableComponent>
+
+        {isLoading && (
+          <div className="w-full h-[400px] flex justify-center items-center">
+            <Spinner />
+          </div>
+        )}
 
         {data.length === 0 && ListEmptyComponent && (
           <div className="flex w-full items-center justify-center">

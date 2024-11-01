@@ -23,7 +23,6 @@ export default function useActions() {
         try {
           const perPage = 1000;
           const response = await orderList(perPage, page, keyword, data);
-          console.log(response);
 
           for (const orderData of response.data.data) {
             let statusData = "";

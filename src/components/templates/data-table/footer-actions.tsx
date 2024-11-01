@@ -1,20 +1,20 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Table } from '@tanstack/react-table';
+} from "@/components/ui/select";
+import { Table } from "@tanstack/react-table";
 import {
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-} from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+} from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 
 export default function FooterActions<T>({
   table,
@@ -26,20 +26,20 @@ export default function FooterActions<T>({
   totalData?: number;
 }) {
   const searchParams = useSearchParams();
-  const page = searchParams?.get('page') ?? '1';
-  const perPage = searchParams?.get('perPage') ?? '10';
+  const page = searchParams?.get("page") ?? "1";
+  const perPage = searchParams?.get("perPage") ?? "10";
 
   const numberShowStart = useMemo(
     () =>
       dataCount && dataCount > 0
         ? Number(page) * Number(perPage) - (Number(perPage) - 1)
         : 0,
-    [dataCount, page, perPage],
+    [dataCount, page, perPage]
   );
 
   const numberShowEnd = useMemo(
     () => Math.min(Number(page) * Number(perPage), totalData || 0),
-    [page, totalData, perPage],
+    [page, totalData, perPage]
   );
 
   return (

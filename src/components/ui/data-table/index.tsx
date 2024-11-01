@@ -1,6 +1,6 @@
-import { forwardRef, JSX } from 'react';
-import { TableHeader, TableRow } from './components';
-import { TableProps } from './data-table';
+import { forwardRef, JSX } from "react";
+import { TableHeader, TableRow } from "./components";
+import { TableProps } from "./data-table";
 
 const DataTable = <T,>(
   {
@@ -11,7 +11,7 @@ const DataTable = <T,>(
     ListEmptyComponent,
     isSticky = false,
   }: TableProps<T>,
-  ref: React.Ref<HTMLTableElement>,
+  ref: React.Ref<HTMLTableElement>
 ): JSX.Element => {
   if (data && data.length < 1) {
     return ListEmptyComponent ? (
@@ -35,8 +35,8 @@ const DataTable = <T,>(
   );
 };
 
-DataTable.displayName = 'DataTable';
+DataTable.displayName = "DataTable";
 
 export default forwardRef(DataTable) as <T>(
-  props: TableProps<T> & { ref?: React.Ref<HTMLTableElement> },
+  props: TableProps<T> & { ref?: React.Ref<HTMLTableElement> }
 ) => JSX.Element;

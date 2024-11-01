@@ -34,6 +34,8 @@ export default function useDataTable<T>({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const [isLoading, setIsLoading] = useState(true);
+
   const page = searchParams?.get("page") ?? "1";
   const perPage = searchParams?.get("perPage") ?? "10";
 
@@ -143,32 +145,44 @@ export default function useDataTable<T>({
   }, [actions, columns, actionsData]);
 
   useEffect(() => {
+    setIsLoading(true);
     setPagination({
       pageIndex: Number(page) - 1,
       pageSize: Number(perPage),
     });
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
   }, [page, perPage]);
 
   useEffect(() => {
+    setIsLoading(true);
     router.push(
       `${pathname}?${createQueryString({
         page: pageIndex + 1,
         perPage: pageSize,
       })}`
     );
+
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pageIndex, pageSize]);
 
-  return useReactTable({
-    data,
-    columns: modifiedColumns,
-    state: { pagination, sorting: [] },
-    onSortingChange: () => {},
-    onPaginationChange: setPagination,
-    pageCount: totalData ? Math.ceil(totalData / pageSize) : 1,
-    manualFiltering: true,
-    manualSorting: true,
-    manualPagination: true,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  return {
+    table: useReactTable({
+      data,
+      columns: modifiedColumns,
+      state: { pagination, sorting: [] },
+      onSortingChange: () => {},
+      onPaginationChange: setPagination,
+      pageCount: totalData ? Math.ceil(totalData / pageSize) : 1,
+      manualFiltering: true,
+      manualSorting: true,
+      manualPagination: true,
+      getCoreRowModel: getCoreRowModel(),
+    }),
+    isLoading,
+  };
 }

@@ -84,7 +84,9 @@ export default function HeaderActions<T>({
                 ) : (
                   filterData?.map((filter) => (
                     <div className="mb-1.5" key={filter.key}>
-                      <Label htmlFor={filter.key}>{filter.label}</Label>
+                      <Label htmlFor={filter.key} className="text-foreground">
+                        {filter.label}
+                      </Label>
                       <Select
                         name={filter.key}
                         {...(searchParams.has(filter.key) && {
@@ -92,7 +94,7 @@ export default function HeaderActions<T>({
                         })}
                         onValueChange={(v) => currentParams.set(filter.key, v)}
                       >
-                        <SelectTrigger className="mt-1 w-[180px]">
+                        <SelectTrigger className="mt-1 w-[180px] text-foreground">
                           <SelectValue placeholder={"Pilih " + filter.label} />
                         </SelectTrigger>
                         <SelectContent>

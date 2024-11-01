@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { useCurrentParams } from '@/hooks';
-import PaginationItem from './pagination-item';
-import { CaretLeft, CaretRight } from '@phosphor-icons/react/dist/ssr';
+import { useCurrentParams } from "@/hooks";
+import PaginationItem from "./pagination-item";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
 
 type PaginationType = {
   totalPageCount: number;
@@ -14,8 +14,8 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
   const [pageNumbers, setPageNumbers] = useState<(number | string)[]>([]);
   const isTablet = true;
   const { currentParams, push } = useCurrentParams();
-  const currentPageNumber = Number(currentParams.get('page'));
-  const perPageParams = currentParams.get('perPage') ?? '10';
+  const currentPageNumber = Number(currentParams.get("page"));
+  const perPageParams = currentParams.get("perPage") ?? "10";
   const hasPreviousPage = currentPageNumber > 1;
   const hasNextPage = currentPageNumber < totalPageCount;
 
@@ -23,21 +23,21 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
   const startNumber = Math.max(2, currentPageNumber - numberToShow);
   const endNumber = Math.min(
     totalPageCount - 1,
-    currentPageNumber + numberToShow,
+    currentPageNumber + numberToShow
   );
 
   useEffect(() => {
     const numbers: (number | string)[] = [];
-    if (startNumber > 2) numbers.push('...');
+    if (startNumber > 2) numbers.push("...");
     for (let i = startNumber; i <= endNumber; i++) numbers.push(i);
-    if (endNumber < totalPageCount - 1) numbers.push('...');
+    if (endNumber < totalPageCount - 1) numbers.push("...");
 
     setPageNumbers(numbers);
   }, [totalPageCount, isTablet, currentPageNumber, startNumber, endNumber]);
 
   const handleNavigatePageNumber = (page: number) => {
-    currentParams.set('page', page.toString());
-    currentParams.set('perPage', perPageParams);
+    currentParams.set("page", page.toString());
+    currentParams.set("perPage", perPageParams);
 
     push();
   };
@@ -60,8 +60,8 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
               <button
                 className={`pagination-button bg-button hover:bg-button-hover ${
                   currentPageNumber === 1
-                    ? 'border-accent text-accent'
-                    : 'border-border hover:border-border-hover'
+                    ? "border-accent text-accent"
+                    : "border-border hover:border-border-hover"
                 }`}
                 onClick={() => handleNavigatePageNumber(1)}
               >
@@ -79,8 +79,8 @@ const PaginationControls = ({ totalPageCount }: PaginationType) => {
             <button
               className={`pagination-button bg-button hover:bg-button-hover ${
                 currentPageNumber === totalPageCount
-                  ? 'border-accent text-accent'
-                  : 'border-border hover:border-border-hover'
+                  ? "border-accent text-accent"
+                  : "border-border hover:border-border-hover"
               }`}
               onClick={() => handleNavigatePageNumber(totalPageCount)}
             >
