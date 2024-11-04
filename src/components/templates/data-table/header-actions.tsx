@@ -33,6 +33,7 @@ export default function HeaderActions<T>({
   searchPlaceholder,
   data,
   title,
+  setIsLoading,
 }: Partial<DataTableProps<T>>) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -119,8 +120,12 @@ export default function HeaderActions<T>({
                   size="sm"
                   variant="outline"
                   onClick={() => {
+                    setIsLoading?.(true);
                     router.push(pathname);
                     setIsDropdownOpen(false);
+                    setTimeout(() => {
+                      setIsLoading?.(false);
+                    }, 500);
                   }}
                 >
                   Reset
@@ -129,10 +134,14 @@ export default function HeaderActions<T>({
                   className="w-full"
                   size="sm"
                   onClick={() => {
+                    setIsLoading?.(true);
                     currentParams.has("page") && currentParams.delete("page");
                     router.push("?" + currentParams);
 
                     setIsDropdownOpen(false);
+                    setTimeout(() => {
+                      setIsLoading?.(false);
+                    }, 500);
                   }}
                 >
                   Terapkan

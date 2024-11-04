@@ -29,7 +29,7 @@ export default function Table<T>({
   searchPlaceholder,
   title,
 }: DataTableProps<T>) {
-  const { table, isLoading } = useDataTable({
+  const { table, isLoading, setIsLoading } = useDataTable({
     actionsData,
     data,
     actions,
@@ -54,6 +54,7 @@ export default function Table<T>({
             totalData,
             ListEmptyComponent,
             title,
+            setIsLoading,
           }}
         />
       </CardHeader>

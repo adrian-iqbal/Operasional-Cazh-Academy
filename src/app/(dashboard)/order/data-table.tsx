@@ -41,6 +41,15 @@ const OrderTable = ({ data, keyword, payload }: OrderTableProps) => {
             value: type.id,
           })),
         },
+        {
+          key: "status",
+          label: "Status",
+          data: [
+            { label: "All", value: "all" },
+            { label: "Pending", value: "pending" },
+            { label: "Success", value: "success" },
+          ],
+        },
       ]}
       data={orderData}
       actions={["export", "search", "pagination", "filter"]}

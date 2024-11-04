@@ -18,9 +18,11 @@ const Page = async ({
   const perPage = Number(searchParams["perPage"] ?? "10");
   const keyword = searchParams["keyword"] ?? "";
   const orderType = searchParams["type"] ?? "";
+  const status = searchParams["status"] ?? "";
 
   const order = await orderList(perPage, page, keyword, {
     orderType: orderType == "all" ? "" : orderType,
+    status: status == "all" ? "" : status,
   });
   const orderData = order?.data ?? [];
   return (

@@ -30,4 +30,6 @@ export type DataTableProps<T> = {
   isLoadingFilterData?: boolean;
   searchPlaceholder?: string;
   title?: string;
+  isLoading?: boolean;
+  setIsLoading?: (isLoading: boolean) => void;
 };

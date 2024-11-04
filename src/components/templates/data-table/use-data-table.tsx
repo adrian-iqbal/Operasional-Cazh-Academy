@@ -184,5 +184,6 @@ export default function useDataTable<T>({
       getCoreRowModel: getCoreRowModel(),
     }),
     isLoading,
+    setIsLoading,
   };
 }
