@@ -54,7 +54,7 @@ export const addPartnerStoreSchema = z.object({
     .default(false),
   taxStoreName: z.string({ required_error: "Pajak wajib diisi" }),
   taxStorePercent: z.number({ required_error: "Pajak wajib diisi" }),
-  footerPrinter: z.string({ required_error: "Footer printer wajib diisi" }),
+  footerPrinters: z.string({ required_error: "Footer printer wajib diisi" }),
   status: z.string({ required_error: "Status wajib diisi" }),
 });
 

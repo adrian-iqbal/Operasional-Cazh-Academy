@@ -151,6 +151,7 @@ export default async function PartnerCampaignCampaign({
                 action: [
                   <Link
                     key="edit"
+                    className="text-foreground"
                     href={`/partner/${id}/campaign/${campaign.id}/edit`}
                   >
                     Edit Campaign

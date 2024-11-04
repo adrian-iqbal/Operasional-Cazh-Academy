@@ -50,10 +50,11 @@ const useTableColumns = () => {
     {
       header: "Action",
       cell: ({ row }) => (
-        <div className="flex items-center gap-x-2.5">
+        <div className="flex items-center justify-center gap-x-2.5">
           <Button
             onClick={() => handleDeleteCashier(row.original.id)}
             size={"sm"}
+            variant={"destructive"}
           >
             <Trash />
           </Button>

@@ -1,16 +1,15 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Separator } from '@/components/ui/separator';
+} from "@/components/ui/alert-dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 import {
   Form,
   FormControl,
@@ -18,21 +17,22 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+} from "@/components/ui/form";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import {
   partnerCampaignMembershipCustomNumberSchema,
   partnerCampaignMembershipQtySchema,
-} from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
-import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
-import Link from 'next/link';
-import useActions from './actions';
-import { useState } from 'react';
-import { useFormStatus } from 'react-dom';
+} from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
+import Link from "next/link";
+import useActions from "./actions";
+import { useState } from "react";
+import { useFormStatus } from "react-dom";
+import { useCurrentParams } from "@/hooks";
 
 interface PartnerCampaignMembershipModalProps {
   partnerId: string;
@@ -41,12 +41,33 @@ interface PartnerCampaignMembershipModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
-
-  return <Button isLoading={pending}>Save</Button>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogAction
+      type="submit"
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddMembership");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
-  return <AlertDialogCancel>Cancel</AlertDialogCancel>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogCancel
+      onClick={() => {
+        currentParams.delete("isAddMembership");
+        replace();
+      }}
+    >
+      Cancel
+    </AlertDialogCancel>
+  );
 };
 
 const QtyForm = ({
@@ -66,9 +87,9 @@ const QtyForm = ({
       <form
         action={(formData: FormData) => {
           const data = {
-            qty: formData.get('qty'),
-            physicalCard: formData.get('physicalCard') == 'on',
-            type: 'QTY',
+            qty: formData.get("qty"),
+            physicalCard: formData.get("physicalCard") == "on",
+            type: "QTY",
           };
 
           generatePartnerMembershipActions(data, partnerId, campaignId);
@@ -98,6 +119,7 @@ const QtyForm = ({
                 <Switch
                   onCheckedChange={field.onChange}
                   checked={field.value}
+                  name={field.name}
                 />
               </FormControl>
               <FormMessage />
@@ -125,7 +147,7 @@ const CustomNumberForm = ({
   >({
     resolver: zodResolver(partnerCampaignMembershipCustomNumberSchema),
     defaultValues: {
-      file: '',
+      file: "",
       physicalCard: false,
     },
   });
@@ -134,12 +156,12 @@ const CustomNumberForm = ({
     await Promise.all(
       customNoUrl.map((url) => {
         const data = {
-          type: 'CUSTOM_NO',
+          type: "CUSTOM_NO",
           urlCustomNo: url,
-          physicalCard: formData.get('physicalCard') == 'on',
+          physicalCard: formData.get("physicalCard") == "on",
         };
         return generatePartnerMembershipActions(data, partnerId, campaignId);
-      }),
+      })
     );
   };
   return (
@@ -174,6 +196,7 @@ const CustomNumberForm = ({
                 <Switch
                   onCheckedChange={field.onChange}
                   checked={field.value}
+                  name={field.name}
                 />
               </FormControl>
               <FormMessage />
@@ -204,24 +227,22 @@ const PartnerCampaignMembershipModal = ({
   partnerId,
   campaignId,
 }: PartnerCampaignMembershipModalProps) => {
+  const { currentParams } = useCurrentParams();
   const tabs = [
     {
-      key: 'qty',
-      label: 'Qty',
+      key: "qty",
+      label: "Qty",
       tabContent: <QtyForm {...{ partnerId, campaignId }} />,
     },
     {
-      key: 'customNumber',
-      label: 'Custom Number',
+      key: "customNumber",
+      label: "Custom Number",
       tabContent: <CustomNumberForm {...{ partnerId, campaignId }} />,
     },
   ];
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger>
-        <Button>Generate Membership</Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={currentParams.has("isAddMembership")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Membership</AlertDialogTitle>

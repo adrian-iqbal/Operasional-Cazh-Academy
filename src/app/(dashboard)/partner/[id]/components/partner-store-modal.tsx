@@ -92,11 +92,11 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
 }) => {
   const { addPartnerStoreAction, editPartnerStoreAction } = useActions();
   const [footerPrinters, setFooterPrinters] = useState<string[]>(
-    detailStore?.footerPrinter ?? [""]
+    detailStore?.footerPrinters ?? []
   );
 
   useEffect(() => {
-    setFooterPrinters(detailStore?.footerPrinter ?? [""]);
+    setFooterPrinters(detailStore?.footerPrinters ?? []);
   }, [detailStore]);
 
   const form = useForm<z.infer<typeof addPartnerStoreSchema>>({
@@ -116,7 +116,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
       enableDailyLimit: detailStore?.enableDailyLimit ?? false,
       taxStoreName: detailStore?.taxStoreName ?? "",
       taxStorePercent: Number(detailStore?.taxStorePercent) ?? 0,
-      footerPrinter: footerPrinters.join(","),
+      footerPrinters: footerPrinters.join(","),
       status: detailStore?.status ?? "active",
     },
   });
@@ -128,7 +128,12 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
           // check if there's any detail store data
           if (detailStore) {
             // if there is, call editPartnerStoreAction
-            editPartnerStoreAction(formData, partnerId, detailStore.id);
+            editPartnerStoreAction(
+              formData,
+              footerPrinters,
+              partnerId,
+              detailStore.id
+            );
           } else {
             // if there isn't, call addPartnerStoreAction
             addPartnerStoreAction(formData, partnerId);
@@ -288,7 +293,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                       defaultValue={field.value}
                       name="roundType"
                     >
-                      <SelectTrigger className="w-full">
+                      <SelectTrigger className="w-full bg-background">
                         <SelectValue placeholder="Select a round type" />
                       </SelectTrigger>
                       <SelectContent>
@@ -396,6 +401,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
                   <div className="flex gap-2" key={index}>
                     <Input
                       placeholder="Footer Printer"
+                      value={footerPrinters[index]}
                       onChange={({ target }) => {
                         const newFooterPrinters = [...footerPrinters];
                         newFooterPrinters[index] = target.value;
@@ -421,7 +427,7 @@ const PartnerStoreForm: React.FC<PartnerStoreFormProps> = ({
 
               <FormField
                 control={form.control}
-                name="footerPrinter"
+                name="footerPrinters"
                 render={({ field }) => (
                   <FormItem className="hidden">
                     <FormLabel>Footer Printer</FormLabel>

@@ -1,14 +1,13 @@
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/alert-dialog";
 import {
   Form,
   FormControl,
@@ -16,7 +15,7 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
@@ -25,18 +24,18 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useState } from 'react';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { partnerCampaignWalletSchema } from '@/schemas';
-import { useForm } from 'react-hook-form';
-import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
-import { useFormStatus } from 'react-dom';
-import { useCurrentParams } from '@/hooks';
-import { CampaignWalletType } from '../campaign/[campaignId]/wallet/columns';
-import useActions from './actions';
+} from "@/components/ui/select";
+import { useState } from "react";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { partnerCampaignWalletSchema } from "@/schemas";
+import { useForm } from "react-hook-form";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { useFormStatus } from "react-dom";
+import { useCurrentParams } from "@/hooks";
+import { CampaignWalletType } from "../campaign/[campaignId]/wallet/columns";
+import useActions from "./actions";
 
 interface PartnerCampaignWalletModalProps {
   item: CampaignWalletType;
@@ -45,18 +44,28 @@ interface PartnerCampaignWalletModalProps {
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
-
-  return <Button isLoading={pending}>Save</Button>;
+  const { currentParams, replace } = useCurrentParams();
+  return (
+    <AlertDialogAction
+      type="submit"
+      isLoading={pending}
+      onClick={() => {
+        currentParams.delete("isAddWallet");
+        currentParams.delete("selectedWallet");
+        replace();
+      }}
+    >
+      Save
+    </AlertDialogAction>
+  );
 };
 
 const CancelButton = () => {
   const { currentParams, replace } = useCurrentParams();
 
   const onCancel = () => {
-    if (currentParams.has('selectedWallet')) {
-      currentParams.delete('selectedWallet');
-    }
-
+    currentParams.delete("isAddWallet");
+    currentParams.delete("selectedWallet");
     replace();
   };
   return <AlertDialogCancel onClick={onCancel}>Cancel</AlertDialogCancel>;
@@ -69,20 +78,20 @@ const PartnerCampaignWalletForm = ({
   const { addPartnerCampaignWalletAction, editPartnerCampaignWalletAction } =
     useActions();
   const { currentParams } = useCurrentParams();
-  const isDetailWallet = currentParams.has('selectedWallet');
+  const isDetailWallet = currentParams.has("selectedWallet");
   const [expiredType, setExpiredType] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof partnerCampaignWalletSchema>>({
     resolver: zodResolver(partnerCampaignWalletSchema),
     defaultValues: {
-      name: item.name ?? '',
-      unit: item.unit ?? '',
+      name: item.name ?? "",
+      unit: item.unit ?? "",
       rate: item.rate ?? 0,
       autoShow: item.autoShow ?? false,
       isSuffixUnit: item.isSuffixUnit ?? false,
-      expiredType: item.expiredType ?? 'none',
+      expiredType: item.expiredType ?? "none",
       expiredDays: item.expiredDays ?? 0,
-      status: item.status ?? 'active',
+      status: item.status ?? "active",
     },
   });
 
@@ -94,7 +103,7 @@ const PartnerCampaignWalletForm = ({
             editPartnerCampaignWalletAction(
               formData,
               campaignId,
-              item.id as string,
+              item.id as string
             );
           } else {
             addPartnerCampaignWalletAction(formData, campaignId);
@@ -185,9 +194,9 @@ const PartnerCampaignWalletForm = ({
               <FormControl>
                 <Select
                   onValueChange={(value) => {
-                    if (value === 'none') {
+                    if (value === "none") {
                       setExpiredType(null);
-                      form.setValue('expiredDays', 0);
+                      form.setValue("expiredDays", 0);
                     }
                     setExpiredType(value);
                     field.onChange(value);
@@ -195,9 +204,9 @@ const PartnerCampaignWalletForm = ({
                   value={field.value}
                   name="expiredType"
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-background">
                     <SelectValue
-                      placeholder={item.expiredType ?? 'select expired type'}
+                      placeholder={item.expiredType ?? "select expired type"}
                     />
                   </SelectTrigger>
                   <SelectContent>
@@ -214,8 +223,8 @@ const PartnerCampaignWalletForm = ({
           )}
         />
 
-        {expiredType == 'normal' ||
-          (item.expiredType == 'normal' && (
+        {expiredType == "normal" ||
+          (item.expiredType == "normal" && (
             <FormField
               control={form.control}
               name="expiredDays"
@@ -244,8 +253,8 @@ const PartnerCampaignWalletForm = ({
                     value={field.value}
                     name="status"
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder={'select expired type'} />
+                    <SelectTrigger className="bg-background">
+                      <SelectValue placeholder={"select expired type"} />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
@@ -275,11 +284,9 @@ const AddCampaignWalletModal = ({
   item,
   campaignId,
 }: PartnerCampaignWalletModalProps) => {
+  const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button>Add Wallet</Button>
-      </AlertDialogTrigger>
+    <AlertDialog open={currentParams.has("isAddWallet")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Add Wallet</AlertDialogTitle>
@@ -298,7 +305,7 @@ const DetailCampaignWalletModal = ({
 }: PartnerCampaignWalletModalProps) => {
   const { currentParams } = useCurrentParams();
   return (
-    <AlertDialog open={currentParams.has('selectedWallet')}>
+    <AlertDialog open={currentParams.has("selectedWallet")}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Detail Wallet</AlertDialogTitle>

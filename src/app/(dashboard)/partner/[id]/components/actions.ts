@@ -188,6 +188,7 @@ export default function useActions() {
 
   const editPartnerStoreAction = async (
     formData: FormData,
+    footerPrinters: string[],
     partnerId: string,
     storeId: string
   ) => {
@@ -207,7 +208,7 @@ export default function useActions() {
         enableDailyLimit: formData.get("enableDailyLimit") === "on",
         taxStoreName: formData.get("taxStoreName") as string,
         taxStorePercent: Number(formData.get("taxStorePercent")),
-        footerPrinter: (formData.get("footerPrinter") as string).split(","),
+        footerPrinters,
         status: formData.get("status") as string,
       };
 
@@ -349,6 +350,7 @@ export default function useActions() {
 
   const addPartnerProductAction = async (
     formData: FormData,
+    image: string,
     partnerId: string
   ) => {
     try {
@@ -356,7 +358,7 @@ export default function useActions() {
         category: formData.get("category") as string,
         name: formData.get("name") as string,
         store: formData.get("store") as string,
-        image: formData.get("image") as string,
+        image,
       };
 
       const result = await addPartnerProduct(partnerId, data);

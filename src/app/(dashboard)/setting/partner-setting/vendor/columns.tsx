@@ -23,13 +23,14 @@ export default function useColumns() {
     {
       header: "Name",
       accessorKey: "name",
+      accessorFn: ({ name }) => name ?? "-",
     },
     {
       header: "Type",
       accessorKey: "type",
       cell: ({ row }) => (
         <Badge variant={"outline"} className="bg-primary/20 border-primary">
-          {row.original.type}
+          {row.original.type ?? "-"}
         </Badge>
       ),
     },
@@ -40,7 +41,7 @@ export default function useColumns() {
         <Badge
           variant={row.original.status == "active" ? "default" : "destructive"}
         >
-          {row.original.status}
+          {row.original.status ?? "-"}
         </Badge>
       ),
     },

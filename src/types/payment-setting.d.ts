@@ -20,6 +20,7 @@ export type VendorType = {
   id: string;
   _id?: string;
   partnerOverride?: string;
+  partnerId?: string;
   name: string;
   type: string;
   settings: string;

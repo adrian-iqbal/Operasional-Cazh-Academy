@@ -118,7 +118,7 @@ export type PartnerStoreType = {
   enableDailyLimit: boolean;
   taxStoreName: string;
   taxStorePercent: number;
-  footerPrinter: string[];
+  footerPrinters: string[];
   status: string;
 };
 

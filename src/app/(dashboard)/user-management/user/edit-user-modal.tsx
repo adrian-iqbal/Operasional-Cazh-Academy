@@ -43,6 +43,7 @@ import { useCurrentParams } from "@/hooks";
 import { useFormStatus } from "react-dom";
 import { useState } from "react";
 import useActions from "./actions";
+import { Switch } from "@/components/ui/switch";
 
 interface EditUserModalProps {
   user: UserType;
@@ -103,6 +104,7 @@ const EditUserForm = ({
       status: user.status,
       allowedPartners: user.allowedPartners[0],
       allowedStores: user.allowedStores[0],
+      showBalanceUser: user.showBalance,
       permissions: user.permissions,
     },
   });
@@ -247,6 +249,24 @@ const EditUserForm = ({
                 </Select>
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="showBalanceUser"
+          render={({ field }) => (
+            <FormItem className="flex justify-between items-center">
+              <FormLabel>Show Balance User</FormLabel>
+
+              <FormControl>
+                <Switch
+                  onCheckedChange={field.onChange}
+                  checked={field.value}
+                  name={field.name}
+                />
+              </FormControl>
             </FormItem>
           )}
         />

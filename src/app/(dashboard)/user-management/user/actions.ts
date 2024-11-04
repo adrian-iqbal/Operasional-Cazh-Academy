@@ -21,8 +21,10 @@ export default function useActions() {
           formData.get("allowedStores") == "not set"
             ? []
             : [formData.get("allowedStores")],
+        showBalance: formData.get("showBalanceUser") == "on",
         permissions,
       };
+
       const response = await userUpdate(userId, data);
 
       if (!response) {

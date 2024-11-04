@@ -38,6 +38,8 @@ import {
 import useActions from "./actions";
 import { useFormStatus } from "react-dom";
 import { useCurrentParams } from "@/hooks";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
+import { useState } from "react";
 
 type PartnerProductModalProps = {
   partnerId: string;
@@ -83,6 +85,7 @@ const PartnerProductForm = ({
   storeData,
 }: PartnerProductModalProps) => {
   const { addPartnerProductAction } = useActions();
+  const [image, setImage] = useState<string>("");
   const form = useForm<z.infer<typeof partnerProductSchema>>({
     resolver: zodResolver(partnerProductSchema),
     defaultValues: {
@@ -97,7 +100,7 @@ const PartnerProductForm = ({
     <Form {...form}>
       <form
         action={(formData: FormData) =>
-          addPartnerProductAction(formData, partnerId)
+          addPartnerProductAction(formData, image, partnerId)
         }
       >
         <FormField
@@ -181,11 +184,14 @@ const PartnerProductForm = ({
         <FormField
           control={form.control}
           name="image"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Image</FormLabel>
               <FormControl>
-                <Input placeholder="Image" {...field} />
+                <FileUploadDropzone
+                  onUploadedFile={(urls: string[]) => setImage(urls[0])}
+                  folder="partner"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

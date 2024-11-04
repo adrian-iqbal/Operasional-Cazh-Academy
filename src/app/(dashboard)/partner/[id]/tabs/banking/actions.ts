@@ -13,8 +13,9 @@ export default function useActions() {
       console.log(data);
 
       toast({
-        title: "Success!",
-        description: "Banking has been updated!",
+        title: "Maintenance",
+        description: "This feature is under maintenance",
+        variant: "warning",
       });
     } catch (error) {
       toast({

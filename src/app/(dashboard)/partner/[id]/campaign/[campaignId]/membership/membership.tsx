@@ -26,7 +26,7 @@ const Membership = ({ data, id, campaignId }: Props) => {
         <PartnerCampaignMembershipModal {...{ partnerId: id, campaignId }} />
       </div>
       <PartnerCampaignMembershipTable
-        {...{ id, data: data?.MembershipBatches }}
+        {...{ partnerId: id, data: data?.MembershipBatches, campaignId }}
       />
     </div>
   );

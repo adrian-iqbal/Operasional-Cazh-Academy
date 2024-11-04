@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import {
   Form,
   FormControl,
@@ -6,15 +6,15 @@ import {
   FormItem,
   FormMessage,
   FormLabel,
-} from '@/components/ui/form';
-import { partnerCampaignSchema } from '@/schemas';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, UseFormReturn } from 'react-hook-form';
-import { PartnerCampaignByIdType, PartnerDataType } from '@/types/partner';
-import { useState, useEffect } from 'react';
-import { Input } from '@/components/ui/input';
-import FileUploadDropzone from '@/components/ui/file-upload-dropzone';
+} from "@/components/ui/form";
+import { partnerCampaignSchema } from "@/schemas";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, UseFormReturn } from "react-hook-form";
+import { PartnerCampaignByIdType, PartnerDataType } from "@/types/partner";
+import { useState, useEffect } from "react";
+import { Input } from "@/components/ui/input";
+import FileUploadDropzone from "@/components/ui/file-upload-dropzone";
 import {
   Select,
   SelectContent,
@@ -23,20 +23,20 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { useFormStatus } from 'react-dom';
-import Link from 'next/link';
-import useActions from './actions';
+} from "@/components/ui/card";
+import { useFormStatus } from "react-dom";
+import Link from "next/link";
+import useActions from "./actions";
 import {
   MultiSelector,
   MultiSelectorContent,
@@ -44,7 +44,7 @@ import {
   MultiSelectorItem,
   MultiSelectorList,
   MultiSelectorTrigger,
-} from '@/components/ui/extension/multi-select';
+} from "@/components/ui/extension/multi-select";
 
 interface EditCampaignFormProps {
   campaignData: PartnerCampaignByIdType;
@@ -66,7 +66,7 @@ const CancelButton = ({
 }) => {
   return (
     <Link href={`/partner/${id}/campaign/${campaignId}`}>
-      <Button variant={'outline'}>Cancel</Button>
+      <Button variant={"outline"}>Cancel</Button>
     </Link>
   );
 };
@@ -144,7 +144,7 @@ const MainCampaignSection = ({
                             <SelectItem key={wallet.id} value={wallet.id}>
                               {wallet.name}
                             </SelectItem>
-                          ),
+                          )
                         )}
                       </SelectGroup>
                     </SelectContent>
@@ -223,7 +223,7 @@ const ApplicationMenuSection = ({
                       const updatedMenus = menus.map((m) =>
                         m.label === menu.label
                           ? { label: m.label, status: checked }
-                          : m,
+                          : m
                       );
                       setMenus(updatedMenus);
                     }}
@@ -266,56 +266,57 @@ const AllowedPartnerSection = ({
         </CardHeader>
 
         <CardContent>
-          {partnerListData && (
-            <div className="my-4">
-              <span className="text-sm">Allowed Topup Partners</span>
-              <MultiSelector
-                values={topupPartnerIds}
-                onValuesChange={setTopupPartnerIds}
-                loop
-                className="w-full"
-              >
-                <MultiSelectorTrigger>
-                  <MultiSelectorInput placeholder="Select Allowed Topup Partner" />
-                </MultiSelectorTrigger>
-                <MultiSelectorContent>
-                  <MultiSelectorList>
-                    {partnerListData.map((partner) => (
-                      <MultiSelectorItem key={partner.id} value={partner.id}>
-                        {partner.name} - {partner.email}
-                      </MultiSelectorItem>
-                    ))}
-                  </MultiSelectorList>
-                </MultiSelectorContent>
-              </MultiSelector>
-            </div>
-          )}
+          <div className="grid lg:grid-cols-2 gap-2">
+            {partnerListData && (
+              <div className="my-4">
+                <span className="text-sm">Allowed Topup Partners</span>
+                <MultiSelector
+                  values={topupPartnerIds}
+                  onValuesChange={setTopupPartnerIds}
+                  loop
+                  className="w-full"
+                >
+                  <MultiSelectorTrigger>
+                    <MultiSelectorInput placeholder="Select Allowed Topup Partner" />
+                  </MultiSelectorTrigger>
+                  <MultiSelectorContent>
+                    <MultiSelectorList>
+                      {partnerListData.map((partner) => (
+                        <MultiSelectorItem key={partner.id} value={partner.id}>
+                          {partner.name} - {partner.email}
+                        </MultiSelectorItem>
+                      ))}
+                    </MultiSelectorList>
+                  </MultiSelectorContent>
+                </MultiSelector>
+              </div>
+            )}
 
-          {partnerListData && (
-            <div className="my-4">
-              <span className="text-sm">Allowed Redeem Partners</span>
-              <MultiSelector
-                values={redeemPartnerIds}
-                onValuesChange={setRedeemPartnerIds}
-                loop
-                className="w-full"
-              >
-                <MultiSelectorTrigger>
-                  <MultiSelectorInput placeholder="Select Allowed Redeem Partner" />
-                </MultiSelectorTrigger>
-                <MultiSelectorContent>
-                  <MultiSelectorList>
-                    {partnerListData.map((partner) => (
-                      <MultiSelectorItem key={partner.id} value={partner.id}>
-                        {partner.name} - {partner.email}
-                      </MultiSelectorItem>
-                    ))}
-                  </MultiSelectorList>
-                </MultiSelectorContent>
-              </MultiSelector>
-            </div>
-          )}
-
+            {partnerListData && (
+              <div className="my-4">
+                <span className="text-sm">Allowed Redeem Partners</span>
+                <MultiSelector
+                  values={redeemPartnerIds}
+                  onValuesChange={setRedeemPartnerIds}
+                  loop
+                  className="w-full"
+                >
+                  <MultiSelectorTrigger>
+                    <MultiSelectorInput placeholder="Select Allowed Redeem Partner" />
+                  </MultiSelectorTrigger>
+                  <MultiSelectorContent>
+                    <MultiSelectorList>
+                      {partnerListData.map((partner) => (
+                        <MultiSelectorItem key={partner.id} value={partner.id}>
+                          {partner.name} - {partner.email}
+                        </MultiSelectorItem>
+                      ))}
+                    </MultiSelectorList>
+                  </MultiSelectorContent>
+                </MultiSelector>
+              </div>
+            )}
+          </div>
           <div className="flex flex-row items-center justify-end gap-2 mt-2">
             <CancelButton id={partnerId} campaignId={campaignId} />
             <SubmitButton />
@@ -335,7 +336,7 @@ const EditCampaignForm = ({
   const [topupPartnerIds, setTopupPartnerIds] = useState<string[]>([]);
   const [redeemPartnerIds, setRedeemPartnerIds] = useState<string[]>([]);
   const [menus, setMenus] = useState<{ label: string; status: boolean }[]>(
-    campaignData?.menu ?? [],
+    campaignData?.menu ?? []
   );
   const [image, setImage] = useState<string>(campaignData.image);
 
@@ -365,19 +366,19 @@ const EditCampaignForm = ({
       <form
         action={(formData: FormData) => {
           const data = {
-            name: formData.get('name') as string,
+            name: formData.get("name") as string,
             image,
-            defaultWallet: Number(formData.get('defaultWallet')),
+            defaultWallet: Number(formData.get("defaultWallet")),
             allowTopupPartners: topupPartnerIds,
             allowRedeemPartners: redeemPartnerIds,
             menu: menus,
-            status: formData.get('status') as string,
+            status: formData.get("status") as string,
           };
 
           editPartnerCampaignAction(
             partnerId,
             campaignData.id as unknown as string,
-            data,
+            data
           );
         }}
         className="flex flex-wrap my-4"

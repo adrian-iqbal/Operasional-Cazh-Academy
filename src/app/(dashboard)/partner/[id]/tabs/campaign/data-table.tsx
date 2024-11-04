@@ -2,7 +2,7 @@
 import { DataTable } from "@/components/templates";
 import { PartnerCampaignByIdType } from "@/types/partner";
 import { EmptyState } from "@/components/templates";
-import columns from "./columns";
+import useColumns from "./columns";
 import { useCurrentParams } from "@/hooks";
 
 const ListEmptyComponent = () => {
@@ -18,10 +18,13 @@ const ListEmptyComponent = () => {
 
 const PartnerCampaignTable = ({
   data,
+  id,
 }: {
   data: PartnerCampaignByIdType[] | undefined;
+  id: string;
 }) => {
   const { currentParams, replace } = useCurrentParams();
+  const { columns } = useColumns(id);
   if (!data) return null;
 
   return (

@@ -17,7 +17,7 @@ const Campaign = ({
         <PartnerCampaignModal {...{ partnerId: id }} />
       </div>
       <div className="px-4">
-        <PartnerCampaignTable {...{ data }} />
+        <PartnerCampaignTable {...{ data, id }} />
       </div>
     </>
   );

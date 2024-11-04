@@ -196,18 +196,22 @@ export default async function PartnerDetailInfo({
               <DropdownAction
                 {...{
                   action: [
-                    <Link key="edit" href={`/partner/${info.id}/edit`}>
+                    <Link
+                      key="edit"
+                      className="text-foreground"
+                      href={`/partner/${info.id}/edit`}
+                    >
                       Edit Partner
                     </Link>,
-                    info?.package !== info?.currentPackage ? (
-                      <ButtonImplementPackage
-                        key="implement"
-                        {...{ data: info }}
-                      />
-                    ) : null,
-                    !info?.packageData?.isDefault ? (
-                      <ButtonExtendPackage key="extend" {...{ data: info }} />
-                    ) : null,
+                    // info?.package !== info?.currentPackage ? (
+                    //   <ButtonImplementPackage
+                    //     key="implement"
+                    //     {...{ data: info }}
+                    //   />
+                    // ) : null,
+                    // !info?.packageData?.isDefault ? (
+                    //   <ButtonExtendPackage key="extend" {...{ data: info }} />
+                    // ) : null,
                   ],
                 }}
               />
@@ -222,6 +226,15 @@ export default async function PartnerDetailInfo({
                   </p>
                 </div>
               ))}
+              <div className="flex gap-2">
+                {info?.package !== info?.currentPackage ? (
+                  <ButtonImplementPackage {...{ data: info }} />
+                ) : null}
+
+                {!info?.packageData?.isDefault ? (
+                  <ButtonExtendPackage {...{ data: info }} />
+                ) : null}
+              </div>
             </CardContent>
           </Card>
         </div>

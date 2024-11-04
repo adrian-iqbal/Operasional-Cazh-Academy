@@ -1,22 +1,23 @@
-'use client';
+"use client";
 
-import { DataTable } from '@/components/templates';
+import { DataTable } from "@/components/templates";
 
-import { EmptyState } from '@/components/templates';
-import columns from './columns';
+import { EmptyState } from "@/components/templates";
+import useColumns from "./columns";
 
 const ListEmptyComponent = () => {
   return (
     <EmptyState
       {...{
         title: "This campaign doesn't have any wallet data",
-        description: 'Please add wallet data first',
+        description: "Please add wallet data first",
       }}
     />
   );
 };
 
-import { CampaignWalletType } from './columns';
+import { CampaignWalletType } from "./columns";
+import { useCurrentParams } from "@/hooks";
 
 const PartnerCampaignWalletTable = ({
   data,
@@ -25,12 +26,20 @@ const PartnerCampaignWalletTable = ({
   data: CampaignWalletType[] | undefined;
   onItemClick: (item: CampaignWalletType) => void;
 }) => {
+  const { currentParams, replace } = useCurrentParams();
+  const { columns } = useColumns(onItemClick);
   if (!data) return null;
 
   return (
     <DataTable
-      actions={['export', 'pagination']}
-      {...{ data, columns, ListEmptyComponent, onItemClick }}
+      actions={["export", "pagination", "add"]}
+      actionsData={{
+        add: () => {
+          currentParams.set("isAddWallet", "true");
+          replace();
+        },
+      }}
+      {...{ data, columns, ListEmptyComponent }}
     />
   );
 };

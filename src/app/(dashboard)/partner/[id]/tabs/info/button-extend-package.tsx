@@ -1,9 +1,9 @@
-'use client';
-import { extendPartnerPackage } from '@/services/partner-service';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { PartnerByIdType } from '@/types/partner';
-import { useToast } from '@/hooks';
+"use client";
+import { extendPartnerPackage } from "@/services/partner-service";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { PartnerByIdType } from "@/types/partner";
+import { useToast } from "@/hooks";
 
 type Props = {
   data: PartnerByIdType;
@@ -16,7 +16,7 @@ const ButtonExtendPackage = ({ data }: Props) => {
   if (!data?.packageData?.isDefault) {
     return (
       <Button
-        className="tablet:mx-4"
+        variant={"outline"}
         onClick={() =>
           extendPartnerPackage(data?.id)
             .then((response) => {
@@ -24,7 +24,7 @@ const ButtonExtendPackage = ({ data }: Props) => {
               router.refresh();
             })
             .catch((error) => {
-              toast({ title: error.message, variant: 'destructive' });
+              toast({ title: error.message, variant: "destructive" });
             })
         }
       >

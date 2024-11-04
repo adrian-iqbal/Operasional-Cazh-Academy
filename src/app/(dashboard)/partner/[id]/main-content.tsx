@@ -80,14 +80,14 @@ const PartnerDetailContent = async ({
       tabContent: <PartnerDetailCampaign {...{ id }} />,
     },
     {
-      key: "cashier",
-      label: "Cashier",
-      tabContent: <PartnerDetailCashier {...{ id }} />,
-    },
-    {
       key: "store",
       label: "Store",
       tabContent: <PartnerDetailStore {...{ id, searchParams }} />,
+    },
+    {
+      key: "cashier",
+      label: "Cashier",
+      tabContent: <PartnerDetailCashier {...{ id }} />,
     },
     {
       key: "productCategory",
