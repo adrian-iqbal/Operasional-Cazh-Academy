@@ -5,6 +5,7 @@ import { PartnerDataType } from "@/types/partner";
 import columns from "./columns";
 import { EmptyState } from "@/components/templates";
 import { SectionWrapper } from "@/components/layouts";
+import { useRouter } from "next/navigation";
 
 const ListEmptyComponent = () => {
   return (
@@ -22,13 +23,19 @@ const PartnerTable = ({
   data: PartnerDataType[] | undefined;
   totalData: number;
 }) => {
+  const router = useRouter();
   if (!data) return null;
 
   return (
     <SectionWrapper>
       <DataTable
         {...{ data, columns, ListEmptyComponent, totalData }}
-        actions={["export", "search", "pagination"]}
+        actions={["export", "search", "pagination", "add"]}
+        actionsData={{
+          add: () => {
+            router.replace("/partner/add");
+          },
+        }}
       />
     </SectionWrapper>
   );
