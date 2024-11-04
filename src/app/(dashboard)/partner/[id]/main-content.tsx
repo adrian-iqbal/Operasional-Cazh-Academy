@@ -112,7 +112,7 @@ const PartnerDetailContent = async ({
     {
       key: "Payment Setting",
       label: "Payment Setting",
-      tabContent: <PartnerDetailPaymentSetting {...{ id }} />,
+      tabContent: <PartnerDetailPaymentSetting {...{ id, searchParams }} />,
     },
   ];
 

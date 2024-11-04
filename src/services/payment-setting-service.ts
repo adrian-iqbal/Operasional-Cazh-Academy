@@ -236,10 +236,13 @@ export const partnerVendorUpdate = async (
   }
 };
 
-export const partnerTransactionList = async (partnerId: string) => {
+export const partnerTransactionList = async (
+  partnerId: string,
+  type: string
+) => {
   try {
     const response = await fetchServer().get({
-      url: `v1/partner/${partnerId}/payment-setting`,
+      url: `v1/partner/${partnerId}/payment-setting?type=${type}`,
     });
 
     return response;

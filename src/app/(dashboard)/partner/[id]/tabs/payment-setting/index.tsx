@@ -1,8 +1,18 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import VendorSetting from "./vendor";
 import TransactionSetting from "./transaction";
+import { SearchParamsType } from "@/types/general";
 
-const PartnerDetailPaymentSetting = ({ id }: { id: string }) => {
+const PartnerDetailPaymentSetting = ({
+  id,
+  searchParams = {
+    perPage: `10`,
+    page: `1`,
+  },
+}: {
+  id: string;
+  searchParams: SearchParamsType;
+}) => {
   const tabs = [
     {
       key: "vendor",
@@ -12,7 +22,7 @@ const PartnerDetailPaymentSetting = ({ id }: { id: string }) => {
     {
       key: "transaction",
       label: "Transaction Setting",
-      tabContent: <TransactionSetting {...{ id }} />,
+      tabContent: <TransactionSetting {...{ id, searchParams }} />,
     },
   ];
   return (

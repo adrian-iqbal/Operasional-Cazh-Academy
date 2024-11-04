@@ -3,7 +3,6 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import EditTransactionModal from "../../components/detail-partner-transaction-modal";
-import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/helpers";
 
 export default function useColumns(
@@ -65,13 +64,15 @@ export default function useColumns(
       accessorKey: "instructionLink",
       cell: ({ row }) =>
         row.original.instructionLink ? (
-          <Link target="__blank" href={row.original.instructionLink}>
-            <Button>Instruction Link</Button>
+          <Link
+            target="__blank"
+            className="text-text-link hover:underline"
+            href={row.original.instructionLink}
+          >
+            {row.original.instructionLink}
           </Link>
         ) : (
-          <Button disabled variant={"outline"}>
-            N/A
-          </Button>
+          <>N/A</>
         ),
     },
     {
