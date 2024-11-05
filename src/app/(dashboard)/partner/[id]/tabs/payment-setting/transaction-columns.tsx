@@ -76,10 +76,6 @@ export default function useColumns(
         ),
     },
     {
-      header: "Payment Link",
-      accessorKey: "paymentLink",
-    },
-    {
       header: "Action",
       accessorKey: "action",
       cell: ({ row }) => (
