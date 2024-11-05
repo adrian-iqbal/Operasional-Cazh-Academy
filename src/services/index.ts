@@ -49,7 +49,12 @@ import {
   getPartnerCampaignMembershipDetail,
   generatePartnerCampaignMembership,
 } from "./partner-campaign-service";
-import { userChangePassword, userLogin } from "./user-service";
+import {
+  userChangePassword,
+  userLogin,
+  info,
+  updateSetting,
+} from "./user-service";
 import {
   getCardByNumber,
   cardList,
@@ -95,6 +100,8 @@ import { otpList } from "./otp-service";
 import { pinList } from "./pin-service";
 
 export {
+  info,
+  updateSetting,
   cityList,
   editPartner,
   extendPartnerPackage,
