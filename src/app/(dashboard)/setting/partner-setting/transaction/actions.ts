@@ -1,18 +1,11 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import {
   partnerListTransactionDelete,
   partnerListTransactionUpdate,
 } from "@/services";
-
-interface ResponseType {
-  code: number;
-  message: string;
-  errors?: {
-    field: string;
-    location: string;
-    messages: string[];
-  }[];
-}
+import { ResponseType } from "@/types/general";
+import { TransactionType } from "@/types/payment-setting";
 
 export default function useActions() {
   const editPartnerListTransactionAction = async (
@@ -34,16 +27,14 @@ export default function useActions() {
     const response = (await partnerListTransactionUpdate(
       transactionId,
       data
-    )) as ResponseType;
+    )) as ResponseType<TransactionType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "Error",
-        description:
-          errors ?? response?.message ?? "Failed to update transaction",
+        description: errorMessage,
         variant: "destructive",
       });
 
@@ -67,16 +58,14 @@ export default function useActions() {
     const response = (await partnerListTransactionDelete(
       transactionId,
       data
-    )) as ResponseType;
+    )) as ResponseType<TransactionType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "Error",
-        description:
-          errors ?? response?.message ?? "Failed to delete transaction",
+        description: errorMessage,
         variant: "destructive",
       });
 

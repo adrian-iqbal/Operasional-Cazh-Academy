@@ -1,30 +1,37 @@
-import { toast } from '@/hooks';
-import { editPartnerCampaign } from '@/services';
+import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
+import { editPartnerCampaign } from "@/services";
+import { ResponseType } from "@/types/general";
+import { PartnerCampaignByIdType } from "@/types/partner";
 
 export default function useActions() {
   const editPartnerCampaignAction = async (
     partnerId: string,
     campaignId: string,
-    data: Record<string, unknown>,
+    data: Record<string, unknown>
   ) => {
-    try {
-      const result = await editPartnerCampaign(partnerId, campaignId, data);
+    const result = (await editPartnerCampaign(
+      partnerId,
+      campaignId,
+      data
+    )) as ResponseType<PartnerCampaignByIdType>;
 
-      if (!result) {
-        throw Error('Failed to update partner campaign');
-      }
+    const errorMessage = handleErrorMessage(result);
 
+    if (errorMessage) {
       toast({
-        title: result.message,
-        description: `Partner campaign ${result.data.name} updated successfully`,
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error: unknown) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+
+      return;
     }
+
+    toast({
+      title: result.message,
+      description: `Partner campaign ${result.data.name} updated successfully`,
+    });
   };
 
   return {

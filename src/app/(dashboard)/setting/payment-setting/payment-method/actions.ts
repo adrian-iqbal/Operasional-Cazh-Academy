@@ -1,9 +1,12 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import {
   paymentMethodCreate,
   paymentMethodDelete,
   paymentMethodUpdate,
 } from "@/services";
+import { ResponseType } from "@/types/general";
+import { PaymentMethodType } from "@/types/payment-setting";
 
 export default function useActions() {
   const addPaymentMethodAction = async (
@@ -11,33 +14,34 @@ export default function useActions() {
     vendorIds: string[],
     logo: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name") as string,
-        type: formData.get("type") as string,
-        code: formData.get("code") as string,
-        status: formData.get("status") as string,
-        logo,
-        vendorIds,
-      };
+    const data = {
+      name: formData.get("name") as string,
+      type: formData.get("type") as string,
+      code: formData.get("code") as string,
+      status: formData.get("status") as string,
+      logo,
+      vendorIds,
+    };
 
-      const response = await paymentMethodCreate(data);
+    const response = (await paymentMethodCreate(
+      data
+    )) as ResponseType<PaymentMethodType>;
 
-      if (!response) {
-        throw new Error("Failed to create Payment Method");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Payment Method created",
-        description: "Payment Method has been created successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+      return;
     }
+
+    toast({
+      title: "Payment Method created",
+      description: "Payment Method has been created successfully",
+    });
   };
 
   const editPaymentMethodAction = async (
@@ -46,62 +50,66 @@ export default function useActions() {
     logo: string,
     paymentMethodId: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name") as string,
-        type: formData.get("type") as string,
-        code: formData.get("code") as string,
-        status: formData.get("status") as string,
-        logo,
-        vendorIds,
-      };
+    const data = {
+      name: formData.get("name") as string,
+      type: formData.get("type") as string,
+      code: formData.get("code") as string,
+      status: formData.get("status") as string,
+      logo,
+      vendorIds,
+    };
 
-      const response = await paymentMethodUpdate(paymentMethodId, data);
+    const response = (await paymentMethodUpdate(
+      paymentMethodId,
+      data
+    )) as ResponseType<PaymentMethodType>;
 
-      if (!response) {
-        throw new Error("Failed to update Payment Method");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Payment Method updated",
-        description: "Payment Method has been updated successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+      return;
     }
+
+    toast({
+      title: "Payment Method updated",
+      description: "Payment Method has been updated successfully",
+    });
   };
 
   const deletePaymentMethodAction = async (
     formData: FormData,
     paymentMethodId: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name") as string,
-        forceDelete: formData.get("forceDelete") == "on",
-      };
+    const data = {
+      name: formData.get("name") as string,
+      forceDelete: formData.get("forceDelete") == "on",
+    };
 
-      const response = await paymentMethodDelete(paymentMethodId, data);
+    const response = (await paymentMethodDelete(
+      paymentMethodId,
+      data
+    )) as ResponseType<PaymentMethodType>;
 
-      if (!response) {
-        throw new Error("Failed to delete Payment Method");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Payment Method deleted",
-        description: "Payment Method has been deleted successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+      return;
     }
+
+    toast({
+      title: "Payment Method deleted",
+      description: "Payment Method has been deleted successfully",
+    });
   };
 
   return {

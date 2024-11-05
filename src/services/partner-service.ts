@@ -125,11 +125,11 @@ export const editPartner = async (
 ): Promise<{ data: PartnerDataType; message: string } | null> => {
   try {
     if (id) {
-      const partner = await fetchServer().post({
+      const partner = await fetchFn().post({
         url: `v1/partner/${id}`,
         body,
       });
-      return partner;
+      return partner as { data: PartnerDataType; message: string };
     }
     return null;
   } catch (error) {
@@ -151,11 +151,11 @@ export const addPartner = async ({
   };
 }): Promise<PartnerDataType> => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner`,
       body: data,
     });
-    return response;
+    return response as PartnerDataType;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });
   }
@@ -190,7 +190,7 @@ export const addPartnerStore = async (
   body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/store`,
       body,
     });
@@ -257,7 +257,7 @@ export const addPartnerCashier = async (
   body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/cashier`,
       body,
     });
@@ -272,7 +272,7 @@ export const deletePartnerCashier = async (
   cashierId: string
 ) => {
   try {
-    const response = await fetchServer().delete({
+    const response = await fetchFn().delete({
       url: `v1/partner/${partnerId}/cashier/${cashierId}`,
     });
     return response;
@@ -287,7 +287,7 @@ export const editPartnerStore = async (
   body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/store/${storeId}`,
       body,
     });
@@ -328,7 +328,7 @@ export const addPartnerProductCategory = async (
   body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/category`,
       body,
     });
@@ -344,7 +344,7 @@ export const editPartnerProductCategory = async (
   body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/category/${categoryId}`,
       body,
     });
@@ -372,7 +372,7 @@ export const addPartnerProduct = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/product`,
       body: data,
     });
@@ -399,7 +399,7 @@ export const partnerSettingUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/setting`,
       body: data,
     });
@@ -427,7 +427,7 @@ export const partnerBankingAccountCreate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/bank-account`,
       body: data,
     });
@@ -444,7 +444,7 @@ export const partnerBankingAccountUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/bank-account/${bankAccountId}`,
       body: data,
     });
@@ -460,7 +460,7 @@ export const partnerBankingAccountDelete = async (
   bankAccountId: string
 ) => {
   try {
-    const response = await fetchServer().delete({
+    const response = await fetchFn().delete({
       url: `v1/partner/${partnerId}/bank-account/${bankAccountId}`,
     });
 

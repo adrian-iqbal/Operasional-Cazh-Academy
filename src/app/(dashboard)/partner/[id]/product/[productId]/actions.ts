@@ -1,4 +1,5 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import {
   deletePartnerProductVariant,
   updatePartnerProduct,
@@ -8,7 +9,8 @@ import {
   createPartnerProductVariant,
   importPartnerProductVariant,
 } from "@/services/partner-service";
-import { ErrorResponseType } from "@/types/general";
+import { ResponseType } from "@/types/general";
+import { PartnerProductByIdType } from "@/types/partner";
 
 export default function useActions() {
   const editPartnerProductAction = async (
@@ -28,15 +30,14 @@ export default function useActions() {
       partnerId,
       productId,
       data
-    )) as ErrorResponseType;
+    )) as ResponseType<PartnerProductByIdType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: errors ?? response?.message ?? "Failed to update product",
+        description: errorMessage,
         variant: "destructive",
       });
 
@@ -70,16 +71,14 @@ export default function useActions() {
     const response = (await createPartnerProductVariant(
       partnerId,
       data
-    )) as ErrorResponseType;
+    )) as ResponseType<PartnerProductByIdType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description:
-          errors ?? response?.message ?? "Failed to add product variant",
+        description: errorMessage,
         variant: "destructive",
       });
 
@@ -116,16 +115,14 @@ export default function useActions() {
       productId,
       variantId,
       data
-    )) as ErrorResponseType;
+    )) as ResponseType<PartnerProductByIdType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description:
-          errors ?? response?.message ?? "Failed to update product variant",
+        description: errorMessage,
         variant: "destructive",
       });
 
@@ -147,16 +144,14 @@ export default function useActions() {
       partnerId,
       productId,
       variantId
-    )) as ErrorResponseType;
+    )) as ResponseType<PartnerProductByIdType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description:
-          errors ?? response?.message ?? "Failed to delete product variant",
+        description: errorMessage,
         variant: "destructive",
       });
 
@@ -186,16 +181,14 @@ export default function useActions() {
           partnerId,
           productId,
           data
-        )) as ErrorResponseType;
+        )) as ResponseType<PartnerProductByIdType>;
 
-        if (!response || response.code === 400) {
-          const errors = response.errors
-            ?.map((error) => `• ${error.messages.join(", ")}`)
-            .join("\n");
+        const errorMessage = handleErrorMessage(response);
+
+        if (errorMessage) {
           toast({
             title: "An error occurred",
-            description:
-              errors ?? response?.message ?? "Failed to import product variant",
+            description: errorMessage,
             variant: "destructive",
           });
 

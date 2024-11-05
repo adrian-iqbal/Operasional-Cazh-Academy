@@ -1,4 +1,5 @@
 "use server";
+import { fetchFn } from "@/lib";
 import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
 import fetchServer from "@/lib/helpers/server/fetch-server";
 
@@ -32,7 +33,7 @@ export const userDetail = async (id: string) => {
 
 export const userCreate = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/user`,
       body: data,
     });
@@ -45,7 +46,7 @@ export const userCreate = async (data: Record<string, unknown>) => {
 
 export const userUpdate = async (id: string, data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/user/${id}`,
       body: data,
     });

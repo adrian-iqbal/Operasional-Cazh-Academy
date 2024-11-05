@@ -1,5 +1,11 @@
 export type ResponseType<T> = {
   status: boolean;
+  code: number;
+  errors?: {
+    field: string;
+    location: string;
+    messages: string[];
+  }[];
   message: string;
   data: T;
 };

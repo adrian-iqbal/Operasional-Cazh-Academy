@@ -1,7 +1,8 @@
-'use server';
-import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
-import fetchServer from '@/lib/helpers/server/fetch-server';
-import { ListCardDataType, CardByNumberResponseType } from '@/types/card';
+"use server";
+import { fetchFn } from "@/lib";
+import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
+import fetchServer from "@/lib/helpers/server/fetch-server";
+import { ListCardDataType, CardByNumberResponseType } from "@/types/card";
 
 export const cardList = async ({
   page = 1,
@@ -22,7 +23,7 @@ export const cardList = async ({
     const response = await fetchServer().post({
       url: `v1/card?page=${page}&perPage=${perPage}&keyword=${keyword}`,
       body: {
-        showLastTransaction: 'on',
+        showLastTransaction: "on",
         partnerId,
         status,
         userStatus,
@@ -35,7 +36,7 @@ export const cardList = async ({
 };
 
 export const getCardByNumber = async (
-  cardNo: string,
+  cardNo: string
 ): Promise<CardByNumberResponseType> => {
   try {
     const response = await fetchServer().post({
@@ -49,10 +50,10 @@ export const getCardByNumber = async (
 
 export const setMaxBalanceWallet = async (
   walletId: number,
-  data: Record<string, unknown>,
+  data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/card/wallet/${walletId}/max-balance`,
       body: data,
     });
@@ -64,10 +65,10 @@ export const setMaxBalanceWallet = async (
 
 export const updateRfid = async (
   cardNo: string,
-  data: Record<string, unknown>,
+  data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().put({
+    const response = await fetchFn().put({
       url: `v1/card/${cardNo}`,
       body: data,
     });
@@ -80,7 +81,7 @@ export const updateRfid = async (
 export const listTransaction = async (
   membershipId: string,
   startDate: string,
-  endDate: string,
+  endDate: string
 ) => {
   try {
     const response = await fetchServer().get({
@@ -94,7 +95,7 @@ export const listTransaction = async (
 
 export const topup = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/transaction/topup`,
       body: data,
     });
@@ -107,7 +108,7 @@ export const topup = async (data: Record<string, unknown>) => {
 
 export const redeem = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/transaction/redeem`,
       body: data,
     });
@@ -120,7 +121,7 @@ export const redeem = async (data: Record<string, unknown>) => {
 
 export const block = async (cardNo: string) => {
   try {
-    const response = await fetchServer().get({
+    const response = await fetchFn().get({
       url: `v1/card/${cardNo}/block`,
     });
 
@@ -132,7 +133,7 @@ export const block = async (cardNo: string) => {
 
 export const unblock = async (cardNo: string) => {
   try {
-    const response = await fetchServer().get({
+    const response = await fetchFn().get({
       url: `v1/card/${cardNo}/unblock`,
     });
 

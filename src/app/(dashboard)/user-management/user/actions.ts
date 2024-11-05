@@ -1,5 +1,8 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import { userUpdate } from "@/services";
+import { UserType } from "@/types/auth";
+import { ResponseType } from "@/types/general";
 
 export default function useActions() {
   const editUserAction = async (
@@ -7,41 +10,40 @@ export default function useActions() {
     permissions: string[],
     userId: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        phoneNumber: formData.get("phoneNumber"),
-        status: formData.get("status"),
-        allowedPartners:
-          formData.get("allowedPartners") == "not set"
-            ? []
-            : [formData.get("allowedPartners")],
-        allowedStores:
-          formData.get("allowedStores") == "not set"
-            ? []
-            : [formData.get("allowedStores")],
-        showBalance: formData.get("showBalanceUser") == "on",
-        permissions,
-      };
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phoneNumber: formData.get("phoneNumber"),
+      status: formData.get("status"),
+      allowedPartners:
+        formData.get("allowedPartners") == "not set"
+          ? []
+          : [formData.get("allowedPartners")],
+      allowedStores:
+        formData.get("allowedStores") == "not set"
+          ? []
+          : [formData.get("allowedStores")],
+      showBalance: formData.get("showBalanceUser") == "on",
+      permissions,
+    };
 
-      const response = await userUpdate(userId, data);
+    const response = (await userUpdate(userId, data)) as ResponseType<UserType>;
 
-      if (!response) {
-        throw new Error("User update failed");
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: "Success",
-        description: "User updated successfully",
-      });
-    } catch (error) {
-      toast({
-        title: "An error occured",
-        description: (error as Error).message,
+        title: "Error",
+        description: errorMessage,
         variant: "destructive",
       });
+      return;
     }
+
+    toast({
+      title: "Success",
+      description: "User updated successfully",
+    });
   };
 
   return { editUserAction };

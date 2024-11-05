@@ -1,57 +1,63 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import { clientUpdate, clientCreate } from "@/services";
+import { ClientType } from "@/types/client";
+import { ResponseType } from "@/types/general";
 
 export default function useActions() {
   const addClientAction = async (formData: FormData) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        expiration: formData.get("expiration"),
-      };
+    const data = {
+      name: formData.get("name"),
+      expiration: formData.get("expiration"),
+    };
 
-      const response = await clientCreate(data);
+    const response = (await clientCreate(data)) as ResponseType<ClientType>;
 
-      if (!response) {
-        throw new Error("Failed to create client");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success",
-        description: `Client ${response.data.name} has been created`,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success",
+      description: `Client has been created`,
+    });
   };
 
   const editClientAction = async (formData: FormData, clientId: string) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        expiration: formData.get("expiration"),
-      };
+    const data = {
+      name: formData.get("name"),
+      expiration: formData.get("expiration"),
+    };
 
-      const response = await clientUpdate(clientId, data);
+    const response = (await clientUpdate(
+      clientId,
+      data
+    )) as ResponseType<ClientType>;
 
-      if (!response) {
-        throw new Error("Failed to update client");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success",
-        description: `Client ${response.data.name} has been updated`,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success",
+      description: `Client has been updated`,
+    });
   };
 
   return { editClientAction, addClientAction };

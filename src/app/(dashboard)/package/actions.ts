@@ -1,81 +1,87 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import { packageCreate, packageUpdate } from "@/services";
+import { ResponseType } from "@/types/general";
+import { PackageType } from "@/types/package";
 
 export default function useActions() {
   const addPackageAction = async (formData: FormData) => {
-    try {
-      const data = {
-        name: formData.get("name") as string,
-        type: formData.get("type") as string,
-        description: formData.get("description") as string,
-        maxStore: formData.get("maxStore") as string,
-        maxCashier: formData.get("maxCashier") as string,
-        maxProduct: formData.get("maxProduct") as string,
-        maxVariant: formData.get("maxVariant") as string,
-        expiredDays: formData.get("expiredDays") as string,
-        expiredDaysDiscount: formData.get("expiredDaysDiscount") as string,
-        price: formData.get("price") as string,
-        status: formData.get("status") as string,
-        isDefault: formData.get("isDefault") == "on",
-        isPublic: formData.get("isPublic") == "on",
-        isDefaultOnboarding: formData.get("isDefaultOnboarding") == "on",
-      };
+    const data = {
+      name: formData.get("name") as string,
+      type: formData.get("type") as string,
+      description: formData.get("description") as string,
+      maxStore: formData.get("maxStore") as string,
+      maxCashier: formData.get("maxCashier") as string,
+      maxProduct: formData.get("maxProduct") as string,
+      maxVariant: formData.get("maxVariant") as string,
+      expiredDays: formData.get("expiredDays") as string,
+      expiredDaysDiscount: formData.get("expiredDaysDiscount") as string,
+      price: formData.get("price") as string,
+      status: formData.get("status") as string,
+      isDefault: formData.get("isDefault") == "on",
+      isPublic: formData.get("isPublic") == "on",
+      isDefaultOnboarding: formData.get("isDefaultOnboarding") == "on",
+    };
 
-      const response = await packageCreate(data);
+    const response = (await packageCreate(data)) as ResponseType<PackageType>;
 
-      if (!response) {
-        throw new Error("Failed to add package!");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success!",
-        description: response.message,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured!",
-        description: (error as Error)?.message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: response.message,
+    });
   };
 
   const editPackageAction = async (formData: FormData, packageId: string) => {
-    try {
-      const data = {
-        name: formData.get("name") as string,
-        type: formData.get("type") as string,
-        description: formData.get("description") as string,
-        maxStore: formData.get("maxStore") as string,
-        maxCashier: formData.get("maxCashier") as string,
-        maxProduct: formData.get("maxProduct") as string,
-        maxVariant: formData.get("maxVariant") as string,
-        expiredDays: formData.get("expiredDays") as string,
-        expiredDaysDiscount: formData.get("expiredDaysDiscount") as string,
-        price: formData.get("price") as string,
-        status: formData.get("status") as string,
-        isDefault: formData.get("isDefault") == "on",
-        isPublic: formData.get("isPublic") == "on",
-        isDefaultOnboarding: formData.get("isDefaultOnboarding") == "on",
-      };
+    const data = {
+      name: formData.get("name") as string,
+      type: formData.get("type") as string,
+      description: formData.get("description") as string,
+      maxStore: formData.get("maxStore") as string,
+      maxCashier: formData.get("maxCashier") as string,
+      maxProduct: formData.get("maxProduct") as string,
+      maxVariant: formData.get("maxVariant") as string,
+      expiredDays: formData.get("expiredDays") as string,
+      expiredDaysDiscount: formData.get("expiredDaysDiscount") as string,
+      price: formData.get("price") as string,
+      status: formData.get("status") as string,
+      isDefault: formData.get("isDefault") == "on",
+      isPublic: formData.get("isPublic") == "on",
+      isDefaultOnboarding: formData.get("isDefaultOnboarding") == "on",
+    };
 
-      const response = await packageUpdate(packageId, data);
+    const response = (await packageUpdate(
+      packageId,
+      data
+    )) as ResponseType<PackageType>;
 
-      if (!response) {
-        throw new Error("Failed to update package!");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success!",
-        description: response.message,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured!",
-        description: (error as Error)?.message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: response.message,
+    });
   };
 
   return { editPackageAction, addPackageAction };

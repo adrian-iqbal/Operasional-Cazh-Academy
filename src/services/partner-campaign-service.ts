@@ -1,14 +1,15 @@
-'use server';
-import fetchServer from '@/lib/helpers/server/fetch-server';
-import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
+"use server";
+import fetchServer from "@/lib/helpers/server/fetch-server";
+import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
 import {
   PartnerCampaignByIdResponseType,
   PartnerCampaignDetailByIdResponseType,
-} from '@/types/partner';
+} from "@/types/partner";
+import { fetchFn } from "@/lib";
 
 export const getPartnerCampaignDetailById = async (
   id: string,
-  campaignId: string,
+  campaignId: string
 ): Promise<PartnerCampaignDetailByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -21,7 +22,7 @@ export const getPartnerCampaignDetailById = async (
 };
 
 export const getPartnerCampaignById = async (
-  id: string,
+  id: string
 ): Promise<PartnerCampaignByIdResponseType> => {
   try {
     const response = await fetchServer().get({
@@ -35,10 +36,10 @@ export const getPartnerCampaignById = async (
 
 export const addPartnerCampaign = async (
   id: string,
-  body: { name: string; image: string },
+  body: { name: string; image: string }
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${id}/campaign`,
       body,
     });
@@ -51,10 +52,10 @@ export const addPartnerCampaign = async (
 export const editPartnerCampaign = async (
   id: string,
   campaignId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${id}/campaign/${campaignId}`,
       body,
     });
@@ -66,10 +67,10 @@ export const editPartnerCampaign = async (
 
 export const addPartnerCampaignWallet = async (
   campaignId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${campaignId}/campaign_wallet`,
       body,
     });
@@ -82,10 +83,10 @@ export const addPartnerCampaignWallet = async (
 export const editPartnerCampaignWallet = async (
   campaignId: string,
   walletId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${campaignId}/campaign_wallet/${walletId}`,
       body,
     });
@@ -98,7 +99,7 @@ export const editPartnerCampaignWallet = async (
 export const getPartnerCampaignMembershipDetail = async (
   id: string,
   campaignId: string,
-  membershipId: string,
+  membershipId: string
 ) => {
   try {
     const response = await fetchServer().get({
@@ -113,10 +114,10 @@ export const getPartnerCampaignMembershipDetail = async (
 export const generatePartnerCampaignMembership = async (
   id: string,
   campaignId: string,
-  body: Record<string, unknown>,
+  body: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${id}/campaign/${campaignId}/generate_membership`,
       body,
     });

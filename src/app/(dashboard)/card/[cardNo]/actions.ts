@@ -1,4 +1,4 @@
-import { toast } from '@/hooks';
+import { toast } from "@/hooks";
 import {
   block,
   redeem,
@@ -6,149 +6,156 @@ import {
   topup,
   unblock,
   updateRfid,
-} from '@/services';
-import { formatCurrency } from '@/lib/helpers';
+} from "@/services";
+import { formatCurrency } from "@/lib/helpers";
+import { ResponseType } from "@/types/general";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 
 export default function useActions() {
   const setMaxBalanceWalletAction = async (
     formData: FormData,
-    walletId: number,
+    walletId: number
   ) => {
-    try {
-      const data = {
-        maximumBalance: formData.get('maximumBalance') as string,
-      };
-      const response = await setMaxBalanceWallet(walletId, data);
+    const data = {
+      maximumBalance: formData.get("maximumBalance") as string,
+    };
+    const response = (await setMaxBalanceWallet(
+      walletId,
+      data
+    )) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to set maximum balance wallet');
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: 'Success!',
-        description: 'Maximum balance has been set.',
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: "Maximum balance has been set.",
+    });
   };
 
   const updateRfidAction = async (formData: FormData, cardNo: string) => {
-    try {
-      const data = {
-        rfid: formData.get('rfid') as string,
-      };
-      const response = await updateRfid(cardNo, data);
+    const data = {
+      rfid: formData.get("rfid") as string,
+    };
+    const response = (await updateRfid(cardNo, data)) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to update RFID');
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: 'Success!',
-        description: 'RFID has been set.',
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: "RFID has been set.",
+    });
   };
 
   const topupAction = async (formData: FormData) => {
-    try {
-      const data = {
-        amount: Number(formData.get('amountTopup')),
-        walletId: Number(formData.get('walletTopup')),
-      };
-      const response = await topup(data);
+    const data = {
+      amount: Number(formData.get("amountTopup")),
+      walletId: Number(formData.get("walletTopup")),
+    };
+    const response = (await topup(data)) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to topup');
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: 'Success!',
-        description: `Topup ${formatCurrency(data.amount)} successfully!`,
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: `Topup ${formatCurrency(data.amount)} successfully!`,
+    });
   };
 
   const redeemAction = async (formData: FormData) => {
-    try {
-      const data = {
-        amount: Number(formData.get('amountRedeem')),
-        walletId: Number(formData.get('walletRedeem')),
-      };
-      const response = await redeem(data);
+    const data = {
+      amount: Number(formData.get("amountRedeem")),
+      walletId: Number(formData.get("walletRedeem")),
+    };
+    const response = (await redeem(data)) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to redeem');
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: 'Success!',
-        description: `Redeem ${formatCurrency(data.amount)} successfully!`,
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: `Redeem ${formatCurrency(data.amount)} successfully!`,
+    });
   };
 
   const blockAction = async (cardNo: string) => {
-    try {
-      const response = await block(cardNo);
+    const response = (await block(cardNo)) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to block card');
-      }
+    const errorMessage = handleErrorMessage(response);
 
+    if (errorMessage) {
       toast({
-        title: 'Success!',
-        description: 'Card has been blocked.',
+        title: "An error occured!",
+        description: errorMessage,
+        variant: "destructive",
       });
-    } catch (error) {
-      toast({
-        title: 'An error occured!',
-        description: (error as Error)?.message,
-        variant: 'destructive',
-      });
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: "Card has been blocked.",
+    });
   };
 
   const unblockAction = async (cardNo: string) => {
     try {
-      const response = await unblock(cardNo);
+      const response = (await unblock(cardNo)) as ResponseType<unknown>;
 
-      if (!response) {
-        throw Error('Failed to unblock card');
+      const errorMessage = handleErrorMessage(response);
+
+      if (errorMessage) {
+        toast({
+          title: "An error occured!",
+          description: errorMessage,
+          variant: "destructive",
+        });
+        return;
       }
 
       toast({
-        title: 'Success!',
-        description: 'Card has been unblocked.',
+        title: "Success!",
+        description: "Card has been unblocked.",
       });
     } catch (error) {
       toast({
-        title: 'An error occured!',
+        title: "An error occured!",
         description: (error as Error)?.message,
-        variant: 'destructive',
+        variant: "destructive",
       });
     }
   };

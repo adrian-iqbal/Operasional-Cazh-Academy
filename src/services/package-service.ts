@@ -1,4 +1,5 @@
 "use server";
+import { fetchFn } from "@/lib";
 import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
 import fetchServer from "@/lib/helpers/server/fetch-server";
 
@@ -20,7 +21,7 @@ export const packageList = async (
 
 export const packageCreate = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/package`,
       body: data,
     });
@@ -36,7 +37,7 @@ export const packageUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/package/${packageId}`,
       body: data,
     });

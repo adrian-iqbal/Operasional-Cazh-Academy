@@ -1,34 +1,37 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import { userCreate, userUpdate } from "@/services";
+import { UserType } from "@/types/auth";
+import { ResponseType } from "@/types/general";
 
 export default function useActions() {
   const addSalesAction = async (formData: FormData, permissions: string[]) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        phoneNumber: formData.get("phoneNumber"),
-        status: formData.get("status"),
-        permissions,
-      };
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phoneNumber: formData.get("phoneNumber"),
+      status: formData.get("status"),
+      permissions,
+    };
 
-      const response = await userCreate(data);
+    const response = (await userCreate(data)) as ResponseType<UserType>;
 
-      if (!response) {
-        throw new Error("Failed to create sales");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success!",
-        description: response.message,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured!",
-        description: (error as Error)?.message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: "Sales has been created",
+    });
   };
 
   const editSalesAction = async (
@@ -36,31 +39,34 @@ export default function useActions() {
     permissions: string[],
     salesId: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        email: formData.get("email"),
-        phoneNumber: formData.get("phoneNumber"),
-        status: formData.get("status"),
-        permissions,
-      };
-      const response = await userUpdate(salesId, data);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phoneNumber: formData.get("phoneNumber"),
+      status: formData.get("status"),
+      permissions,
+    };
+    const response = (await userUpdate(
+      salesId,
+      data
+    )) as ResponseType<UserType>;
 
-      if (!response) {
-        throw new Error("Failed to update sales");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Success!",
-        description: response.message,
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occured!",
-        description: (error as Error)?.message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Success!",
+      description: response.message,
+    });
   };
 
   return { addSalesAction, editSalesAction };

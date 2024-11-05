@@ -1,5 +1,8 @@
 import { toast } from "@/hooks";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 import { vendorCreate, vendorDelete, vendorUpdate } from "@/services";
+import { ResponseType } from "@/types/general";
+import { VendorType } from "@/types/payment-setting";
 
 export default function useActions() {
   const addVendorAction = async (
@@ -7,32 +10,32 @@ export default function useActions() {
     settings: string,
     logo: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        type: formData.get("type"),
-        status: formData.get("status"),
-        settings,
-        logo,
-      };
+    const data = {
+      name: formData.get("name"),
+      type: formData.get("type"),
+      status: formData.get("status"),
+      settings,
+      logo,
+    };
 
-      const response = await vendorCreate(data);
+    const response = (await vendorCreate(data)) as ResponseType<VendorType>;
 
-      if (!response) {
-        throw new Error("Failed to add vendor");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Vendor added",
-        description: "Vendor has been added successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Vendor added",
+      description: "Vendor has been added successfully",
+    });
   };
 
   const editVendorAction = async (
@@ -41,58 +44,64 @@ export default function useActions() {
     logo: string,
     vendorId: string
   ) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        type: formData.get("type"),
-        status: formData.get("status"),
-        settings,
-        logo,
-      };
+    const data = {
+      name: formData.get("name"),
+      type: formData.get("type"),
+      status: formData.get("status"),
+      settings,
+      logo,
+    };
 
-      const response = await vendorUpdate(vendorId, data);
+    const response = (await vendorUpdate(
+      vendorId,
+      data
+    )) as ResponseType<VendorType>;
 
-      if (!response) {
-        throw new Error("Failed to update vendor");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Vendor updated",
-        description: "Vendor has been updated successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Vendor updated",
+      description: "Vendor has been updated successfully",
+    });
   };
 
   const deleteVendorAction = async (formData: FormData, vendorId: string) => {
-    try {
-      const data = {
-        name: formData.get("name"),
-        forceDelete: formData.get("forceDelete") == "on",
-      };
+    const data = {
+      name: formData.get("name"),
+      forceDelete: formData.get("forceDelete") == "on",
+    };
 
-      const response = await vendorDelete(vendorId, data);
+    const response = (await vendorDelete(
+      vendorId,
+      data
+    )) as ResponseType<VendorType>;
 
-      if (!response) {
-        throw new Error("Failed to delete vendor");
-      }
+    const errorMessage = handleErrorMessage(response);
 
-      toast({
-        title: "Vendor deleted",
-        description: "Vendor has been deleted successfully",
-      });
-    } catch (error) {
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: (error as Error).message,
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
+
+    toast({
+      title: "Vendor deleted",
+      description: "Vendor has been deleted successfully",
+    });
   };
 
   return { editVendorAction, deleteVendorAction, addVendorAction };

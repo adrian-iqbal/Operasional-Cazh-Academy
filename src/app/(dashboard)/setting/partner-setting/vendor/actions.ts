@@ -1,15 +1,8 @@
 import { partnerListVendorDelete, partnerListVendorUpdate } from "@/services";
 import { toast } from "@/hooks";
-
-interface ResponseType {
-  code: number;
-  message: string;
-  errors?: {
-    field: string;
-    location: string;
-    messages: string[];
-  }[];
-}
+import { ResponseType } from "@/types/general";
+import { VendorType } from "@/types/payment-setting";
+import { handleErrorMessage } from "@/lib/helpers/general/handle-error-message";
 
 export default function useActions() {
   const editPartnerListVendor = async (
@@ -28,17 +21,18 @@ export default function useActions() {
     const response = (await partnerListVendorUpdate(
       vendorId,
       data
-    )) as ResponseType;
+    )) as ResponseType<VendorType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: errors ?? response?.message ?? "Failed to update vendor",
+        description: errorMessage,
         variant: "destructive",
       });
+
+      return;
     }
 
     if (response) {
@@ -60,15 +54,14 @@ export default function useActions() {
     const response = (await partnerListVendorDelete(
       vendorId,
       data
-    )) as ResponseType;
+    )) as ResponseType<VendorType>;
 
-    if (!response || response.code === 400) {
-      const errors = response.errors
-        ?.map((error) => `• ${error.messages.join(", ")}`)
-        .join("\n");
+    const errorMessage = handleErrorMessage(response);
+
+    if (errorMessage) {
       toast({
         title: "An error occurred",
-        description: errors ?? response?.message ?? "Failed to delete vendor",
+        description: errorMessage,
         variant: "destructive",
       });
 

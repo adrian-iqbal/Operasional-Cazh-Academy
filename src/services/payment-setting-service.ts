@@ -33,7 +33,7 @@ export const updatePaymentSetting = async (
 
 export const vendorCreate = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/vendors`,
       body: data,
     });
@@ -61,7 +61,7 @@ export const vendorUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/vendors/${vendorId}`,
       body: data,
     });
@@ -77,7 +77,7 @@ export const vendorDelete = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().delete({
+    const response = await fetchFn().delete({
       url: `v1/payment-setting/vendors/${vendorId}`,
       body: data,
     });
@@ -102,7 +102,7 @@ export const paymentMethodList = async () => {
 
 export const paymentMethodCreate = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/methods`,
       body: data,
     });
@@ -118,7 +118,7 @@ export const paymentMethodUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/methods/${paymentMethodId}`,
       body: data,
     });
@@ -134,7 +134,7 @@ export const paymentMethodDelete = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().delete({
+    const response = await fetchFn().delete({
       url: `v1/payment-setting/methods/${paymentMethodId}`,
       body: data,
     });
@@ -164,7 +164,7 @@ export const transactionList = async (
 
 export const transactionCreate = async (data: Record<string, unknown>) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/transactions`,
       body: data,
     });
@@ -180,7 +180,7 @@ export const transactionUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/payment-setting/transactions/${transactionId}`,
       body: data,
     });
@@ -196,7 +196,7 @@ export const transactionDelete = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().delete({
+    const response = await fetchFn().delete({
       url: `v1/payment-setting/transactions/${transactionId}`,
       body: data,
     });
@@ -225,7 +225,7 @@ export const partnerVendorUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/payment-vendor/${vendorId}`,
       body: data,
     });
@@ -257,7 +257,7 @@ export const partnerTransactionUpdate = async (
   data: Record<string, unknown>
 ) => {
   try {
-    const response = await fetchServer().post({
+    const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/payment-setting/${settingId}`,
       body: data,
     });
