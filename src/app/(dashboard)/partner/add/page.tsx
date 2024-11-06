@@ -1,11 +1,14 @@
-import SectionWrapper from '@/components/layouts/section-wrapper';
-import MainContent from './main-content';
+import { SectionWrapper, Navbar } from "@/components/layouts";
+import MainContent from "./main-content";
 
 const AddPartnerPage = async () => {
   return (
-    <SectionWrapper>
-      <MainContent />
-    </SectionWrapper>
+    <>
+      <Navbar title="Add Partner" />
+      <SectionWrapper>
+        <MainContent />
+      </SectionWrapper>
+    </>
   );
 };
 
