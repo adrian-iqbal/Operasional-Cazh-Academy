@@ -50,6 +50,8 @@ const DetailVendorForm = ({ vendor, partnerId }: DetailVendorModalProps) => {
     JSON.stringify(vendor.settings, null, 2)
   );
 
+  const [logo] = useState<string>(vendor.logo ?? "");
+
   const form = useForm<z.infer<typeof vendorSchema>>({
     resolver: zodResolver(vendorSchema),
     defaultValues: {
@@ -62,7 +64,12 @@ const DetailVendorForm = ({ vendor, partnerId }: DetailVendorModalProps) => {
       <form
         className="space-y-4"
         action={() =>
-          editPartnerVendorAction(settings, partnerId, vendor.id as string)
+          editPartnerVendorAction(
+            logo,
+            settings,
+            partnerId,
+            vendor.id as string
+          )
         }
       >
         <FormField

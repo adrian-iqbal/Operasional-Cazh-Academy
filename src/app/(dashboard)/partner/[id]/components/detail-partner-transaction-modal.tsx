@@ -65,8 +65,8 @@ const EditTransactionForm = ({
 
   const form = useForm<z.infer<typeof partnerTransactionSchema>>({
     defaultValues: {
-      paymentMethodId: transaction.paymentMethod._id,
-      paymentVendorId: transaction.paymentVendor._id,
+      paymentMethodId: transaction.paymentMethod.id,
+      paymentVendorId: transaction.paymentVendor.id,
       sequence: transaction.sequence,
       minimumAmount: transaction.minimumAmount,
       fee: transaction.fee,
@@ -85,7 +85,7 @@ const EditTransactionForm = ({
           editPartnerTransactionAction(
             formData,
             partnerId,
-            transaction._id as string
+            transaction.id as string
           )
         }
       >

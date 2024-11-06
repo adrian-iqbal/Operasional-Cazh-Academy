@@ -609,11 +609,13 @@ export default function useActions() {
   };
 
   const editPartnerVendorAction = async (
+    logo: string,
     settings: string,
     partnerId: string,
     settingId: string
   ) => {
     const data = {
+      logo,
       settings,
     };
 
