@@ -16,34 +16,21 @@ import { useCurrentParams } from "@/hooks";
 
 export default function RangeDate({
   className,
-}: React.HTMLAttributes<HTMLDivElement>) {
+  onValueChange,
+}: React.HTMLAttributes<HTMLDivElement> & {
+  onValueChange?: (range: DateRange | undefined) => void;
+}) {
+  const { currentParams } = useCurrentParams();
   const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(),
-    to: addDays(new Date(), 30),
+    from: new Date(currentParams.get("from") || Date.now()),
+    to: new Date(currentParams.get("to") || addDays(new Date(), 30)),
   });
 
-  const { currentParams, replace } = useCurrentParams();
-
-  const onSelect = (date: DateRange | undefined) => {
-    if (!date) {
-      setDate(undefined);
-      currentParams.delete("from");
-      currentParams.delete("to");
-      replace();
-      return;
-    }
-
-    if (date.from) {
-      currentParams.set("from", format(date.from, "yyyy-MM-dd"));
-    }
-
-    if (date.to) {
-      currentParams.set("to", format(date.to, "yyyy-MM-dd"));
-    }
-
-    setDate(date);
-    replace();
+  const onSelect = (range: DateRange | undefined) => {
+    setDate(range);
   };
+
+  onValueChange && onValueChange(date);
 
   return (
     <div className={cn("grid gap-2", className)}>
@@ -53,7 +40,7 @@ export default function RangeDate({
             id="date"
             variant={"outline"}
             className={cn(
-              "h-11 justify-start text-left font-normal flex gap-2 w-full bg-background/60 border border-border shadow",
+              "h-11 justify-start text-left font-normal flex gap-2 w-full bg-surface-lowered/50 border border-border shadow",
               !date && "text-muted-foreground"
             )}
           >

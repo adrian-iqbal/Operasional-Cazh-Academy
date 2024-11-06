@@ -22,6 +22,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Label } from "@/components/ui/label";
 import { useMemo, useState } from "react";
 import RangeDate from "@/components/ui/date-picker";
+import { format } from "date-fns";
 
 export default function HeaderActions<T>({
   addLabel,
@@ -57,11 +58,10 @@ export default function HeaderActions<T>({
         {actions?.includes("search") && (
           <Search placeholder={searchPlaceholder} />
         )}
-        {actions?.includes("range-date") && <RangeDate />}
       </div>
 
       <div className="ml-auto flex items-center gap-2">
-        {actions?.includes("filter") && (
+        {(actions?.includes("filter") || actions?.includes("range-date")) && (
           <DropdownMenu
             open={isDropdownOpen}
             onOpenChange={(v) => setIsDropdownOpen(v)}
@@ -83,34 +83,64 @@ export default function HeaderActions<T>({
                     <span className="h-6 w-6 animate-spin rounded-full border-2 border-primary-foreground/50 border-t-primary" />
                   </div>
                 ) : (
-                  filterData?.map((filter) => (
-                    <div className="mb-1.5" key={filter.key}>
-                      <Label htmlFor={filter.key} className="text-foreground">
-                        {filter.label}
-                      </Label>
-                      <Select
-                        name={filter.key}
-                        {...(searchParams.has(filter.key) && {
-                          defaultValue: searchParams.get(filter.key) as string,
-                        })}
-                        onValueChange={(v) => currentParams.set(filter.key, v)}
-                      >
-                        <SelectTrigger className="mt-1 w-[180px] text-foreground">
-                          <SelectValue placeholder={"Pilih " + filter.label} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {filter.data?.map((dataFilter) => (
-                            <SelectItem
-                              key={dataFilter?.value}
-                              value={dataFilter.value}
-                            >
-                              {dataFilter?.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  ))
+                  <>
+                    {actions?.includes("range-date") && (
+                      <div className="mb-2">
+                        <Label className="text-foreground">Range Date</Label>
+                        <RangeDate
+                          onValueChange={(date) => {
+                            if (date?.from && date?.to) {
+                              currentParams.set(
+                                "from",
+                                format(date.from, "yyyy-MM-dd")
+                              );
+                              currentParams.set(
+                                "to",
+                                format(date.to, "yyyy-MM-dd")
+                              );
+                            } else {
+                              currentParams.delete("from");
+                              currentParams.delete("to");
+                            }
+                          }}
+                        />
+                      </div>
+                    )}
+                    {filterData?.map((filter) => (
+                      <div className="mb-1.5" key={filter.key}>
+                        <Label htmlFor={filter.key} className="text-foreground">
+                          {filter.label}
+                        </Label>
+                        <Select
+                          name={filter.key}
+                          {...(searchParams.has(filter.key) && {
+                            defaultValue: searchParams.get(
+                              filter.key
+                            ) as string,
+                          })}
+                          onValueChange={(v) =>
+                            currentParams.set(filter.key, v)
+                          }
+                        >
+                          <SelectTrigger className="mt-1 min-w-[180px] text-foreground">
+                            <SelectValue
+                              placeholder={"Pilih " + filter.label}
+                            />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {filter.data?.map((dataFilter) => (
+                              <SelectItem
+                                key={dataFilter?.value}
+                                value={dataFilter.value}
+                              >
+                                {dataFilter?.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ))}
+                  </>
                 )}
               </div>
               <DropdownMenuSeparator />
