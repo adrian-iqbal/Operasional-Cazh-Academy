@@ -184,7 +184,7 @@ export default async function PartnerDetailInfo({
     },
   ];
   return (
-    <div className="p-4">
+    <>
       {info && (
         <div className="flex flex-col tablet:flex-row">
           <Card className="w-full">
@@ -239,6 +239,6 @@ export default async function PartnerDetailInfo({
           </Card>
         </div>
       )}
-    </div>
+    </>
   );
 }

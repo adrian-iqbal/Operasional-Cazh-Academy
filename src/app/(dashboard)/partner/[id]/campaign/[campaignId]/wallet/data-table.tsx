@@ -32,7 +32,8 @@ const PartnerCampaignWalletTable = ({
 
   return (
     <DataTable
-      actions={["export", "pagination", "add"]}
+      actions={["pagination", "add"]}
+      title="Wallet List"
       actionsData={{
         add: () => {
           currentParams.set("isAddWallet", "true");

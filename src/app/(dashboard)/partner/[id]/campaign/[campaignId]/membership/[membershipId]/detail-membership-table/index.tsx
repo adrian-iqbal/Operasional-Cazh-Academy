@@ -12,7 +12,9 @@ const PartnerCampaignDetailMembershipTable = ({
 }) => {
   if (!data) return null;
 
-  return <DataTable {...{ data, columns, onItemClick }} />;
+  return (
+    <DataTable {...{ data, columns, onItemClick }} title="Detail Card List" />
+  );
 };
 
 export default PartnerCampaignDetailMembershipTable;

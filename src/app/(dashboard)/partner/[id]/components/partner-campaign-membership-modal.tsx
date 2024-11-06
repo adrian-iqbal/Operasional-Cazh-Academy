@@ -249,7 +249,7 @@ const PartnerCampaignMembershipModal = ({
           <AlertDialogDescription></AlertDialogDescription>
         </AlertDialogHeader>
 
-        <div className="bg-background rounded-xl shadow">
+        <div className="bg-background rounded-xl">
           <Tabs defaultValue="qty">
             <TabsList>
               {tabs.map((tab) => (

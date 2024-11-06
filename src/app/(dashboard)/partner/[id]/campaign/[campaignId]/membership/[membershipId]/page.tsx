@@ -1,7 +1,7 @@
-import { PartnerCampaignDetailMembershipType } from '@/types/partner';
-import MainContent from './main-content';
-import SectionWrapper from '@/components/layouts/section-wrapper';
-import { getPartnerCampaignMembershipDetail } from '@/services';
+import { PartnerCampaignDetailMembershipType } from "@/types/partner";
+import MainContent from "./main-content";
+import { SectionWrapper, Navbar } from "@/components/layouts";
+import { getPartnerCampaignMembershipDetail } from "@/services";
 
 type Params = {
   id: string;
@@ -19,22 +19,22 @@ export default async function MembershipPage({
   const membershipData = await getPartnerCampaignMembershipDetail(
     id,
     campaignId,
-    membershipId,
+    membershipId
   );
   const data = membershipData.data;
   type DataToExportType = string[][];
 
   const dataToExport: DataToExportType = [
     [
-      'No',
-      'Date',
-      'Identity ID',
-      'QR Code',
-      'Card No',
-      'User',
-      'Card Default PIN',
-      'Total Balance',
-      'Status',
+      "No",
+      "Date",
+      "Identity ID",
+      "QR Code",
+      "Card No",
+      "User",
+      "Card Default PIN",
+      "Total Balance",
+      "Status",
     ],
   ];
   if (membershipData) {
@@ -42,36 +42,37 @@ export default async function MembershipPage({
       (data: PartnerCampaignDetailMembershipType, index: number) => {
         const tempData = [
           (index + 1).toString(),
-          data?.createdAt ?? '',
-          data?.card?.identifyId ?? '',
-          data?.card?.qrcode?.code ?? '',
-          data?.card?.cardNo ?? '',
+          data?.createdAt ?? "",
+          data?.card?.identifyId ?? "",
+          data?.card?.qrcode?.code ?? "",
+          data?.card?.cardNo ?? "",
           data?.card?.user
             ? `${data?.card?.user?.name} - ${data?.card?.user?.email} - ${data?.card?.user?.phoneNumber}`
-            : '-',
-          data?.card?.cardPinDefault ?? '',
-          data?.totalBalance ?? '',
-          data?.card?.status ?? '',
+            : "-",
+          data?.card?.cardPinDefault ?? "",
+          data?.totalBalance ?? "",
+          data?.card?.status ?? "",
         ];
 
         dataToExport.push(tempData);
-      },
+      }
     );
   }
 
-  const page = Number(searchParams['page'] ?? '1');
-  const perPage = Number(searchParams['perPage'] ?? '10');
+  const page = Number(searchParams["page"] ?? "1");
+  const perPage = Number(searchParams["perPage"] ?? "10");
 
   const paginatedData = data?.slice((page - 1) * perPage, page * perPage);
 
   return (
-    <div>
+    <>
+      <Navbar title="Detail Membership" />
       <SectionWrapper>
         {/* <SectionHeader withSearch={false} title="Membership Detail">
           <HeaderActionButton {...{ dataToExport, membershipId }} />
         </SectionHeader> */}
         <MainContent {...{ data: paginatedData, id }} />
       </SectionWrapper>
-    </div>
+    </>
   );
 }

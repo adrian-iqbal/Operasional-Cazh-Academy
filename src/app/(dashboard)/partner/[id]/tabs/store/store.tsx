@@ -17,12 +17,8 @@ export default function Store({
 }) {
   return (
     <>
-      <div className="p-4">
-        <PartnerStoreModal {...{ categoryStore, partnerId, storeData }} />
-      </div>
-      <div className="px-4">
-        <PartnerStoreTable {...{ data }} />
-      </div>
+      <PartnerStoreModal {...{ categoryStore, partnerId, storeData }} />
+      <PartnerStoreTable {...{ data }} />
     </>
   );
 }

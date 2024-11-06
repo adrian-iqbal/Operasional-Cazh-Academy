@@ -23,14 +23,10 @@ const PartnerDetailProduct = async ({ id }: { id: string }) => {
   const data = partnerProductData?.data as PartnerProductByIdType[];
   return (
     <>
-      <div className="p-4">
-        <PartnerProductModal
-          {...{ partnerId: id, productCategoryData, storeData }}
-        />
-      </div>
-      <div className="px-4">
-        <PartnerProductTable {...{ data, partnerId: id }} />
-      </div>
+      <PartnerProductModal
+        {...{ partnerId: id, productCategoryData, storeData }}
+      />
+      <PartnerProductTable {...{ data, partnerId: id }} />
     </>
   );
 };

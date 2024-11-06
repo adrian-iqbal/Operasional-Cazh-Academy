@@ -15,19 +15,19 @@ const PartnerDetailPaymentSetting = ({
 }) => {
   const tabs = [
     {
-      key: "vendor",
-      label: "Vendor Setting",
-      tabContent: <VendorSetting {...{ id }} />,
-    },
-    {
       key: "transaction",
       label: "Transaction Setting",
       tabContent: <TransactionSetting {...{ id, searchParams }} />,
     },
+    {
+      key: "vendor",
+      label: "Vendor Setting",
+      tabContent: <VendorSetting {...{ id }} />,
+    },
   ];
   return (
-    <div className="p-4">
-      <Tabs defaultValue="vendor">
+    <>
+      <Tabs defaultValue="transaction">
         <TabsList>
           {tabs.map((tab) => (
             <TabsTrigger key={tab.key} value={tab.key}>
@@ -41,7 +41,7 @@ const PartnerDetailPaymentSetting = ({
           </TabsContent>
         ))}
       </Tabs>
-    </div>
+    </>
   );
 };
 

@@ -18,14 +18,10 @@ const ProductCategory = ({ data, partnerId }: Props) => {
 
   return (
     <div>
-      <div className="p-4">
-        <PartnerProductCategoryModal
-          {...{ partnerId, detailProductCategory: item }}
-        />
-      </div>
-      <div className="px-4">
-        <PartnerProductCategoryTable {...{ data, onClick }} />
-      </div>
+      <PartnerProductCategoryModal
+        {...{ partnerId, detailProductCategory: item }}
+      />
+      <PartnerProductCategoryTable {...{ data, onClick }} />
     </div>
   );
 };

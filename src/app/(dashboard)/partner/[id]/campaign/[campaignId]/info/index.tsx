@@ -134,69 +134,74 @@ export default async function PartnerCampaignCampaign({
 
   return (
     <div className="py-4 flex flex-wrap">
-      <div className="p-2 laptop:w-1/3 mobileS:w-full">
-        <Card className="h-full">
-          <CardHeader className="flex flex-row justify-between">
-            <CardTitle className="flex gap-4 items-center">
-              <Avatar className="w-16 h-16 ring ring-primary">
-                <AvatarFallback>{campaign?.name}</AvatarFallback>
-                <AvatarImage src={campaign?.image} />
-              </Avatar>
-
-              <h1>{campaign?.name}</h1>
-            </CardTitle>
-
-            <DropdownAction
-              {...{
-                action: [
-                  <Link
-                    key="edit"
-                    className="text-foreground"
-                    href={`/partner/${id}/campaign/${campaign.id}/edit`}
-                  >
-                    Edit Campaign
-                  </Link>,
-                ],
-              }}
-            />
-          </CardHeader>
-
-          <Separator className="mb-1" />
-
-          <CardContent className="flex flex-col gap-3 justify-start">
-            {datas.map((data) => (
-              <div key={data.key} className="flex flex-row w-full flex-wrap">
-                <p className="laptop:w-1/2 mobileS:w-full">{data.label}</p>
-                <p className="text-sm text-muted-foreground laptop:w-1/2 mobileS:w-full">
-                  {data.value}
-                </p>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="laptop:w-2/3 p-2 mobileS:w-full">
-        <Card>
-          <CardHeader>
-            <CardTitle>Application Menu</CardTitle>
-          </CardHeader>
-
-          <CardContent>{applicationMenus.value}</CardContent>
-        </Card>
-      </div>
-
-      {allowedPartners.map((data) => (
-        <div className="laptop:w-1/2 p-2 mobileS:w-full" key={data.key}>
+      <div className="grid lg:grid-cols-3 gap-2">
+        <div className="lg:col-span-1 col-span-2">
           <Card className="h-full">
-            <CardHeader>
-              <CardTitle>{data.label}</CardTitle>
+            <CardHeader className="flex flex-row justify-between">
+              <CardTitle className="flex gap-4 items-center">
+                <Avatar className="w-16 h-16 ring ring-primary">
+                  <AvatarFallback>{campaign?.name}</AvatarFallback>
+                  <AvatarImage src={campaign?.image} />
+                </Avatar>
+
+                <h1>{campaign?.name}</h1>
+              </CardTitle>
+
+              <DropdownAction
+                {...{
+                  action: [
+                    <Link
+                      key="edit"
+                      className="text-foreground"
+                      href={`/partner/${id}/campaign/${campaign.id}/edit`}
+                    >
+                      Edit Campaign
+                    </Link>,
+                  ],
+                }}
+              />
             </CardHeader>
 
-            <CardContent>{data.value}</CardContent>
+            <Separator className="mb-1" />
+
+            <CardContent className="flex flex-col gap-3 justify-start">
+              {datas.map((data) => (
+                <div key={data.key} className="flex flex-row w-full flex-wrap">
+                  <p className="laptop:w-1/2 mobileS:w-full">{data.label}</p>
+                  <p className="text-sm text-muted-foreground laptop:w-1/2 mobileS:w-full">
+                    {data.value}
+                  </p>
+                </div>
+              ))}
+            </CardContent>
           </Card>
         </div>
-      ))}
+
+        <div className="col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Application Menu</CardTitle>
+            </CardHeader>
+
+            <CardContent>{applicationMenus.value}</CardContent>
+          </Card>
+        </div>
+      </div>
+
+      <div className="mt-2 w-full grid lg:grid-cols-2 gap-2">
+        {allowedPartners.map((data) => (
+          <div className="w-full" key={data.key}>
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>{data.label}</CardTitle>
+              </CardHeader>
+
+              <CardContent>{data.value}</CardContent>
+            </Card>
+          </div>
+        ))}
+      </div>
+
       <PartnerCampaignModal
         {...{ partnerId: id, campaignData: campaign, partnerListData }}
       />

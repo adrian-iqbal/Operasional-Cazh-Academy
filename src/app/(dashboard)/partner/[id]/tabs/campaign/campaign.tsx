@@ -13,12 +13,8 @@ const Campaign = ({
 }) => {
   return (
     <>
-      <div className="p-4">
-        <PartnerCampaignModal {...{ partnerId: id }} />
-      </div>
-      <div className="px-4">
-        <PartnerCampaignTable {...{ data, id }} />
-      </div>
+      <PartnerCampaignModal {...{ partnerId: id }} />
+      <PartnerCampaignTable {...{ data, id }} />
     </>
   );
 };

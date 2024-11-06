@@ -14,12 +14,8 @@ type Props = {
 const Cashier = ({ data, storeListData, partnerId }: Props) => {
   return (
     <>
-      <div className="p-4">
-        <PartnerCashierModal {...{ partnerId, storeListData }} />
-      </div>
-      <div className="px-4">
-        <PartnerCashierTable {...{ data }} />
-      </div>
+      <PartnerCashierModal {...{ partnerId, storeListData }} />
+      <PartnerCashierTable {...{ data }} />
     </>
   );
 };

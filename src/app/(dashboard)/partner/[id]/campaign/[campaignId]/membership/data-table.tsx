@@ -33,7 +33,8 @@ const PartnerCampaignMembershipTable = ({
 
   return (
     <DataTable
-      actions={["export", "pagination", "add"]}
+      actions={["pagination", "add"]}
+      title="Membership List"
       actionsData={{
         add: () => {
           currentParams.set("isAddMembership", "true");

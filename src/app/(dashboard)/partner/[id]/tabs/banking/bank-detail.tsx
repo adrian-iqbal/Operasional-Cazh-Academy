@@ -1,21 +1,21 @@
-'use client';
-import React from 'react';
+"use client";
+import React from "react";
 
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import DropdownType from './dropdown-type';
-import { PartnerBankingByIdType } from '@/types/partner';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { partnerBankingSchema } from '@/schemas';
+} from "@/components/ui/card";
+import DropdownType from "./dropdown-type";
+import { PartnerBankingByIdType } from "@/types/partner";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { partnerBankingSchema } from "@/schemas";
 import {
   Form,
   FormControl,
@@ -23,9 +23,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { useFormStatus } from 'react-dom';
-import useActions from './actions';
+} from "@/components/ui/form";
+import { useFormStatus } from "react-dom";
+import useActions from "./actions";
 
 const SubmitButton = () => {
   const { pending } = useFormStatus();
@@ -50,15 +50,15 @@ const BankDetail = ({ data }: { data: PartnerBankingByIdType }) => {
   });
 
   const datas = [
-    { key: 'qty_transaction', label: 'Qty Transaction', value: 0 },
-    { key: 'total_transaction', label: 'Total Transaction', value: 0 },
-    { key: 'total_user', label: 'Total User', value: 0 },
-    { key: 'active_user', label: 'Active User', value: 0 },
-    { key: 'office', label: 'Office', value: 0 },
+    { key: "qty_transaction", label: "Qty Transaction", value: 0 },
+    { key: "total_transaction", label: "Total Transaction", value: 0 },
+    { key: "total_user", label: "Total User", value: 0 },
+    { key: "active_user", label: "Active User", value: 0 },
+    { key: "office", label: "Office", value: 0 },
   ];
 
   return (
-    <div className="p-4 space-y-2">
+    <div className="space-y-2">
       <div className="flex flex-row items-center justify-between py-4 flex-wrap mobileS:gap-4">
         {datas.map((data) => {
           return (
@@ -71,8 +71,8 @@ const BankDetail = ({ data }: { data: PartnerBankingByIdType }) => {
               <CardContent>
                 <div key={data.key} className="flex-1">
                   <div className="text-text-neutral-strong text-2xl">
-                    {data.value}{' '}
-                    {typeof data.value === 'number' && (
+                    {data.value}{" "}
+                    {typeof data.value === "number" && (
                       <span className="text-text-weak text-base">user</span>
                     )}
                   </div>
