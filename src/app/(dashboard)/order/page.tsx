@@ -1,6 +1,7 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import { orderList } from "@/services";
 import OrderPage from "./order";
+import { addDays, format } from "date-fns";
 
 type SearchParamsType = {
   [key: string]: string | undefined;
@@ -19,19 +20,38 @@ const Page = async ({
   const keyword = searchParams["keyword"] ?? "";
   const orderType = searchParams["type"] ?? "";
   const status = searchParams["status"] ?? "";
+  const startDate = searchParams["from"] ?? format(new Date(), "yyyy-MM-dd");
+  const endDate =
+    searchParams["to"] ?? format(addDays(new Date(), 30), "yyyy-MM-dd");
 
-  const order = await orderList(perPage, page, keyword, {
-    orderType: orderType == "all" ? "" : orderType,
-    status: status == "all" ? "" : status,
-  });
-  const orderData = order?.data ?? [];
+  let orderData = {
+    data: {
+      data: [],
+      count: 0,
+    },
+  };
+  let error;
+  try {
+    orderData = await orderList(perPage, page, keyword, {
+      orderType: orderType == "all" ? "" : orderType,
+      status: status == "all" ? "" : status,
+      startDate,
+      endDate,
+    });
+  } catch (err) {
+    // @ts-expect-error ts-migrate(7006) FIXME: Parameter 'err' implicitly has an 'any' type.
+    error = err.data.message as string;
+  }
+
+  const orders = orderData?.data ?? { data: [], count: 0 };
   return (
     <>
       <Navbar title="Order" />
       <SectionWrapper>
         <OrderPage
           {...{
-            data: orderData,
+            data: orders,
+            error,
             keyword,
             payload: { orderType: orderType == "all" ? "" : orderType },
           }}

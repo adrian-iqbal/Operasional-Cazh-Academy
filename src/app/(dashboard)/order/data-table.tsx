@@ -46,13 +46,14 @@ const OrderTable = ({ data, keyword, payload }: OrderTableProps) => {
           label: "Status",
           data: [
             { label: "All", value: "all" },
-            { label: "Pending", value: "pending" },
             { label: "Success", value: "success" },
+            { label: "Pending", value: "pending" },
+            { label: "Failed", value: "failed" },
           ],
         },
       ]}
       data={orderData}
-      actions={["export", "search", "pagination", "filter"]}
+      actions={["export", "search", "pagination", "filter", "range-date"]}
       actionsData={{
         export: () =>
           exportAction(keyword, {

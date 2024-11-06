@@ -1,9 +1,12 @@
+"use client";
 import { OrderResponseType } from "@/types/order";
 import OrderTable from "./data-table";
+import { toast } from "@/hooks";
 
 interface OrderPageProps {
   data: OrderResponseType | undefined;
   keyword: string;
+  error?: string;
   payload: {
     orderType: string;
     startDate?: string;
@@ -11,7 +14,20 @@ interface OrderPageProps {
   };
 }
 
-const OrderPage = ({ data, keyword, payload }: OrderPageProps) => {
+const OrderPage = ({ data, keyword, payload, error }: OrderPageProps) => {
+  console.log(error);
+  if (error) {
+    toast({
+      title: "An error occured!",
+      variant: "destructive",
+      description: error,
+    });
+
+    data = {
+      data: [],
+      count: 0,
+    };
+  }
   if (!data) return null;
   return <OrderTable {...{ data, keyword, payload }} />;
 };
