@@ -1,8 +1,10 @@
 import { SectionWrapper, Navbar } from "@/components/layouts";
 import TransactionPage from "./transaction";
-import { paymentMethodList, transactionList } from "@/services";
 import { SearchParamsType } from "@/types/general";
-const Page = async ({
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { transactionTypes } from "@/constants/transaction-types";
+
+const Page = ({
   searchParams = {
     perPage: `10`,
     page: `1`,
@@ -10,20 +12,53 @@ const Page = async ({
 }: {
   searchParams: SearchParamsType;
 }) => {
-  const perPage = Number(searchParams.perPage || "10");
-  const page = Number(searchParams.page || "1");
-  const keyword = searchParams.keyword || "";
-  const type = searchParams.type || "";
-  const transactionData = await transactionList(perPage, page, keyword, type);
-  const paymentMethodData = await paymentMethodList();
-  const paymentMethods = paymentMethodData?.data;
-  const transactions = transactionData?.data;
+  const tabs = [
+    {
+      key: "all",
+      label: "All",
+      tabContent: (
+        <TransactionPage
+          {...{
+            searchParams,
+            type: "",
+          }}
+        />
+      ),
+    },
+    ...transactionTypes.map((type) => ({
+      key: type.value,
+      label: type.label,
+      tabContent: (
+        <TransactionPage
+          {...{
+            searchParams,
+            type: type.value,
+          }}
+        />
+      ),
+    })),
+  ];
+
   return (
     <>
       <Navbar title="Transactions" />
 
       <SectionWrapper>
-        <TransactionPage {...{ data: transactions, paymentMethods }} />
+        <Tabs defaultValue="all">
+          <TabsList>
+            {tabs.map((tab) => (
+              <TabsTrigger key={tab.key} value={tab.key}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {tabs.map((tab) => (
+            <TabsContent key={tab.key} value={tab.key}>
+              {tab.tabContent}
+            </TabsContent>
+          ))}
+        </Tabs>
+        {/* <TransactionPage {...{ data: transactions, paymentMethods }} /> */}
       </SectionWrapper>
     </>
   );
