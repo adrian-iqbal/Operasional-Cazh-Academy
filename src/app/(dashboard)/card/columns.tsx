@@ -5,37 +5,45 @@ import { CardType } from "@/types/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { formatDateSeparator } from "@/lib/helpers";
+import { formatCurrency, formatDateSeparator } from "@/lib/helpers";
 import { Pencil } from "@phosphor-icons/react/dist/ssr";
 
 const columns: ColumnDef<CardType>[] = [
   {
     header: "Partner",
     accessorKey: "partner.name",
+    accessorFn: ({ partner }) => partner?.name || "-",
   },
   {
     header: "User Email",
     accessorKey: "user.email",
+    accessorFn: ({ user }) => user?.email || "-",
   },
   {
     header: "User Name",
     accessorKey: "user.name",
+    accessorFn: ({ user }) => user?.name || "-",
   },
   {
     header: "User HP",
     accessorKey: "user.phoneNumber",
+    accessorFn: ({ user }) => user?.phoneNumber || "-",
   },
   {
     header: "Card No",
     accessorKey: "cardNo",
+    accessorFn: ({ cardNo }) => cardNo || "-",
   },
   {
     header: "No RFID",
     accessorKey: "rfid",
+    accessorFn: ({ rfid }) => rfid || "-",
   },
   {
     header: "Wallet Ballance",
     accessorKey: "dataRelation.walletBalances",
+    accessorFn: ({ dataRelation }) =>
+      formatCurrency(dataRelation.walletBalances) || "-",
   },
   {
     header: "Last Transaction",
