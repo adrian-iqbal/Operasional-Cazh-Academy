@@ -16,12 +16,12 @@ export type CardType = {
   createdAt: string;
   type: string;
   rfid: string;
-  version: 'v1' | 'v2';
+  version: "v1" | "v2";
   relation: string;
   identifyId: string;
   cardNo: string;
   cardPinDefault: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
   blockedBy: string | null;
   lastChangePin: string;
   dailyLimit: number;
@@ -34,6 +34,11 @@ export type CardType = {
     name: string;
     phoneNumber: string;
   };
+  users?: {
+    email: string;
+    name: string;
+    phoneNumber: string;
+  }[];
   customer: {
     email: string;
     name: string;
@@ -79,14 +84,14 @@ export type CardTransactionByMembershipIdType = {
   refId: string;
   MembershipId: number;
   WalletId: number;
-  type: 'topup' | 'redeem';
+  type: "topup" | "redeem";
   description: string;
   transactionAmount: string;
   amount: string;
   rate: string;
   prevBalance: string;
   lastBalance: string;
-  status: 'success' | 'failed';
+  status: "success" | "failed";
   void: null;
   transactionBy: string;
   transactionStore: string;
@@ -101,7 +106,7 @@ export type CardTransactionByMembershipIdType = {
     CampaignWalletId: number;
     balance: string;
     expired: string;
-    status: 'active' | 'inactive';
+    status: "active" | "inactive";
     createdAt: string;
     updatedAt: string;
     CampaignWallet: {
@@ -115,7 +120,7 @@ export type CardTransactionByMembershipIdType = {
       expiredType: string;
       expiredDays: number;
       expiredDate: string;
-      status: 'active' | 'inactive';
+      status: "active" | "inactive";
       createdAt: string;
       updatedAt: string;
     };

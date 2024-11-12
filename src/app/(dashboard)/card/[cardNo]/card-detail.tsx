@@ -1,81 +1,113 @@
-import { CardType } from '@/types/card';
+"use client";
+import { CardType } from "@/types/card";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import Image from 'next/image';
-import { Badge } from '@/components/ui/badge';
-import { formatCurrency } from '@/lib/helpers';
-import EditMaximumBalanceWalletModal from './edit-maximum-balance-wallet-modal';
-import EditCardRfidModal from './edit-card-rfid-modal';
-import TopupCardModal from './topup-card-modal';
-import RedeemCardModal from './redeem-card-modal';
-import BlockCardModal from './block-card-modal';
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { formatCurrency } from "@/lib/helpers";
+import EditMaximumBalanceWalletModal from "./edit-maximum-balance-wallet-modal";
+import EditCardRfidModal from "./edit-card-rfid-modal";
+import TopupCardModal from "./topup-card-modal";
+import RedeemCardModal from "./redeem-card-modal";
+import BlockCardModal from "./block-card-modal";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useState } from "react";
 
 const CardDetail = ({ card }: { card: CardType }) => {
+  const [userData, setUserData] = useState<
+    {
+      key: string;
+      label: string;
+      value: string;
+    }[]
+  >([
+    {
+      key: "name",
+      label: "Name",
+      value: card.users?.[0]?.name ?? "-",
+    },
+    {
+      key: "email",
+      label: "Email",
+      value: card.users?.[0]?.email ?? "-",
+    },
+    {
+      key: "phone",
+      label: "Phone",
+      value: card.users?.[0]?.phoneNumber ?? "-",
+    },
+  ]);
   const dataCard = [
     {
-      key: 'cardNo',
-      label: 'Card No',
+      key: "cardNo",
+      label: "Card No",
       value: card.cardNo,
     },
     {
-      key: 'rfid',
-      label: 'RFID',
+      key: "rfid",
+      label: "RFID",
       value: (
         <>
           <p>
-            {card.rfid ?? '-'} <EditCardRfidModal {...{ card }} />
+            {card.rfid ?? "-"} <EditCardRfidModal {...{ card }} />
           </p>
         </>
       ),
     },
     {
-      key: 'identifyId',
-      label: 'Identify ID',
+      key: "identifyId",
+      label: "Identify ID",
       value: card.identifyId,
     },
     {
-      key: 'type',
-      label: 'Card Type',
+      key: "type",
+      label: "Card Type",
       value: card.type,
     },
     {
-      key: 'version',
-      label: 'Version',
+      key: "version",
+      label: "Version",
       value: card.version,
     },
     {
-      key: 'cardPinDefault',
-      label: 'Card Pin Default',
+      key: "cardPinDefault",
+      label: "Card Pin Default",
       value: card.cardPinDefault,
     },
     {
-      key: 'lastChangePin',
-      label: 'Last Change Pin',
+      key: "lastChangePin",
+      label: "Last Change Pin",
       value: card.lastChangePin,
     },
   ];
 
   const dataCampaign = [
     {
-      key: 'batch',
-      label: 'Batch',
+      key: "batch",
+      label: "Batch",
       value: card.data.MembershipBatch.name,
     },
     {
-      key: 'campaign',
-      label: 'Campaign',
+      key: "campaign",
+      label: "Campaign",
       value: (
         <div className="flex laptop:flex-row gap-2 flex-col">
           <p>{card.data.Campaign.name}</p>
           <Badge
             variant={
-              card.data.Campaign.status === 'active' ? 'success' : 'failed'
+              card.data.Campaign.status === "active" ? "success" : "failed"
             }
           >
             {card.data.Campaign.status}
@@ -84,49 +116,31 @@ const CardDetail = ({ card }: { card: CardType }) => {
       ),
     },
     {
-      key: 'status',
-      label: 'Campaign Status',
+      key: "status",
+      label: "Campaign Status",
       value: (
-        <Badge variant={card.status === 'active' ? 'success' : 'failed'}>
+        <Badge variant={card.status === "active" ? "success" : "failed"}>
           {card.status}
         </Badge>
       ),
     },
   ];
 
-  const userData = [
-    {
-      key: 'name',
-      label: 'Name',
-      value: card.user?.name ?? '-',
-    },
-    {
-      key: 'email',
-      label: 'Email',
-      value: card.user?.email ?? '-',
-    },
-    {
-      key: 'phone',
-      label: 'Phone',
-      value: card.user?.phoneNumber ?? '-',
-    },
-  ];
-
   const customerData = [
     {
-      key: 'name',
-      label: 'Name',
-      value: card.customer?.name ?? '-',
+      key: "name",
+      label: "Name",
+      value: card.customer?.name ?? "-",
     },
     {
-      key: 'email',
-      label: 'Email',
-      value: card.customer?.email ?? '-',
+      key: "email",
+      label: "Email",
+      value: card.customer?.email ?? "-",
     },
     {
-      key: 'phone',
-      label: 'Phone',
-      value: card.customer?.phoneNumber ?? '-',
+      key: "phone",
+      label: "Phone",
+      value: card.customer?.phoneNumber ?? "-",
     },
   ];
 
@@ -203,10 +217,10 @@ const CardDetail = ({ card }: { card: CardType }) => {
 
             <CardHeader className="py-2">
               <CardTitle>
-                {card.data.Wallets.length > 1 ? 'Wallets' : 'Wallet'}
+                {card.data.Wallets.length > 1 ? "Wallets" : "Wallet"}
               </CardTitle>
               <CardDescription>
-                Detail {card.data.Wallets.length > 1 ? 'Wallets' : 'Wallet'}
+                Detail {card.data.Wallets.length > 1 ? "Wallets" : "Wallet"}
               </CardDescription>
             </CardHeader>
             <Separator className="mb-5" />
@@ -224,7 +238,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
                             wallet.CampaignWallet.unit
                           }`
                         : `${wallet.CampaignWallet.unit} ${formatCurrency(
-                            Number(wallet.balance),
+                            Number(wallet.balance)
                           )}`}
                     </span>
                     <EditMaximumBalanceWalletModal {...{ wallet }} />
@@ -237,9 +251,52 @@ const CardDetail = ({ card }: { card: CardType }) => {
 
         <div className="p-2 laptop:w-1/2 w-full">
           <Card className="h-full">
-            <CardHeader className="pb-1">
-              <CardTitle>User</CardTitle>
-              <CardDescription>Detail User</CardDescription>
+            <CardHeader className="pb-1 grid grid-cols-3 p-5">
+              <div className="col-span-2">
+                <CardTitle>User</CardTitle>
+                <CardDescription>Detail User</CardDescription>
+              </div>
+
+              <div className="flex items-center justify-center">
+                <Select
+                  value={userData[0].value}
+                  onValueChange={(value) => {
+                    const user = card.users?.find(
+                      (user) => user.name === value
+                    );
+
+                    setUserData([
+                      {
+                        key: "name",
+                        label: "Name",
+                        value: user?.name ?? "-",
+                      },
+                      {
+                        key: "email",
+                        label: "Email",
+                        value: user?.email ?? "-",
+                      },
+                      {
+                        key: "phone",
+                        label: "Phone",
+                        value: user?.phoneNumber ?? "-",
+                      },
+                    ]);
+                  }}
+                >
+                  <SelectTrigger className="bg-background">
+                    <SelectValue placeholder={"Select User"} />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    {card.users?.map((user, index) => (
+                      <SelectItem key={index} value={user?.name}>
+                        {user?.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </CardHeader>
             <Separator className="mb-5" />
 
