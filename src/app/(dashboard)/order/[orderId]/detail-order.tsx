@@ -1,17 +1,17 @@
-import { Badge } from '@/components/ui/badge';
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { formatCurrency, formatDateSeparator } from '@/lib/helpers';
-import { OrderType } from '@/types/order';
-import Link from 'next/link';
-import ItemOrderTable from './order-item-data-table';
-import TransactionOrderTable from './order-transaction-data-table';
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { formatCurrency, formatDateSeparator } from "@/lib/helpers";
+import { OrderType } from "@/types/order";
+import Link from "next/link";
+import ItemOrderTable from "./order-item-data-table";
+import TransactionOrderTable from "./order-transaction-data-table";
 
 const DetailOrderComponent = ({
   property,
@@ -24,7 +24,7 @@ const DetailOrderComponent = ({
         <CardContent className="mt-5">
           <div className="flex flex-col gap-1">
             {Object.entries(property).map(([key, value]) => {
-              if (key === 'title') return null;
+              if (key === "title") return null;
               return (
                 <div key={key} className="flex justify-between">
                   <span>{key}</span>
@@ -42,15 +42,17 @@ const DetailOrderComponent = ({
 const DetailOrder = ({ order }: { order: OrderType }) => {
   const leftSection = {
     Date: formatDateSeparator({ param: new Date(order.createdAt) }),
-    'Order ID': order.refId,
-    'Order Type': order.type,
-    'Payment Method': order.paymentType,
+    "Order ID": order.refId,
+    "Order Type": order.type,
+    "Payment Method": order.paymentType,
     Notes: order.notes,
-    'Card No': order.cardNo,
-    'Last Payment': order.lastPayment,
-    'Customer Name': order.user?.name ?? '-',
-    'Store Name': order.store?.name ?? '-',
-    Client: order.client?.name ?? '-',
+    "Card No": order.cardNo,
+    "Last Payment": order.lastPayment
+      ? formatDateSeparator({ param: new Date(order.lastPayment) })
+      : "-",
+    "Customer Name": order.user?.name ?? "-",
+    "Store Name": order.store?.name ?? "-",
+    Client: order.client?.name ?? "-",
   };
 
   const rightSection = {
@@ -70,9 +72,9 @@ const DetailOrder = ({ order }: { order: OrderType }) => {
         {order.partner.name}
       </Link>
     ) : (
-      '-'
+      "-"
     ),
-    Cashier: order.cashier?.name ?? '-',
+    Cashier: order.cashier?.name ?? "-",
   };
   return (
     <Card className="w-full flex flex-wrap">
