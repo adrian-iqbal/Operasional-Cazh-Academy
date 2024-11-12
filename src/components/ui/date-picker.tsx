@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
 import { DateRange } from "react-day-picker";
 import { Calendar as CalendarIcon } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useCurrentParams } from "@/hooks";
+import dayjs from "dayjs";
 
 export default function RangeDate({
   className,
@@ -22,8 +23,10 @@ export default function RangeDate({
 }) {
   const { currentParams } = useCurrentParams();
   const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(currentParams.get("from") || Date.now()),
-    to: new Date(currentParams.get("to") || addDays(new Date(), 30)),
+    from: new Date(
+      currentParams.get("from") || dayjs().startOf("month").toDate()
+    ),
+    to: new Date(currentParams.get("to") || dayjs().endOf("month").toDate()),
   });
 
   const onSelect = (range: DateRange | undefined) => {
