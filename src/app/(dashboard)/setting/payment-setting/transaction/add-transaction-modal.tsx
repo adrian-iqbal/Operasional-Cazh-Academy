@@ -38,6 +38,7 @@ import { transactionTypes } from "@/constants/transaction-types";
 
 interface AddTransactionModalProps {
   paymentMethods: PaymentMethodType[];
+  type: string;
 }
 
 const SubmitButton = () => {
@@ -71,12 +72,15 @@ const CancelButton = () => {
   );
 };
 
-const AddTransactionForm = ({ paymentMethods }: AddTransactionModalProps) => {
+const AddTransactionForm = ({
+  paymentMethods,
+  type,
+}: AddTransactionModalProps) => {
   const { addTransactionAction } = useActions();
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodType>();
   const form = useForm<z.infer<typeof transactionSchema>>({
     defaultValues: {
-      type: "",
+      type,
       paymentMethodId: "",
       paymentVendorId: "",
       sequence: 1,
@@ -302,7 +306,10 @@ const AddTransactionForm = ({ paymentMethods }: AddTransactionModalProps) => {
   );
 };
 
-const AddTransactionModal = ({ paymentMethods }: AddTransactionModalProps) => {
+const AddTransactionModal = ({
+  paymentMethods,
+  type,
+}: AddTransactionModalProps) => {
   const { currentParams } = useCurrentParams();
   return (
     <AlertDialog open={currentParams.has("isAddTransaction")}>
@@ -314,7 +321,7 @@ const AddTransactionModal = ({ paymentMethods }: AddTransactionModalProps) => {
           </AlertDialogDescription>
         </AlertDialogHeader>
 
-        <AddTransactionForm {...{ paymentMethods }} />
+        <AddTransactionForm {...{ paymentMethods, type }} />
       </AlertDialogContent>
     </AlertDialog>
   );

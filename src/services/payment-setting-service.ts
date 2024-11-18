@@ -88,10 +88,13 @@ export const vendorDelete = async (
   }
 };
 
-export const paymentMethodList = async () => {
+export const paymentMethodList = async (
+  perPage: number = 10,
+  page: number = 1
+) => {
   try {
     const response = await fetchServer().get({
-      url: `v1/payment-setting/methods`,
+      url: `v1/payment-setting/methods?page=${page}&perPage=${perPage}`,
     });
 
     return response;

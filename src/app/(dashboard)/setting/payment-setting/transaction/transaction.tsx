@@ -22,7 +22,7 @@ const TransactionPage = async ({
   return (
     <>
       <TransactionTable {...{ data: transactions, paymentMethods }} />
-      <AddTransactionModal {...{ paymentMethods: paymentMethods.data }} />
+      <AddTransactionModal {...{ paymentMethods: paymentMethods.data, type }} />
     </>
   );
 };
