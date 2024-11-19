@@ -21,11 +21,21 @@ import {
 
 interface ComboBoxProps {
   data: { value: string; label: string }[];
+  placeholder?: string;
+  onSearchChange?: (value: string) => void;
+  onSelectedChange?: (value: string) => void;
+  initialValue?: string;
 }
 
-export function ComboBox({ data }: ComboBoxProps) {
+export function ComboBox({
+  data,
+  placeholder,
+  onSearchChange,
+  onSelectedChange,
+  initialValue = "",
+}: ComboBoxProps) {
   const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState("");
+  const [value, setValue] = React.useState(initialValue);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -34,18 +44,24 @@ export function ComboBox({ data }: ComboBoxProps) {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className="w-full justify-between"
         >
           {value
             ? data.find((item) => item.value == value || item.label == value)
                 ?.label
-            : "Select item..."}
+            : "Select"}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className="p-0">
         <Command>
-          <CommandInput placeholder="Search item..." />
+          <CommandInput
+            placeholder={placeholder ?? "Search item..."}
+            onChangeCapture={(e) => {
+              // @ts-expect-error ts-migrate(2532) FIXME: Object is possibly 'undefined'.
+              onSearchChange && onSearchChange(e.target.value);
+            }}
+          />
           <CommandList>
             <CommandEmpty>No item found.</CommandEmpty>
             <CommandGroup>
@@ -55,6 +71,7 @@ export function ComboBox({ data }: ComboBoxProps) {
                   value={item.value}
                   onSelect={(currentValue) => {
                     setValue(currentValue === value ? "" : currentValue);
+                    onSelectedChange && onSelectedChange(currentValue);
                     setOpen(false);
                   }}
                 >

@@ -47,9 +47,12 @@ const CardTable = ({
         { label: "All Partner", value: "all" },
         ...partnerList.map((partner) => ({
           label: partner.name,
-          value: partner.id,
+          value: partner.name,
+          id: partner.id,
         })),
       ],
+      withSearch: true,
+      searchKey: "partnerKeyword",
     },
     {
       key: "status",

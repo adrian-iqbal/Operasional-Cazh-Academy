@@ -30,9 +30,14 @@ const Page = async ({
     searchParams["userStatus"] == "all" ? null : searchParams["userStatus"];
   const orderType =
     searchParams["orderType"] == "all" ? null : searchParams["orderType"];
+  const partnerKeyword =
+    searchParams["partnerKeyword"] == "all"
+      ? ""
+      : searchParams["partnerKeyword"];
 
   const partnerListData: PartnerListResponseType = await partnerList({
-    perPage: 100000,
+    perPage: 10,
+    keyword: partnerKeyword,
   });
 
   const cardData: ListCardDataType = await cardList({
@@ -43,6 +48,7 @@ const Page = async ({
     status,
     userStatus,
   });
+
   const data = cardData?.data ?? [];
   return (
     <>

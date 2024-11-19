@@ -20,9 +20,11 @@ import {
 } from "@/components/ui/select";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Label } from "@/components/ui/label";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import RangeDate from "@/components/ui/date-picker";
 import { format } from "date-fns";
+import { ComboBox } from "@/components/ui/combobox";
+import { useDebounce } from "use-debounce";
 
 export default function HeaderActions<T>({
   addLabel,
@@ -40,11 +42,29 @@ export default function HeaderActions<T>({
   const router = useRouter();
   const pathname = usePathname();
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const [searchValues, setSearchValues] = useState<Record<string, string>>({});
+  const [debouncedSearchValues] = useDebounce(searchValues, 500);
 
   const currentParams = useMemo(
     () => new URLSearchParams(Array.from(searchParams.entries())),
     [searchParams]
   );
+
+  useEffect(() => {
+    // Update URL when debounced search values change
+    Object.entries(debouncedSearchValues).forEach(([key, value]) => {
+      if (value) {
+        currentParams.set(key, value);
+      } else {
+        currentParams.delete(key);
+      }
+    });
+
+    if (Object.keys(debouncedSearchValues).length > 0) {
+      currentParams.has("page") && currentParams.delete("page");
+      router.push("?" + currentParams);
+    }
+  }, [debouncedSearchValues, currentParams, router, setIsLoading]);
 
   if (actions?.length === 0) {
     return null;
@@ -106,40 +126,67 @@ export default function HeaderActions<T>({
                         />
                       </div>
                     )}
-                    {filterData?.map((filter) => (
-                      <div className="mb-1.5" key={filter.key}>
-                        <Label htmlFor={filter.key} className="text-foreground">
-                          {filter.label}
-                        </Label>
-                        <Select
-                          name={filter.key}
-                          {...(searchParams.has(filter.key) && {
-                            defaultValue: searchParams.get(
-                              filter.key
-                            ) as string,
-                          })}
-                          onValueChange={(v) =>
-                            currentParams.set(filter.key, v)
+                    {filterData?.map((filter) => {
+                      return filter.withSearch ? (
+                        <ComboBox
+                          key={filter.key}
+                          data={filter.data}
+                          placeholder={filter.label}
+                          onSearchChange={(v) => {
+                            setSearchValues((prev) => ({
+                              ...prev,
+                              [filter.searchKey as string]: v,
+                            }));
+                          }}
+                          onSelectedChange={(value) => {
+                            currentParams.set(
+                              filter.key as string,
+                              filter.data.find((d) => d.label === value)?.id ||
+                                ""
+                            );
+                          }}
+                          initialValue={
+                            searchParams.get(filter.searchKey as string) ?? ""
                           }
-                        >
-                          <SelectTrigger className="mt-1 min-w-[180px] text-foreground">
-                            <SelectValue
-                              placeholder={"Pilih " + filter.label}
-                            />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {filter.data?.map((dataFilter) => (
-                              <SelectItem
-                                key={dataFilter?.value}
-                                value={dataFilter.value}
-                              >
-                                {dataFilter?.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    ))}
+                        />
+                      ) : (
+                        <div className="mb-1.5" key={filter.key}>
+                          <Label
+                            htmlFor={filter.key}
+                            className="text-foreground"
+                          >
+                            {filter.label}
+                          </Label>
+                          <Select
+                            name={filter.key}
+                            {...(searchParams.has(filter.key) && {
+                              defaultValue: searchParams.get(
+                                filter.key
+                              ) as string,
+                            })}
+                            onValueChange={(v) =>
+                              currentParams.set(filter.key, v)
+                            }
+                          >
+                            <SelectTrigger className="mt-1 min-w-[180px] text-foreground">
+                              <SelectValue
+                                placeholder={"Pilih " + filter.label}
+                              />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {filter.data?.map((dataFilter) => (
+                                <SelectItem
+                                  key={dataFilter?.value}
+                                  value={dataFilter.value}
+                                >
+                                  {dataFilter?.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      );
+                    })}
                   </>
                 )}
               </div>
@@ -153,6 +200,7 @@ export default function HeaderActions<T>({
                     setIsLoading?.(true);
                     router.push(pathname);
                     setIsDropdownOpen(false);
+                    setSearchValues({});
                     setTimeout(() => {
                       setIsLoading?.(false);
                     }, 500);
@@ -167,7 +215,6 @@ export default function HeaderActions<T>({
                     setIsLoading?.(true);
                     currentParams.has("page") && currentParams.delete("page");
                     router.push("?" + currentParams);
-
                     setIsDropdownOpen(false);
                     setTimeout(() => {
                       setIsLoading?.(false);

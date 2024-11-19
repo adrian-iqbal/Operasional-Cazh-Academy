@@ -13,7 +13,9 @@ export type TableActions =
 export type FilterDataType = {
   key: string;
   label: string;
-  data: { label: string; value: string }[];
+  data: { label: string; value: string; id?: string }[];
+  withSearch?: boolean;
+  searchKey?: string;
 };
 
 export type DataTableProps<T> = {
