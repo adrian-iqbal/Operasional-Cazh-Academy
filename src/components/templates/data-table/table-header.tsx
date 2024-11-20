@@ -7,7 +7,6 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import {flexRender, Table} from '@tanstack/react-table';
-import {cn} from "@/lib";
 
 export default function TableHeader<T>({table,}: { table: Table<T>;
 }): JSX.Element {
