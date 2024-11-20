@@ -215,7 +215,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
 
             <Separator />
 
-            <CardHeader className="py-2">
+            <CardHeader className="py-2 mt-3">
               <CardTitle>
                 {card.data.Wallets.length > 1 ? "Wallets" : "Wallet"}
               </CardTitle>
@@ -315,7 +315,7 @@ const CardDetail = ({ card }: { card: CardType }) => {
 
             <Separator />
 
-            <CardHeader className="py-2">
+            <CardHeader className="py-2 mt-3">
               <CardTitle>Customer</CardTitle>
               <CardDescription>Detail Customer</CardDescription>
             </CardHeader>

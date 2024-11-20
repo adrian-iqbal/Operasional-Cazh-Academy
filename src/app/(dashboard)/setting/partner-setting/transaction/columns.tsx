@@ -13,6 +13,11 @@ export default function useColumns(paymentMethods: PaymentMethodType[]) {
       accessorKey: "sequence",
     },
     {
+      header: "Partner",
+      accessorKey: "partner.name",
+      accessorFn: ({ name }) => name ?? "-",
+    },
+    {
       header: "Payment Method",
       accessorKey: "paymentMethod.name",
     },

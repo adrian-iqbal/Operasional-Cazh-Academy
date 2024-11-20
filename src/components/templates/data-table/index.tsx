@@ -65,7 +65,7 @@ export default function Table<T>({
         </TableComponent>
 
         {isLoading && (
-          <div className="w-full h-[400px] flex justify-center items-center">
+          <div className="w-full h-[200px] flex justify-center items-center">
             <Spinner />
           </div>
         )}

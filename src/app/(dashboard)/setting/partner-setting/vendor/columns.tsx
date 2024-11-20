@@ -21,6 +21,11 @@ export default function useColumns() {
       ),
     },
     {
+      header: "Partner",
+      accessorKey: "partner.name",
+      accessorFn: ({ name }) => name ?? "-",
+    },
+    {
       header: "Name",
       accessorKey: "name",
       accessorFn: ({ name }) => name ?? "-",
