@@ -1,6 +1,6 @@
 import { formatCurrency, formatDateSeparator } from '@/lib/helpers';
 import { PackageType } from '@/types/package';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 import EditPackageModal from './edit-package-modal';
 
 export default function useColumns() {

@@ -1,5 +1,5 @@
 import { OTPType } from '@/types/otp';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 import { Badge } from '@/components/ui/badge';
 import { formatDateSeparator } from '@/lib/helpers';
 

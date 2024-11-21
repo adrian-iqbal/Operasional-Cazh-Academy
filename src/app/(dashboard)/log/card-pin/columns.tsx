@@ -1,6 +1,6 @@
 import { formatDateSeparator } from '@/lib/helpers';
 import { CardPinType } from '@/types/pin';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 
 const columns: ColumnDef<CardPinType>[] = [
   {

@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/helpers";
 import { ItemOrderType, TransactionOrderType } from "@/types/order";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatDateSeparator } from "@/lib/helpers";
 
 export default function useColumns() {

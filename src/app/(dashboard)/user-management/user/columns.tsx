@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { formatDateSeparator } from "@/lib/helpers";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { UserType } from "@/types/auth";
 import { useCurrentParams } from "@/hooks";
 import { Button } from "@/components/ui/button";

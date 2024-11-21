@@ -1,5 +1,5 @@
 import { BankType, PartnerBankingAccountType } from "@/types/partner";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import DetailPartnerBankingAccountModal from "../../components/detail-partner-banking-account-modal";
 import DeletePartnerBankingAccountModal from "../../components/delete-partner-banking-account-modal";
 import { Badge } from "@/components/ui/badge";

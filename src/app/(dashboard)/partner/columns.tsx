@@ -1,6 +1,6 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { PartnerDataType } from "@/types/partner";
 import { formatDateSeparator } from "@/lib/helpers";
 import Link from "next/link";

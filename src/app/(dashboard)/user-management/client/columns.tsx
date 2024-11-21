@@ -1,5 +1,5 @@
 import { ClientType } from "@/types/client";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import EditClientModal from "./edit-client-modal";
 
 export default function useColumns() {

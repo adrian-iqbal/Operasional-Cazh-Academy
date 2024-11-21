@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/helpers";
 import { PartnerProductVariant } from "@/types/partner";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import DetailVariantModal from "./detail-variant-modal";
 import DeleteVariantModal from "./delete-variant-modal";
 
