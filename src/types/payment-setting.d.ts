@@ -1,3 +1,5 @@
+import {PartnerByIdType} from "@/types/partner";
+
 export type PaymentChannelType = {
   id: string;
   paymentChannel: string;
@@ -14,6 +16,7 @@ export type PaymentChannelType = {
   minimumAmount: number;
   instructionLink: string | null;
   paymentLink: boolean;
+  partner: PartnerByIdType;
 };
 
 export type VendorType = {
@@ -26,6 +29,7 @@ export type VendorType = {
   settings: string;
   logo: string;
   status: string;
+  partner: PartnerByIdType;
 };
 
 export type VendorResponseType = {
@@ -62,6 +66,7 @@ export type TransactionType = {
   sequence: number;
   instructionLink: string | null;
   paymentLink: boolean;
+  partner: PartnerByIdType;
 };
 
 export type TransactionResponseType = {

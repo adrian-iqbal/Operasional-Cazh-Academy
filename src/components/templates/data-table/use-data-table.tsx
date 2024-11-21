@@ -6,9 +6,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { setCurrentParams } from "@/lib/helpers";
-import { TableActions } from "@/types/data-table";
+import { TableActions, ColumnDef } from "@/types/data-table";
 import {
-  ColumnDef,
   getCoreRowModel,
   PaginationState,
   useReactTable,

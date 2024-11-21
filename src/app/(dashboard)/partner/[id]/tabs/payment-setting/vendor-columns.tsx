@@ -1,5 +1,5 @@
 import { VendorType } from "@/types/payment-setting";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import CodeBlock from "@/components/ui/codeblock";

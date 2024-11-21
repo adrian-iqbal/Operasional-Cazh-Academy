@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { UserType } from '@/types/auth';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 import EditSalesModal from './edit-sales-modal';
 
 export default function useColumns(permissions: string[]) {

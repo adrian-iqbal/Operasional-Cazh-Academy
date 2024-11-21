@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/helpers";
 import { PaymentMethodType, TransactionType } from "@/types/payment-setting";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import Link from "next/link";
 import EditTransactionModal from "./edit-transaction-modal";
 import DeleteTransactionModal from "./delete-transaction-modal";
@@ -14,8 +14,8 @@ export default function useColumns(paymentMethods: PaymentMethodType[]) {
     },
     {
       header: "Partner",
-      accessorKey: "partner.name",
-      accessorFn: ({ name }) => name ?? "-",
+      accessorKey: "partner",
+      accessorFn: ({ partner }) => partner?.name ?? "-",
     },
     {
       header: "Payment Method",

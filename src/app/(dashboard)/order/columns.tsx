@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency, formatDateSeparator } from "@/lib/helpers";
 import { OrderType } from "@/types/order";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "@phosphor-icons/react/dist/ssr";

@@ -1,3 +1,5 @@
+import { ColumnDef as BaseColumnDef, ColumnMeta } from "@tanstack/react-table";
+
 export type TableActions =
   | "export"
   | "import"
@@ -34,4 +36,12 @@ export type DataTableProps<T> = {
   title?: string;
   isLoading?: boolean;
   setIsLoading?: (isLoading: boolean) => void;
+};
+
+export type ColumnDef<T> = BaseColumnDef<T> & {
+  meta?: ColumnMeta<T, unknown> & {
+    maxWidth?: string;
+    style?: React.CSSProperties;
+    className?: string;
+  };
 };

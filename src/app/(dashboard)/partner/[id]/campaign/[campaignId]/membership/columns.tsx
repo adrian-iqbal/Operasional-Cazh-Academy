@@ -1,4 +1,4 @@
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatDateSeparator } from "@/lib/helpers";
 import { PartnerCampaignMembershipBatch } from "@/types/partner";
 import Link from "next/link";

@@ -1,7 +1,7 @@
 import { useCurrentParams } from "@/hooks";
 import { Badge } from "@/components/ui/badge";
 import { Trash } from "@phosphor-icons/react/dist/ssr";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { PartnerCashierByIdType } from "@/types/partner";
 import { formatDateSeparator } from "@/lib/helpers";
 import { Button } from "@/components/ui/button";

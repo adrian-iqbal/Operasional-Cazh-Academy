@@ -1,4 +1,4 @@
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 import { CardTransactionByMembershipIdType } from '@/types/card';
 import { Badge } from '@/components/ui/badge';
 import { formatDateSeparator } from '@/lib/helpers';

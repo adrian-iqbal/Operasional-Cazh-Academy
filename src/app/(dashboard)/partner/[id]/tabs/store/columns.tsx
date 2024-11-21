@@ -1,6 +1,6 @@
 import { PartnerStoreType } from "@/types/partner";
 import { Badge } from "@/components/ui/badge";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatDateSeparator } from "@/lib/helpers";
 import { Pencil } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";

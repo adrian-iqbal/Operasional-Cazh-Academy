@@ -1,5 +1,5 @@
 import { VendorType } from "@/types/payment-setting";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { Badge } from "@/components/ui/badge";
 import DetailVendorModal from "./detail-vendor-modal";
 import DeleteVendorModal from "./delete-vendor-modal";

@@ -1,6 +1,6 @@
 import { PartnerCampaignByIdType } from "@/types/partner";
 import { Badge } from "@/components/ui/badge";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatDateSeparator } from "@/lib/helpers";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";

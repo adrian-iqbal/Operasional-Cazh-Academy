@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatDateSeparator } from "@/lib/helpers";
 import { PartnerProductCategoryByIdType } from "@/types/partner";
 import { Button } from "@/components/ui/button";

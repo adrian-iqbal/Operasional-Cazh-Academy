@@ -1,5 +1,5 @@
 import { PaymentMethodType, TransactionType } from "@/types/payment-setting";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import EditTransactionModal from "../../components/detail-partner-transaction-modal";

@@ -1,6 +1,6 @@
 import { formatDateSeparator } from '@/lib/helpers';
 import { PinType } from '@/types/pin';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef } from '@/types/data-table';
 
 export default function useColumns() {
   const columns: ColumnDef<PinType>[] = [

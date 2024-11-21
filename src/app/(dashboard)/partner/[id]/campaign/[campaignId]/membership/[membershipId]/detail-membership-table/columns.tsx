@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PartnerCampaignDetailMembershipType } from "@/types/partner";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "@phosphor-icons/react/dist/ssr";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { formatCurrency } from "@/lib/helpers";
 
 const columns: ColumnDef<PartnerCampaignDetailMembershipType>[] = [

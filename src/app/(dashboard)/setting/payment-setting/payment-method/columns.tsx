@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { PaymentMethodType, VendorType } from "@/types/payment-setting";
-import { ColumnDef } from "@tanstack/react-table";
+import { ColumnDef } from '@/types/data-table';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import DetailPaymentMethodModal from "./detail-payment-method-modal";
 import DeletePaymentMethodModal from "./delete-payment-method-modal";
