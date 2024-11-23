@@ -18,7 +18,8 @@ interface OrderTableProps {
   data: OrderResponseType;
   keyword: string;
   payload: {
-    orderType: string;
+    orderType?: string;
+    status?: string;
     startDate?: string;
     endDate?: string;
   };
@@ -58,6 +59,7 @@ const OrderTable = ({ data, keyword, payload }: OrderTableProps) => {
         export: () =>
           exportAction(keyword, {
             orderType: payload.orderType,
+            status: payload.status,
           }),
       }}
       columns={columns}
