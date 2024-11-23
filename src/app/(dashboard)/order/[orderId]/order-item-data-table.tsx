@@ -20,7 +20,8 @@ const ItemOrderTable = ({ data }: { data: ItemOrderType[] | undefined }) => {
   return (
     <DataTable<ItemOrderType>
       data={data}
-      actions={["export", "search", "pagination"]}
+      title="Transaction Item List"
+      actions={["pagination"]}
       columns={orderItemColumns}
       totalData={data.length}
       ListEmptyComponent={ListEmptyComponent}

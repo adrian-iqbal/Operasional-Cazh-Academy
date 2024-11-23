@@ -72,7 +72,7 @@ export default function HeaderActions<T>({
 
   return (
     <div className="flex items-center justify-between gap-x-4">
-      {title && <h2 className="text-lg font-semibold">{title}</h2>}
+      {title && <h3 className="font-semibold">{title}</h3>}
 
       <div className="flex flex-col gap-2">
         {actions?.includes("search") && (

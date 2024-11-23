@@ -12,6 +12,7 @@ import {OrderType} from "@/types/order";
 import Link from "next/link";
 import ItemOrderTable from "./order-item-data-table";
 import TransactionOrderTable from "./order-transaction-data-table";
+import PaymentHistoryTable from "./order-payment-history-data-table";
 
 const DetailOrderComponent = ({
                                   property,
@@ -22,13 +23,15 @@ const DetailOrderComponent = ({
         <section className="laptop:w-[50%] mobileS:w-full p-2">
             <Card>
                 <CardContent className="mt-5">
-                    <div className="flex flex-col gap-1">
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                         {Object.entries(property).map(([key, value]) => {
                             if (key === "title") return null;
                             return (
-                                <div key={key} className="flex justify-between">
-                                    <span>{key}</span>
-                                    <span>{value as JSX.Element}</span>
+                                <div key={key} className="col-span-2 flex">
+                                    <span className="font-medium min-w-[150px]">{key}</span>
+                                    <span className="flex-1 text-right">
+                                        {value as JSX.Element}
+                                    </span>
                                 </div>
                             );
                         })}
@@ -41,18 +44,18 @@ const DetailOrderComponent = ({
 
 const DetailOrder = ({order}: { order: OrderType }) => {
     const leftSection = {
-        Date: formatDateSeparator({param: new Date(order.createdAt)}),
+        Date: formatDateSeparator({param: new Date(order.createdAt), withTime: true}),
         "Order ID": order.refId,
         "Order Type": order.type,
         "Payment Method": order.paymentType,
-        Notes: order.notes,
         "Card No": order.cardNo,
         "Last Payment": order.lastPayment
-            ? formatDateSeparator({param: new Date(order.lastPayment)})
+            ? formatDateSeparator({param: new Date(order.lastPayment), withTime: true})
             : "-",
         "Customer Name": order.user?.name ?? "-",
         "Store Name": order.store?.name ?? "-",
         Client: order.client?.name ?? "-",
+        Notes: order.notes,
     };
 
     const rightSection = {
@@ -93,6 +96,9 @@ const DetailOrder = ({order}: { order: OrderType }) => {
             </div>
             <div className="w-full mt-5">
                 <TransactionOrderTable data={order.transactions}/>
+            </div>
+            <div className="w-full mt-5">
+                <PaymentHistoryTable data={order.history}/>
             </div>
         </>
     );

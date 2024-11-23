@@ -24,7 +24,8 @@ const TransactionOrderTable = ({
   return (
     <DataTable<TransactionOrderType>
       data={data}
-      actions={["export", "search", "pagination"]}
+      title="Transaction History List"
+      actions={["pagination"]}
       columns={orderTransactionColumns}
       totalData={data.length}
       ListEmptyComponent={ListEmptyComponent}
