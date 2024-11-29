@@ -16,7 +16,7 @@ const TransactionPage = async ({
   const page = Number(searchParams.page || "1");
   const keyword = searchParams.keyword || "";
   const transactionData = await transactionList(perPage, page, keyword, type);
-  const paymentMethodData = await paymentMethodList();
+  const paymentMethodData = await paymentMethodList(1, 10000);
   const paymentMethods = paymentMethodData?.data;
   const transactions = transactionData?.data;
   return (
