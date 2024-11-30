@@ -15,7 +15,6 @@ interface OrderPageProps {
 }
 
 const OrderPage = ({ data, keyword, payload, error }: OrderPageProps) => {
-  console.log(error);
   if (error) {
     toast({
       title: "An error occured!",
@@ -26,6 +25,11 @@ const OrderPage = ({ data, keyword, payload, error }: OrderPageProps) => {
     data = {
       data: [],
       count: 0,
+      sums: {
+        amount: 0,
+        total: 0,
+        fee: 0
+      },
     };
   }
   if (!data) return null;

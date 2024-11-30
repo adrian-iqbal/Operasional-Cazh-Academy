@@ -428,8 +428,6 @@ export default function useActions() {
 
     const errorMessage = handleErrorMessage(result);
 
-    console.log(errorMessage);
-
     if (errorMessage) {
       toast({
         title: "An error occured!",

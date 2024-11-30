@@ -136,4 +136,11 @@ export type OrderType = {
 export type OrderResponseType = {
     data: OrderType[];
     count: number;
+    sums: OrderResponseSumType;
+};
+
+export type OrderResponseSumType = {
+    amount: number;
+    total: number;
+    fee: number;
 };
