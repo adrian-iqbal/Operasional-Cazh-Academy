@@ -270,6 +270,8 @@ export const partnerTransactionUpdate = async (
       body: data,
     });
 
+    revalidatePath('partner/' + partnerId);
+
     return response;
   } catch (error) {
     throw handleErrorResponse({ error: error as Error });
