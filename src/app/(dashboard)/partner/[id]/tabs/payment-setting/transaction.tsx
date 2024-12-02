@@ -1,6 +1,6 @@
-import { paymentMethodList, partnerTransactionList } from "@/services";
-import TransactionTable from "./transaction-data-table";
-import { SearchParamsType } from "@/types/general";
+import { paymentMethodList, partnerTransactionList } from '@/services';
+import TransactionTable from './transaction-data-table';
+import { SearchParamsType } from '@/types/general';
 
 const TransactionSetting = async ({
   id,
@@ -10,19 +10,20 @@ const TransactionSetting = async ({
   searchParams: SearchParamsType;
 }) => {
   const type =
-    searchParams.type == "all" || !searchParams.type ? "" : searchParams.type;
+    searchParams.type == 'all' || !searchParams.type ? '' : searchParams.type;
 
-  const transactionData = await partnerTransactionList(id, type);
-  const transaction = transactionData.data;
+  const page = searchParams?.page || '1';
+  const perPage = searchParams?.perPage || '10';
+
+  const transactionData = await partnerTransactionList(id, type, page, perPage);
   const paymentMethodData = await paymentMethodList();
-  const paymentMethods = paymentMethodData.data;
 
   return (
     <TransactionTable
       {...{
-        data: transaction,
+        data: transactionData?.data,
         partnerId: id,
-        paymentMethods: paymentMethods.data,
+        paymentMethods: paymentMethodData.data?.data,
       }}
     />
   );

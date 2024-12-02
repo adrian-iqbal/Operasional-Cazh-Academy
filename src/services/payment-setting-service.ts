@@ -1,7 +1,8 @@
-"use server";
-import fetchServer from "@/lib/helpers/server/fetch-server";
-import { handleErrorResponse } from "@/lib/helpers/general/handle-error-response";
-import { fetchFn } from "@/lib";
+'use server';
+import fetchServer from '@/lib/helpers/server/fetch-server';
+import { handleErrorResponse } from '@/lib/helpers/general/handle-error-response';
+import { fetchFn } from '@/lib';
+import { revalidatePath } from 'next/cache';
 
 export const paymentSettingList = async (data: Record<string, unknown>) => {
   try {
@@ -18,7 +19,7 @@ export const paymentSettingList = async (data: Record<string, unknown>) => {
 
 export const updatePaymentSetting = async (
   data: Record<string, unknown>,
-  paymentSettingId: string
+  paymentSettingId: string,
 ) => {
   try {
     const response = await fetchServer().post({
@@ -58,7 +59,7 @@ export const vendorList = async () => {
 
 export const vendorUpdate = async (
   vendorId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -74,7 +75,7 @@ export const vendorUpdate = async (
 
 export const vendorDelete = async (
   vendorId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().delete({
@@ -90,7 +91,7 @@ export const vendorDelete = async (
 
 export const paymentMethodList = async (
   perPage: number = 10,
-  page: number = 1
+  page: number = 1,
 ) => {
   try {
     const response = await fetchServer().get({
@@ -118,7 +119,7 @@ export const paymentMethodCreate = async (data: Record<string, unknown>) => {
 
 export const paymentMethodUpdate = async (
   paymentMethodId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -134,7 +135,7 @@ export const paymentMethodUpdate = async (
 
 export const paymentMethodDelete = async (
   paymentMethodId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().delete({
@@ -151,8 +152,8 @@ export const paymentMethodDelete = async (
 export const transactionList = async (
   perPage: number = 10,
   page: number = 1,
-  keyword: string = "",
-  type: string = ""
+  keyword: string = '',
+  type: string = '',
 ) => {
   try {
     const response = await fetchServer().get({
@@ -180,7 +181,7 @@ export const transactionCreate = async (data: Record<string, unknown>) => {
 
 export const transactionUpdate = async (
   transactionId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -196,7 +197,7 @@ export const transactionUpdate = async (
 
 export const transactionDelete = async (
   transactionId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().delete({
@@ -225,13 +226,15 @@ export const partnerVendorList = async (partnerId: string) => {
 export const partnerVendorUpdate = async (
   partnerId: string,
   vendorId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
       url: `v1/partner/${partnerId}/payment-vendor/${vendorId}`,
       body: data,
     });
+
+    revalidatePath('partner/' + partnerId);
 
     return response;
   } catch (error) {
@@ -241,11 +244,13 @@ export const partnerVendorUpdate = async (
 
 export const partnerTransactionList = async (
   partnerId: string,
-  type: string
+  type: string,
+  page: string,
+  perPage: string,
 ) => {
   try {
     const response = await fetchServer().get({
-      url: `v1/partner/${partnerId}/payment-setting?type=${type}`,
+      url: `v1/partner/${partnerId}/payment-setting?type=${type}&page=${page}&perPage=${perPage}`,
     });
 
     return response;
@@ -257,7 +262,7 @@ export const partnerTransactionList = async (
 export const partnerTransactionUpdate = async (
   partnerId: string,
   settingId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -285,7 +290,7 @@ export const partnerListVendorList = async () => {
 
 export const partnerListVendorUpdate = async (
   vendorId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -301,7 +306,7 @@ export const partnerListVendorUpdate = async (
 
 export const partnerListVendorDelete = async (
   vendorId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().delete({
@@ -318,8 +323,8 @@ export const partnerListVendorDelete = async (
 export const partnerListTransactionList = async (
   perPage: number = 10,
   page: number = 10,
-  keyword: string = "",
-  type: string = ""
+  keyword: string = '',
+  type: string = '',
 ) => {
   try {
     const response = await fetchFn().get({
@@ -334,7 +339,7 @@ export const partnerListTransactionList = async (
 
 export const partnerListTransactionUpdate = async (
   transactionId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().post({
@@ -350,7 +355,7 @@ export const partnerListTransactionUpdate = async (
 
 export const partnerListTransactionDelete = async (
   transactionId: string,
-  data: Record<string, unknown>
+  data: Record<string, unknown>,
 ) => {
   try {
     const response = await fetchFn().delete({
