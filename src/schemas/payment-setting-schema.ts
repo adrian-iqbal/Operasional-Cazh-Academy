@@ -50,4 +50,5 @@ export const partnerTransactionSchema = z.object({
   status: z.string({ required_error: "Status is required" }),
   instructionLink: z.string().optional(),
   paymentLink: z.boolean().optional(),
+  type: z.string({ required_error: "Type is required" }),
 });
