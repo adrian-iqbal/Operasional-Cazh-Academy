@@ -9,7 +9,7 @@ const useTableColumns = () => {
       header: 'Date',
       accessorKey: 'createdAt',
       accessorFn: ({ createdAt }) =>
-        formatDateSeparator({ param: new Date(createdAt) }) || '-',
+        formatDateSeparator({ param: new Date(createdAt) }, '/', false, true) || '-',
     },
     {
       header: 'Ref ID',
