@@ -10,9 +10,6 @@ const useTableColumns = () => {
       accessorKey: 'createdAt',
       accessorFn: ({ createdAt }) =>
         formatDateSeparator({ param: new Date(createdAt), withTime: true }) || '-',
-      meta: {
-        maxWidth: "500px"
-      }
     },
     {
       header: 'Ref ID',
@@ -46,6 +43,9 @@ const useTableColumns = () => {
     {
       header: 'Description',
       accessorKey: 'description',
+      meta: {
+        maxWidth: "400px"
+      }
     },
     {
       header: 'Status',
