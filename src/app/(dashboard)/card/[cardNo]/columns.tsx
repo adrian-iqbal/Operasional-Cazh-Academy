@@ -10,6 +10,9 @@ const useTableColumns = () => {
       accessorKey: 'createdAt',
       accessorFn: ({ createdAt }) =>
         formatDateSeparator({ param: new Date(createdAt), withTime: true }) || '-',
+      meta: {
+        maxWidth: "250px"
+      }
     },
     {
       header: 'Ref ID',
@@ -23,27 +26,6 @@ const useTableColumns = () => {
           {row.original.type}
         </Badge>
       ),
-    },
-    {
-      header: 'Transaction At',
-      accessorKey: 'platform',
-      accessorFn: ({ platform }) => {
-        if (!platform || platform !== null || platform == 'undefined') {
-          return '-';
-        }
-
-        return platform;
-      },
-    },
-    {
-      header: 'Transaction For',
-      accessorKey: 'type',
-      accessorFn: ({ type }) => {
-        if (!type || type !== null || type === 'undefined') {
-          return '-';
-        }
-        return type;
-      },
     },
     {
       header: 'Wallet Name',
