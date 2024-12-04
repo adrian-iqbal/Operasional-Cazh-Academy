@@ -44,7 +44,7 @@ const useTableColumns = () => {
       header: 'Description',
       accessorKey: 'description',
       meta: {
-        maxWidth: "400px"
+        maxWidth: "500px"
       }
     },
     {
