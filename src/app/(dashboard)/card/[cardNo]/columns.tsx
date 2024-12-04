@@ -11,7 +11,7 @@ const useTableColumns = () => {
       accessorFn: ({ createdAt }) =>
         formatDateSeparator({ param: new Date(createdAt), withTime: true }) || '-',
       meta: {
-        maxWidth: "300px"
+        maxWidth: "500px"
       }
     },
     {
