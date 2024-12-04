@@ -62,8 +62,8 @@ const useTableColumns = () => {
       accessorKey: 'lastBalance',
     },
     {
-      header: 'Unit',
-      accessorKey: 'Wallet.CampaignWallet.unit',
+      header: 'Description',
+      accessorKey: 'description',
     },
     {
       header: 'Status',
