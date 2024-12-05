@@ -11,6 +11,9 @@ const columns: ColumnDef<PartnerDataType>[] = [
   {
     header: "ID",
     accessorKey: "id",
+    meta: {
+      maxWidth: "250px"
+    }
   },
   {
     header: "Client",
