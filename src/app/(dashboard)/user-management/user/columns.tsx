@@ -10,6 +10,10 @@ export default function useColumns() {
   const { currentParams, replace } = useCurrentParams();
   const columns: ColumnDef<UserType>[] = [
     {
+      header: "ID",
+      accessorKey: "id",
+    },
+    {
       header: "Name",
       accessorKey: "name",
     },
