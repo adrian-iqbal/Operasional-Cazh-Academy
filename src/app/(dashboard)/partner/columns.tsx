@@ -9,6 +9,10 @@ import { Button } from "@/components/ui/button";
 
 const columns: ColumnDef<PartnerDataType>[] = [
   {
+    header: "ID",
+    accessorKey: "id",
+  },
+  {
     header: "Client",
     accessorKey: "client.name",
     accessorFn: ({ client }) => client?.name || "-",
