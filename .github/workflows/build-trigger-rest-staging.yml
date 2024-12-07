@@ -1,6 +1,6 @@
 on:
   push:
-    branches: [ release/**, hotfix/** ]
+    branches: [ staging ]
 
 name: Deploy "Cazh Operational Dashboard" to Staging Environment on Vercel
 
