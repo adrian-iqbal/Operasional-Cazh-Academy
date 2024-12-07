@@ -32,6 +32,16 @@ export default function useColumns() {
             accessorKey: "paymentType",
         },
         {
+            header: "Vendor",
+            accessorKey: "vendor",
+            accessorFn: ({vendor}) => vendor ?? "-",
+        },
+        {
+            header: "Payment Channel",
+            accessorKey: "paymentMethod",
+            accessorFn: ({paymentMethod}) => paymentMethod?.toLowerCase() ?? "-",
+        },
+        {
             header: "Customer",
             accessorKey: "user",
             accessorFn: ({user}) =>

@@ -120,7 +120,7 @@ export default function useColumns() {
             header: "Status",
             cell: ({row}) => (
                 <Badge
-                    variant={row.original.status == "PAID" ? "default" : "destructive"}
+                    variant={row.original.status == "success" ? "default" : "destructive"}
                 >
                     {row.original.status}
                 </Badge>

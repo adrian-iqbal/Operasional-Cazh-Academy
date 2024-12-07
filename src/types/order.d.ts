@@ -129,6 +129,8 @@ export type OrderType = {
     history: PaymentHistoryType[];
     printed: boolean;
     brand: string | null;
+    vendor: string | null;
+    paymentMethod: string | null;
     processId: string | null;
     processIds: string[];
 };

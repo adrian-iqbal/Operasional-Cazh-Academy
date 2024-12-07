@@ -48,25 +48,17 @@ const DetailOrder = ({order}: { order: OrderType }) => {
         "Order ID": order.refId,
         "Order Type": order.type,
         "Payment Method": order.paymentType,
+        "Payment Channel": order.paymentMethod?.toLowerCase(),
+        "Vendor": order.vendor,
         "Card No": order.cardNo,
         "Last Payment": order.lastPayment
             ? formatDateSeparator({param: new Date(order.lastPayment), withTime: true})
             : "-",
-        "Customer Name": order.user?.name ?? "-",
-        "Store Name": order.store?.name ?? "-",
         Client: order.client?.name ?? "-",
         Notes: order.notes,
     };
 
     const rightSection = {
-        Amount: formatCurrency(order.amount),
-        Discount: formatCurrency(order.discount),
-        Pajak: formatCurrency(order.tax),
-        Round: formatCurrency(order.round),
-        Total: formatCurrency(order.total),
-        Cash: formatCurrency(order.cash),
-        Change: formatCurrency(order.change),
-        Status: <Badge variant={order.status}>{order.status}</Badge>,
         Partner: order.partner?.name ? (
             <Link
                 className="text-text-link hover:underline"
@@ -77,7 +69,17 @@ const DetailOrder = ({order}: { order: OrderType }) => {
         ) : (
             "-"
         ),
+        "Store Name": order.store?.name ?? "-",
+        "Customer Name": order.user?.name ?? "-",
         Cashier: order.cashier?.name ?? "-",
+        Amount: formatCurrency(order.amount),
+        Discount: formatCurrency(order.discount),
+        Pajak: formatCurrency(order.tax),
+        Round: formatCurrency(order.round),
+        Total: formatCurrency(order.total),
+        Cash: formatCurrency(order.cash),
+        Change: formatCurrency(order.change),
+        Status: <Badge variant={order.status}>{order.status}</Badge>,
     };
     return (
         <>
